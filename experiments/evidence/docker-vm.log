@@ -1,0 +1,24 @@
+2026-12-17T15:25:20.557574911Z apiproxy >> POST /v1.52/images/uav-experiment-backend:cdd4fa5/tag
+2026-12-17T15:25:20.599705308Z apiproxy << POST /v1.52/images/uav-experiment-backend:cdd4fa5/tag
+2026-12-17T15:25:30.824988076Z apiproxy >> POST /v1.52/images/uav-experiment-simulator:cdd4fa5/tag
+2026-12-17T15:25:30.857367235Z apiproxy << POST /v1.52/images/uav-experiment-simulator:cdd4fa5/tag
+2026-12-17T16:29:21.698164859Z apiproxy >> GET /v1.51/containers/json | k3d.cluster=uav-exp k3d.version=v5.9.0 k3d.cluster.network=k3d-uav-exp k3d-uav-exp-server-0 k3d-uav-exp-serverlb
+2026-12-17T16:29:21.716698152Z apiproxy << GET /v1.51/containers/json | k3d.cluster=uav-exp k3d.version=v5.9.0 k3d.cluster.network=k3d-uav-exp k3d-uav-exp-server-0 k3d-uav-exp-serverlb
+2026-12-17T16:29:21.759577763Z apiproxy >> GET /volumes/k3d-uav-exp-images
+2026-12-17T16:29:21.761128480Z apiproxy << GET /volumes/k3d-uav-exp-images
+2026-12-17T16:29:21.780915236Z apiproxy >> GET /v1.51/containers/json | k3d.cluster=uav-exp k3d.version=v5.9.0
+2026-12-17T16:29:21.799716287Z apiproxy << GET /v1.51/containers/json | k3d.cluster=uav-exp k3d.version=v5.9.0
+2026-12-17T16:29:22.309072148Z apiproxy >> GET /volumes/k3d-uav-exp-images
+2026-12-17T16:29:22.310947618Z apiproxy << GET /volumes/k3d-uav-exp-images
+2026-12-17T16:29:22.320009708Z apiproxy >> GET /v1.51/containers/json | k3d.cluster=uav-exp k3d.version=v5.9.0 k3d.cluster.network=k3d-uav-exp k3d-uav-exp-server-0 k3d-uav-exp-serverlb
+2026-12-17T16:29:22.347888899Z apiproxy << GET /v1.51/containers/json | k3d.cluster=uav-exp k3d.version=v5.9.0 k3d.cluster.network=k3d-uav-exp k3d-uav-exp-server-0 k3d-uav-exp-serverlb
+2026-12-17T16:29:23.879009622Z apiproxy >> GET /volumes/k3d-uav-exp-images
+2026-12-17T16:29:23.879761607Z apiproxy << GET /volumes/k3d-uav-exp-images
+2026-12-17T16:29:23.893715589Z apiproxy >> GET /v1.51/containers/json | k3d.cluster=uav-exp k3d.role=server k3d.version=v5.9.0 k3d.cluster.network=k3d-uav-exp k3d-uav-exp-server-0 k3d-uav-exp-serverlb
+2026-12-17T16:29:23.914925999Z apiproxy << GET /v1.51/containers/json | k3d.cluster=uav-exp k3d.role=server k3d.version=v5.9.0 k3d.cluster.network=k3d-uav-exp k3d-uav-exp-server-0 k3d-uav-exp-serverlb
+2026-12-17T16:29:28.010319223Z apiproxy >> GET /volumes/k3d-uav-exp-images
+2026-12-17T16:29:28.011077647Z apiproxy << GET /volumes/k3d-uav-exp-images
+2026-12-17T16:42:11.624216880Z apiproxy >> POST /v1.52/images/uav-experiment-backend:cdd4fa5/tag
+2026-12-17T16:42:11.660148342Z apiproxy << POST /v1.52/images/uav-experiment-backend:cdd4fa5/tag
+2026-12-17T16:42:20.568569109Z apiproxy >> POST /v1.52/images/uav-experiment-simulator:cdd4fa5/tag
+2026-12-17T16:42:20.602431411Z apiproxy << POST /v1.52/images/uav-experiment-simulator:cdd4fa5/tag

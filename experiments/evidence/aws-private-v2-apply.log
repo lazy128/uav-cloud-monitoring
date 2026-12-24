@@ -1,0 +1,149 @@
+aws_ecs_cluster.main: Creating...
+aws_elasticache_subnet_group.default: Creating...
+aws_security_group.ecs_api: Creating...
+aws_cloudwatch_log_group.api: Creating...
+aws_security_group.ecs_worker: Creating...
+aws_cloudwatch_log_group.worker: Creating...
+aws_iam_role.ecs_task_execution: Creating...
+aws_iam_role.ec2_emqx: Creating...
+aws_iam_role.ecs_backend_task: Creating...
+aws_s3_bucket.flight_logs: Creating...
+aws_cloudwatch_log_group.api: Creation complete after 2s
+aws_cloudwatch_log_group.worker: Creation complete after 2s
+aws_db_subnet_group.default: Creating...
+aws_iam_role.ecs_backend_task: Creation complete after 2s
+aws_iam_role.ecs_task_execution: Creation complete after 2s
+aws_iam_role_policy_attachment.ecs_task_execution: Creating...
+aws_iam_role.ec2_emqx: Creation complete after 2s
+aws_iam_role_policy_attachment.ec2_emqx_ssm: Creating...
+aws_iam_role_policy_attachment.ec2_emqx_ecr: Creating...
+aws_iam_instance_profile.ec2_emqx: Creating...
+aws_elasticache_subnet_group.default: Creation complete after 3s
+aws_iam_role_policy_attachment.ecs_task_execution: Creation complete after 1s
+aws_iam_role_policy_attachment.ec2_emqx_ecr: Creation complete after 1s
+aws_iam_role_policy_attachment.ec2_emqx_ssm: Creation complete after 1s
+aws_security_group.ecs_worker: Creation complete after 4s
+aws_security_group.ecs_api: Creation complete after 4s
+aws_security_group.ec2_emqx: Creating...
+aws_security_group.data: Creating...
+aws_vpc_security_group_egress_rule.benchmark_tasks["api"]: Creating...
+aws_vpc_security_group_egress_rule.benchmark_tasks["worker"]: Creating...
+aws_db_subnet_group.default: Creation complete after 2s
+aws_vpc_security_group_egress_rule.benchmark_tasks["worker"]: Creation complete after 1s
+aws_vpc_security_group_egress_rule.benchmark_tasks["api"]: Creation complete after 1s
+aws_s3_bucket.flight_logs: Creation complete after 7s
+aws_s3_bucket_public_access_block.flight_logs: Creating...
+aws_s3_bucket_server_side_encryption_configuration.flight_logs: Creating...
+aws_iam_role_policy.backend_s3_access: Creating...
+aws_s3_bucket_public_access_block.flight_logs: Creation complete after 1s
+aws_iam_role_policy.backend_s3_access: Creation complete after 1s
+aws_s3_bucket_server_side_encryption_configuration.flight_logs: Creation complete after 1s
+aws_security_group.data: Creation complete after 4s
+aws_elasticache_replication_group.redis: Creating...
+aws_db_instance.postgres: Creating...
+aws_security_group.ec2_emqx: Creation complete after 5s
+aws_vpc_security_group_ingress_rule.benchmark_scrape["api"]: Creating...
+aws_vpc_security_group_ingress_rule.benchmark_scrape["worker"]: Creating...
+aws_vpc_security_group_ingress_rule.benchmark_scrape["worker"]: Creation complete after 0s
+aws_vpc_security_group_ingress_rule.benchmark_scrape["api"]: Creation complete after 0s
+aws_ecs_cluster.main: Still creating... [00m10s elapsed]
+aws_iam_instance_profile.ec2_emqx: Creation complete after 9s
+aws_instance.emqx: Creating...
+aws_ecs_cluster.main: Creation complete after 13s
+aws_elasticache_replication_group.redis: Still creating... [00m10s elapsed]
+aws_db_instance.postgres: Still creating... [00m10s elapsed]
+aws_instance.emqx: Still creating... [00m10s elapsed]
+aws_instance.emqx: Creation complete after 16s
+aws_elasticache_replication_group.redis: Still creating... [00m20s elapsed]
+aws_db_instance.postgres: Still creating... [00m20s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [00m30s elapsed]
+aws_db_instance.postgres: Still creating... [00m30s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [00m40s elapsed]
+aws_db_instance.postgres: Still creating... [00m40s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [00m50s elapsed]
+aws_db_instance.postgres: Still creating... [00m50s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [01m00s elapsed]
+aws_db_instance.postgres: Still creating... [01m00s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [01m10s elapsed]
+aws_db_instance.postgres: Still creating... [01m10s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [01m20s elapsed]
+aws_db_instance.postgres: Still creating... [01m20s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [01m30s elapsed]
+aws_db_instance.postgres: Still creating... [01m30s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [01m40s elapsed]
+aws_db_instance.postgres: Still creating... [01m40s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [01m50s elapsed]
+aws_db_instance.postgres: Still creating... [01m50s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [02m00s elapsed]
+aws_db_instance.postgres: Still creating... [02m00s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [02m10s elapsed]
+aws_db_instance.postgres: Still creating... [02m10s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [02m20s elapsed]
+aws_db_instance.postgres: Still creating... [02m20s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [02m30s elapsed]
+aws_db_instance.postgres: Still creating... [02m30s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [02m40s elapsed]
+aws_db_instance.postgres: Still creating... [02m40s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [02m50s elapsed]
+aws_db_instance.postgres: Still creating... [02m50s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [03m00s elapsed]
+aws_db_instance.postgres: Still creating... [03m00s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [03m10s elapsed]
+aws_db_instance.postgres: Still creating... [03m10s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [03m20s elapsed]
+aws_db_instance.postgres: Still creating... [03m20s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [03m30s elapsed]
+aws_db_instance.postgres: Still creating... [03m30s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [03m40s elapsed]
+aws_db_instance.postgres: Still creating... [03m40s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [03m50s elapsed]
+aws_db_instance.postgres: Still creating... [03m50s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [04m00s elapsed]
+aws_db_instance.postgres: Still creating... [04m00s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [04m10s elapsed]
+aws_db_instance.postgres: Still creating... [04m10s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [04m20s elapsed]
+aws_db_instance.postgres: Still creating... [04m20s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [04m30s elapsed]
+aws_db_instance.postgres: Still creating... [04m30s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [04m40s elapsed]
+aws_db_instance.postgres: Still creating... [04m40s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [04m50s elapsed]
+aws_db_instance.postgres: Still creating... [04m50s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [05m00s elapsed]
+aws_db_instance.postgres: Still creating... [05m00s elapsed]
+aws_db_instance.postgres: Creation complete after 5m1s
+aws_elasticache_replication_group.redis: Still creating... [05m10s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [05m20s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [05m30s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [05m40s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [05m50s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [06m00s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [06m10s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [06m20s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [06m30s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [06m40s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [06m50s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [07m00s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [07m10s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [07m20s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [07m30s elapsed]
+aws_elasticache_replication_group.redis: Still creating... [07m40s elapsed]
+aws_elasticache_replication_group.redis: Creation complete after 7m46s
+aws_ecs_task_definition.api: Creating...
+aws_ecs_task_definition.worker: Creating...
+aws_ecs_task_definition.worker: Creation complete after 2s
+aws_ecs_task_definition.api: Creation complete after 2s
+aws_ecs_service.worker: Creating...
+aws_ecs_service.api: Creating...
+aws_ecs_service.api: Creation complete after 1s
+aws_ecs_service.worker: Creation complete after 1s
+aws_appautoscaling_target.api: Creating...
+aws_appautoscaling_target.worker: Creating...
+aws_appautoscaling_target.worker: Creation complete after 2s
+aws_appautoscaling_policy.worker_cpu: Creating...
+aws_appautoscaling_target.api: Creation complete after 2s
+aws_appautoscaling_policy.api_cpu: Creating...
+aws_appautoscaling_policy.worker_cpu: Creation complete after 1s
+aws_appautoscaling_policy.api_cpu: Creation complete after 1s
+Apply complete! Resources: 40 added, 0 changed, 0 destroyed.

@@ -6,9 +6,15 @@ A team project for the Cloud Computing course at HCMUT. The system tracks simula
 
 ![Live operations map with 50 simulated UAVs](docs/Images/ui_operations_map.png)
 
+## Infrastructure and VM logs
+
+[Docker VM and EC2 logs](experiments/evidence/) · [K3s scaling test](experiments/k3s_clean_check.py) · [AWS infrastructure changes](experiments/aws-lab/private-benchmark.patch) · [Terraform](infra/terraform/)
+
+The local IaaS lab ran one K3s node inside a Docker Desktop Linux VM. On AWS, EC2 hosted the broker and simulator while ECS Fargate ran the API and workers. We measured pod scaling and recovery separately from VM provisioning.
+
 ## My contributions
 
-I worked on the FastAPI backend, Redis telemetry handling and flight log storage. I also wrote the [K3s collector](experiments/collect_k3s.py) and [AWS collector](experiments/collect_aws.py) and documented our load and recovery tests. The infrastructure, simulator, frontend and benchmark results reflect the work of the whole team.
+I helped run the IaaS lab and infrastructure experiments, including Kubernetes scaling checks and AWS provisioning and cleanup. I also worked on the FastAPI backend, Redis telemetry handling and flight log storage. I also wrote the [K3s collector](experiments/collect_k3s.py) and [AWS collector](experiments/collect_aws.py) and documented our load and recovery tests. The infrastructure, simulator, frontend and benchmark results reflect the work of the whole team.
 
 ## Explore the code
 
@@ -48,4 +54,4 @@ With 50 simulated UAVs configured at 10 Hz each, the team measured these results
 
 The AWS tests used private VPC endpoints and excluded the CloudFront and ALB request path. The team removed the test resources after collecting results.
 
-This public snapshot omits private Git history, team identification pages and original credentials. Infrastructure identifiers in the experiment data have been replaced, and AWS screenshots are cropped for privacy.
+This public snapshot omits private Git history, student IDs and teammates’ personal details and original credentials. Infrastructure identifiers in the experiment data have been replaced, and AWS screenshots are cropped for privacy.
