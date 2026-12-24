@@ -1,0 +1,1212 @@
+{
+  "window_utc": {
+    "start": "2026-12-17T15:25:03Z",
+    "end": "2026-12-17T15:54:00Z"
+  },
+  "ecs_worker_cpu": [
+    {
+      "Timestamp": "2026-12-17T22:32:00+07:00",
+      "Average": 7.819443106651307,
+      "Maximum": 31.277772426605228,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:33:00+07:00",
+      "Average": 15.12332300345103,
+      "Maximum": 46.42752456665039,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:34:00+07:00",
+      "Average": 9.367371996243794,
+      "Maximum": 15.712752342224121,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:35:00+07:00",
+      "Average": 32.02526823679606,
+      "Maximum": 60.97713851928711,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:36:00+07:00",
+      "Average": 54.13778622945149,
+      "Maximum": 68.28739929199219,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:37:00+07:00",
+      "Average": 53.78993097941081,
+      "Maximum": 68.15428924560547,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:38:00+07:00",
+      "Average": 54.11896197001139,
+      "Maximum": 68.63211059570312,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:39:00+07:00",
+      "Average": 54.11281522115071,
+      "Maximum": 68.09380340576172,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:40:00+07:00",
+      "Average": 54.73064613342285,
+      "Maximum": 69.74939727783203,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:41:00+07:00",
+      "Average": 54.93143081665039,
+      "Maximum": 69.3658676147461,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:42:00+07:00",
+      "Average": 44.09479077657064,
+      "Maximum": 63.67334175109863,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:43:00+07:00",
+      "Average": 42.80016750759549,
+      "Maximum": 53.075504302978516,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:44:00+07:00",
+      "Average": 39.77861404418945,
+      "Maximum": 72.4297046661377,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:45:00+07:00",
+      "Average": 40.45118935902913,
+      "Maximum": 66.11944580078125,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:46:00+07:00",
+      "Average": 40.06091101964315,
+      "Maximum": 64.0750503540039,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:47:00+07:00",
+      "Average": 40.134488105773926,
+      "Maximum": 63.984867095947266,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:48:00+07:00",
+      "Average": 40.05461041132609,
+      "Maximum": 65.36817169189453,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:49:00+07:00",
+      "Average": 40.286295096079506,
+      "Maximum": 64.30817413330078,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:50:00+07:00",
+      "Average": 36.73191401163737,
+      "Maximum": 67.28215789794922,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:51:00+07:00",
+      "Average": 28.86333425839742,
+      "Maximum": 61.93703842163087,
+      "Unit": "Percent"
+    }
+  ],
+  "ecs_worker_memory": [
+    {
+      "Timestamp": "2026-12-17T22:32:00+07:00",
+      "Average": 2.213541666666667,
+      "Maximum": 8.854166666666668,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:33:00+07:00",
+      "Average": 12.358940972222221,
+      "Maximum": 13.0859375,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:34:00+07:00",
+      "Average": 13.0859375,
+      "Maximum": 13.0859375,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:35:00+07:00",
+      "Average": 13.492838541666668,
+      "Maximum": 14.35546875,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:36:00+07:00",
+      "Average": 13.460286458333332,
+      "Maximum": 14.35546875,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:37:00+07:00",
+      "Average": 13.492838541666668,
+      "Maximum": 14.35546875,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:38:00+07:00",
+      "Average": 13.492838541666668,
+      "Maximum": 14.35546875,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:39:00+07:00",
+      "Average": 13.460286458333332,
+      "Maximum": 14.35546875,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:40:00+07:00",
+      "Average": 13.460286458333332,
+      "Maximum": 14.35546875,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:41:00+07:00",
+      "Average": 13.4765625,
+      "Maximum": 14.2578125,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:42:00+07:00",
+      "Average": 11.483651620370368,
+      "Maximum": 14.35546875,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:43:00+07:00",
+      "Average": 13.628472222222221,
+      "Maximum": 14.35546875,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:44:00+07:00",
+      "Average": 12.076822916666666,
+      "Maximum": 14.35546875,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:45:00+07:00",
+      "Average": 13.541666666666666,
+      "Maximum": 14.453125,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:46:00+07:00",
+      "Average": 13.557942708333332,
+      "Maximum": 14.35546875,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:47:00+07:00",
+      "Average": 13.541666666666666,
+      "Maximum": 14.35546875,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:48:00+07:00",
+      "Average": 13.5498046875,
+      "Maximum": 14.453125,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:49:00+07:00",
+      "Average": 13.5498046875,
+      "Maximum": 14.453125,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:50:00+07:00",
+      "Average": 10.826822916666666,
+      "Maximum": 14.35546875,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:51:00+07:00",
+      "Average": 13.153754340277777,
+      "Maximum": 14.35546875,
+      "Unit": "Percent"
+    }
+  ],
+  "ecs_api_cpu": [
+    {
+      "Timestamp": "2026-12-17T22:32:00+07:00",
+      "Average": 12.985723853111267,
+      "Maximum": 51.94289541244507,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:33:00+07:00",
+      "Average": 24.928225576877594,
+      "Maximum": 100.0,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:34:00+07:00",
+      "Average": 13.807280421257019,
+      "Maximum": 28.841245651245117,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:35:00+07:00",
+      "Average": 25.62792284289996,
+      "Maximum": 99.60157775878906,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:36:00+07:00",
+      "Average": 11.430265863736471,
+      "Maximum": 19.138246536254883,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:37:00+07:00",
+      "Average": 11.239407499631245,
+      "Maximum": 19.48314094543457,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:38:00+07:00",
+      "Average": 11.080282837152481,
+      "Maximum": 19.03619956970215,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:39:00+07:00",
+      "Average": 11.414229442675907,
+      "Maximum": 19.521146774291992,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:40:00+07:00",
+      "Average": 11.463730504115423,
+      "Maximum": 19.731836318969727,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:41:00+07:00",
+      "Average": 11.342798074086506,
+      "Maximum": 20.03611946105957,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:42:00+07:00",
+      "Average": 11.295104324817657,
+      "Maximum": 19.31573486328125,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:43:00+07:00",
+      "Average": 11.443629910548527,
+      "Maximum": 19.80774688720703,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:44:00+07:00",
+      "Average": 11.373189797004063,
+      "Maximum": 19.20931625366211,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:45:00+07:00",
+      "Average": 11.529546111822128,
+      "Maximum": 20.59400749206543,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:46:00+07:00",
+      "Average": 11.26288874944051,
+      "Maximum": 19.421876907348633,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:47:00+07:00",
+      "Average": 11.195413668950398,
+      "Maximum": 19.498571395874023,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:48:00+07:00",
+      "Average": 11.275120854377747,
+      "Maximum": 19.37744140625,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:49:00+07:00",
+      "Average": 56.58654455343882,
+      "Maximum": 100.0,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:50:00+07:00",
+      "Average": 11.400279601414997,
+      "Maximum": 20.083786010742188,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:51:00+07:00",
+      "Average": 11.196080595254898,
+      "Maximum": 19.693374633789062,
+      "Unit": "Percent"
+    }
+  ],
+  "ecs_api_memory": [
+    {
+      "Timestamp": "2026-12-17T22:32:00+07:00",
+      "Average": 2.490234375,
+      "Maximum": 9.9609375,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:33:00+07:00",
+      "Average": 13.395182291666668,
+      "Maximum": 15.33203125,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:34:00+07:00",
+      "Average": 15.364583333333332,
+      "Maximum": 16.40625,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:35:00+07:00",
+      "Average": 15.72265625,
+      "Maximum": 16.2109375,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:36:00+07:00",
+      "Average": 15.738932291666668,
+      "Maximum": 16.2109375,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:37:00+07:00",
+      "Average": 15.738932291666668,
+      "Maximum": 16.2109375,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:38:00+07:00",
+      "Average": 15.738932291666668,
+      "Maximum": 16.2109375,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:39:00+07:00",
+      "Average": 15.72265625,
+      "Maximum": 16.2109375,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:40:00+07:00",
+      "Average": 15.738932291666668,
+      "Maximum": 16.2109375,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:41:00+07:00",
+      "Average": 15.72265625,
+      "Maximum": 16.2109375,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:42:00+07:00",
+      "Average": 15.72265625,
+      "Maximum": 16.2109375,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:43:00+07:00",
+      "Average": 15.755208333333332,
+      "Maximum": 16.2109375,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:44:00+07:00",
+      "Average": 15.72265625,
+      "Maximum": 16.2109375,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:45:00+07:00",
+      "Average": 15.706380208333332,
+      "Maximum": 16.2109375,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:46:00+07:00",
+      "Average": 15.690104166666668,
+      "Maximum": 16.2109375,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:47:00+07:00",
+      "Average": 15.738932291666668,
+      "Maximum": 16.2109375,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:48:00+07:00",
+      "Average": 15.755208333333332,
+      "Maximum": 16.2109375,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:49:00+07:00",
+      "Average": 16.129557291666664,
+      "Maximum": 17.3828125,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:50:00+07:00",
+      "Average": 16.764322916666668,
+      "Maximum": 18.359375,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:51:00+07:00",
+      "Average": 16.813151041666668,
+      "Maximum": 18.359375,
+      "Unit": "Percent"
+    }
+  ],
+  "rds_cpu": [
+    {
+      "Timestamp": "2026-12-17T22:27:00+07:00",
+      "Average": 0.0191454794130013,
+      "Maximum": 0.0191454794130013,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:28:00+07:00",
+      "Average": 26.98333333333333,
+      "Maximum": 26.98333333333333,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:29:00+07:00",
+      "Average": 32.30482156542601,
+      "Maximum": 32.30482156542601,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:30:00+07:00",
+      "Average": 8.776027762947143,
+      "Maximum": 8.776027762947143,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:31:00+07:00",
+      "Average": 5.608333333333333,
+      "Maximum": 5.608333333333333,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:32:00+07:00",
+      "Average": 4.255425459269499,
+      "Maximum": 4.255425459269499,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:33:00+07:00",
+      "Average": 5.48947087831534,
+      "Maximum": 5.48947087831534,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:34:00+07:00",
+      "Average": 4.558333333333333,
+      "Maximum": 4.558333333333333,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:35:00+07:00",
+      "Average": 5.07703081232493,
+      "Maximum": 5.07703081232493,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:36:00+07:00",
+      "Average": 4.725,
+      "Maximum": 4.725,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:37:00+07:00",
+      "Average": 4.498200719712115,
+      "Maximum": 4.498200719712115,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:38:00+07:00",
+      "Average": 6.0106374110075524,
+      "Maximum": 6.0106374110075524,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:39:00+07:00",
+      "Average": 5.372940372857071,
+      "Maximum": 5.372940372857071,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:40:00+07:00",
+      "Average": 5.141580973650439,
+      "Maximum": 5.141580973650439,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:41:00+07:00",
+      "Average": 5.366666666666667,
+      "Maximum": 5.366666666666667,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:42:00+07:00",
+      "Average": 4.585167400293451,
+      "Maximum": 4.585167400293451,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:43:00+07:00",
+      "Average": 5.283333333333333,
+      "Maximum": 5.283333333333333,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:44:00+07:00",
+      "Average": 4.558333333333333,
+      "Maximum": 4.558333333333333,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:45:00+07:00",
+      "Average": 6.041565973900434,
+      "Maximum": 6.041565973900434,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:46:00+07:00",
+      "Average": 5.5334255570926185,
+      "Maximum": 5.5334255570926185,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:47:00+07:00",
+      "Average": 4.65848861628721,
+      "Maximum": 4.65848861628721,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:48:00+07:00",
+      "Average": 5.045030020013343,
+      "Maximum": 5.045030020013343,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:49:00+07:00",
+      "Average": 5.141666666666667,
+      "Maximum": 5.141666666666667,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:50:00+07:00",
+      "Average": 7.4834348882895485,
+      "Maximum": 7.4834348882895485,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:51:00+07:00",
+      "Average": 5.25,
+      "Maximum": 5.25,
+      "Unit": "Percent"
+    }
+  ],
+  "rds_write_latency": [
+    {
+      "Timestamp": "2026-12-17T22:29:00+07:00",
+      "Average": 0.001611823759063023,
+      "Maximum": 0.001611823759063023,
+      "Unit": "Seconds"
+    },
+    {
+      "Timestamp": "2026-12-17T22:30:00+07:00",
+      "Average": 0.001702127659574468,
+      "Maximum": 0.001702127659574468,
+      "Unit": "Seconds"
+    },
+    {
+      "Timestamp": "2026-12-17T22:31:00+07:00",
+      "Average": 9.433962264150943e-05,
+      "Maximum": 9.433962264150943e-05,
+      "Unit": "Seconds"
+    },
+    {
+      "Timestamp": "2026-12-17T22:32:00+07:00",
+      "Average": 0.0008,
+      "Maximum": 0.0008,
+      "Unit": "Seconds"
+    },
+    {
+      "Timestamp": "2026-12-17T22:33:00+07:00",
+      "Average": 0.0003846153846153846,
+      "Maximum": 0.0003846153846153846,
+      "Unit": "Seconds"
+    },
+    {
+      "Timestamp": "2026-12-17T22:34:00+07:00",
+      "Average": 0.002916666666666667,
+      "Maximum": 0.002916666666666667,
+      "Unit": "Seconds"
+    },
+    {
+      "Timestamp": "2026-12-17T22:35:00+07:00",
+      "Average": 0.002008324661810614,
+      "Maximum": 0.002008324661810614,
+      "Unit": "Seconds"
+    },
+    {
+      "Timestamp": "2026-12-17T22:36:00+07:00",
+      "Average": 0.0006837098692033293,
+      "Maximum": 0.0006837098692033293,
+      "Unit": "Seconds"
+    },
+    {
+      "Timestamp": "2026-12-17T22:37:00+07:00",
+      "Average": 0.00043507817811012917,
+      "Maximum": 0.00043507817811012917,
+      "Unit": "Seconds"
+    },
+    {
+      "Timestamp": "2026-12-17T22:38:00+07:00",
+      "Average": 0.0023670411985018728,
+      "Maximum": 0.0023670411985018728,
+      "Unit": "Seconds"
+    },
+    {
+      "Timestamp": "2026-12-17T22:39:00+07:00",
+      "Average": 0.002648026315789474,
+      "Maximum": 0.002648026315789474,
+      "Unit": "Seconds"
+    },
+    {
+      "Timestamp": "2026-12-17T22:40:00+07:00",
+      "Average": 0.001165486155827431,
+      "Maximum": 0.001165486155827431,
+      "Unit": "Seconds"
+    },
+    {
+      "Timestamp": "2026-12-17T22:41:00+07:00",
+      "Average": 0.00010575016523463318,
+      "Maximum": 0.00010575016523463318,
+      "Unit": "Seconds"
+    },
+    {
+      "Timestamp": "2026-12-17T22:42:00+07:00",
+      "Average": 0.0005814788226848528,
+      "Maximum": 0.0005814788226848528,
+      "Unit": "Seconds"
+    },
+    {
+      "Timestamp": "2026-12-17T22:43:00+07:00",
+      "Average": 0.0006224627875507443,
+      "Maximum": 0.0006224627875507443,
+      "Unit": "Seconds"
+    },
+    {
+      "Timestamp": "2026-12-17T22:44:00+07:00",
+      "Average": 0.0021226232052774545,
+      "Maximum": 0.0021226232052774545,
+      "Unit": "Seconds"
+    },
+    {
+      "Timestamp": "2026-12-17T22:45:00+07:00",
+      "Average": 0.0012087297146054841,
+      "Maximum": 0.0012087297146054841,
+      "Unit": "Seconds"
+    },
+    {
+      "Timestamp": "2026-12-17T22:46:00+07:00",
+      "Average": 0.0007792207792207792,
+      "Maximum": 0.0007792207792207792,
+      "Unit": "Seconds"
+    },
+    {
+      "Timestamp": "2026-12-17T22:47:00+07:00",
+      "Average": 0.001320240043644299,
+      "Maximum": 0.001320240043644299,
+      "Unit": "Seconds"
+    },
+    {
+      "Timestamp": "2026-12-17T22:48:00+07:00",
+      "Average": 0.0012535290796160362,
+      "Maximum": 0.0012535290796160362,
+      "Unit": "Seconds"
+    },
+    {
+      "Timestamp": "2026-12-17T22:49:00+07:00",
+      "Average": 0.002418079096045198,
+      "Maximum": 0.002418079096045198,
+      "Unit": "Seconds"
+    },
+    {
+      "Timestamp": "2026-12-17T22:50:00+07:00",
+      "Average": 0.0015874855156431055,
+      "Maximum": 0.0015874855156431055,
+      "Unit": "Seconds"
+    },
+    {
+      "Timestamp": "2026-12-17T22:51:00+07:00",
+      "Average": 0.0007056694813027744,
+      "Maximum": 0.0007056694813027744,
+      "Unit": "Seconds"
+    },
+    {
+      "Timestamp": "2026-12-17T22:52:00+07:00",
+      "Average": 0.0002017291066282421,
+      "Maximum": 0.0002017291066282421,
+      "Unit": "Seconds"
+    }
+  ],
+  "rds_connections": [
+    {
+      "Timestamp": "2026-12-17T22:29:00+07:00",
+      "Average": 0.0,
+      "Maximum": 0.0,
+      "Unit": "Count"
+    },
+    {
+      "Timestamp": "2026-12-17T22:30:00+07:00",
+      "Average": 0.0,
+      "Maximum": 0.0,
+      "Unit": "Count"
+    },
+    {
+      "Timestamp": "2026-12-17T22:31:00+07:00",
+      "Average": 0.0,
+      "Maximum": 0.0,
+      "Unit": "Count"
+    },
+    {
+      "Timestamp": "2026-12-17T22:32:00+07:00",
+      "Average": 0.0,
+      "Maximum": 0.0,
+      "Unit": "Count"
+    },
+    {
+      "Timestamp": "2026-12-17T22:33:00+07:00",
+      "Average": 8.0,
+      "Maximum": 8.0,
+      "Unit": "Count"
+    },
+    {
+      "Timestamp": "2026-12-17T22:34:00+07:00",
+      "Average": 8.0,
+      "Maximum": 8.0,
+      "Unit": "Count"
+    },
+    {
+      "Timestamp": "2026-12-17T22:35:00+07:00",
+      "Average": 8.0,
+      "Maximum": 8.0,
+      "Unit": "Count"
+    },
+    {
+      "Timestamp": "2026-12-17T22:36:00+07:00",
+      "Average": 8.0,
+      "Maximum": 8.0,
+      "Unit": "Count"
+    },
+    {
+      "Timestamp": "2026-12-17T22:37:00+07:00",
+      "Average": 8.0,
+      "Maximum": 8.0,
+      "Unit": "Count"
+    },
+    {
+      "Timestamp": "2026-12-17T22:38:00+07:00",
+      "Average": 8.0,
+      "Maximum": 8.0,
+      "Unit": "Count"
+    },
+    {
+      "Timestamp": "2026-12-17T22:39:00+07:00",
+      "Average": 8.0,
+      "Maximum": 8.0,
+      "Unit": "Count"
+    },
+    {
+      "Timestamp": "2026-12-17T22:40:00+07:00",
+      "Average": 8.0,
+      "Maximum": 8.0,
+      "Unit": "Count"
+    },
+    {
+      "Timestamp": "2026-12-17T22:41:00+07:00",
+      "Average": 8.0,
+      "Maximum": 8.0,
+      "Unit": "Count"
+    },
+    {
+      "Timestamp": "2026-12-17T22:42:00+07:00",
+      "Average": 10.0,
+      "Maximum": 10.0,
+      "Unit": "Count"
+    },
+    {
+      "Timestamp": "2026-12-17T22:43:00+07:00",
+      "Average": 6.0,
+      "Maximum": 6.0,
+      "Unit": "Count"
+    },
+    {
+      "Timestamp": "2026-12-17T22:44:00+07:00",
+      "Average": 8.0,
+      "Maximum": 8.0,
+      "Unit": "Count"
+    },
+    {
+      "Timestamp": "2026-12-17T22:45:00+07:00",
+      "Average": 8.0,
+      "Maximum": 8.0,
+      "Unit": "Count"
+    },
+    {
+      "Timestamp": "2026-12-17T22:46:00+07:00",
+      "Average": 8.0,
+      "Maximum": 8.0,
+      "Unit": "Count"
+    },
+    {
+      "Timestamp": "2026-12-17T22:47:00+07:00",
+      "Average": 8.0,
+      "Maximum": 8.0,
+      "Unit": "Count"
+    },
+    {
+      "Timestamp": "2026-12-17T22:48:00+07:00",
+      "Average": 8.0,
+      "Maximum": 8.0,
+      "Unit": "Count"
+    },
+    {
+      "Timestamp": "2026-12-17T22:49:00+07:00",
+      "Average": 8.0,
+      "Maximum": 8.0,
+      "Unit": "Count"
+    },
+    {
+      "Timestamp": "2026-12-17T22:50:00+07:00",
+      "Average": 6.0,
+      "Maximum": 6.0,
+      "Unit": "Count"
+    },
+    {
+      "Timestamp": "2026-12-17T22:51:00+07:00",
+      "Average": 8.0,
+      "Maximum": 8.0,
+      "Unit": "Count"
+    },
+    {
+      "Timestamp": "2026-12-17T22:52:00+07:00",
+      "Average": 7.0,
+      "Maximum": 7.0,
+      "Unit": "Count"
+    }
+  ],
+  "redis_cpu": [
+    {
+      "Timestamp": "2026-12-17T22:31:00+07:00",
+      "Average": 0.2570253598355038,
+      "Maximum": 0.2570253598355038,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:32:00+07:00",
+      "Average": 0.31698365031698367,
+      "Maximum": 0.31698365031698367,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:33:00+07:00",
+      "Average": 0.383525095881274,
+      "Maximum": 0.383525095881274,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:34:00+07:00",
+      "Average": 0.4502251125562781,
+      "Maximum": 0.4502251125562781,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:35:00+07:00",
+      "Average": 3.082305898033989,
+      "Maximum": 3.082305898033989,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:36:00+07:00",
+      "Average": 4.8214881548214885,
+      "Maximum": 4.8214881548214885,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:37:00+07:00",
+      "Average": 5.658179397570311,
+      "Maximum": 5.658179397570311,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:38:00+07:00",
+      "Average": 5.192211682476286,
+      "Maximum": 5.192211682476286,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:39:00+07:00",
+      "Average": 5.2245034217993656,
+      "Maximum": 5.2245034217993656,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:40:00+07:00",
+      "Average": 5.083333333333333,
+      "Maximum": 5.083333333333333,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:41:00+07:00",
+      "Average": 5.017502917152859,
+      "Maximum": 5.017502917152859,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:42:00+07:00",
+      "Average": 4.85,
+      "Maximum": 4.85,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:43:00+07:00",
+      "Average": 4.663557628247835,
+      "Maximum": 4.663557628247835,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:44:00+07:00",
+      "Average": 4.5356011339002835,
+      "Maximum": 4.5356011339002835,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:45:00+07:00",
+      "Average": 4.601533844614871,
+      "Maximum": 4.601533844614871,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:46:00+07:00",
+      "Average": 4.4,
+      "Maximum": 4.4,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:47:00+07:00",
+      "Average": 4.598467177607464,
+      "Maximum": 4.598467177607464,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:48:00+07:00",
+      "Average": 4.61974649766511,
+      "Maximum": 4.61974649766511,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:49:00+07:00",
+      "Average": 4.984994998332778,
+      "Maximum": 4.984994998332778,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:50:00+07:00",
+      "Average": 4.650775129188198,
+      "Maximum": 4.650775129188198,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:51:00+07:00",
+      "Average": 2.763902763902764,
+      "Maximum": 2.763902763902764,
+      "Unit": "Percent"
+    },
+    {
+      "Timestamp": "2026-12-17T22:52:00+07:00",
+      "Average": 0.41729260557502923,
+      "Maximum": 0.41729260557502923,
+      "Unit": "Percent"
+    }
+  ],
+  "redis_connections": [
+    {
+      "Timestamp": "2026-12-17T22:30:00+07:00",
+      "Average": 3.0,
+      "Maximum": 3.0,
+      "Unit": "Count"
+    },
+    {
+      "Timestamp": "2026-12-17T22:31:00+07:00",
+      "Average": 6.0,
+      "Maximum": 6.0,
+      "Unit": "Count"
+    },
+    {
+      "Timestamp": "2026-12-17T22:32:00+07:00",
+      "Average": 7.0,
+      "Maximum": 7.0,
+      "Unit": "Count"
+    },
+    {
+      "Timestamp": "2026-12-17T22:33:00+07:00",
+      "Average": 9.0,
+      "Maximum": 9.0,
+      "Unit": "Count"
+    },
+    {
+      "Timestamp": "2026-12-17T22:34:00+07:00",
+      "Average": 9.0,
+      "Maximum": 9.0,
+      "Unit": "Count"
+    },
+    {
+      "Timestamp": "2026-12-17T22:35:00+07:00",
+      "Average": 10.0,
+      "Maximum": 10.0,
+      "Unit": "Count"
+    },
+    {
+      "Timestamp": "2026-12-17T22:36:00+07:00",
+      "Average": 10.0,
+      "Maximum": 10.0,
+      "Unit": "Count"
+    },
+    {
+      "Timestamp": "2026-12-17T22:37:00+07:00",
+      "Average": 10.0,
+      "Maximum": 10.0,
+      "Unit": "Count"
+    },
+    {
+      "Timestamp": "2026-12-17T22:38:00+07:00",
+      "Average": 10.0,
+      "Maximum": 10.0,
+      "Unit": "Count"
+    },
+    {
+      "Timestamp": "2026-12-17T22:39:00+07:00",
+      "Average": 10.0,
+      "Maximum": 10.0,
+      "Unit": "Count"
+    },
+    {
+      "Timestamp": "2026-12-17T22:40:00+07:00",
+      "Average": 10.0,
+      "Maximum": 10.0,
+      "Unit": "Count"
+    },
+    {
+      "Timestamp": "2026-12-17T22:41:00+07:00",
+      "Average": 10.0,
+      "Maximum": 10.0,
+      "Unit": "Count"
+    },
+    {
+      "Timestamp": "2026-12-17T22:42:00+07:00",
+      "Average": 12.0,
+      "Maximum": 12.0,
+      "Unit": "Count"
+    },
+    {
+      "Timestamp": "2026-12-17T22:43:00+07:00",
+      "Average": 12.0,
+      "Maximum": 12.0,
+      "Unit": "Count"
+    },
+    {
+      "Timestamp": "2026-12-17T22:44:00+07:00",
+      "Average": 14.0,
+      "Maximum": 14.0,
+      "Unit": "Count"
+    },
+    {
+      "Timestamp": "2026-12-17T22:45:00+07:00",
+      "Average": 14.0,
+      "Maximum": 14.0,
+      "Unit": "Count"
+    },
+    {
+      "Timestamp": "2026-12-17T22:46:00+07:00",
+      "Average": 14.0,
+      "Maximum": 14.0,
+      "Unit": "Count"
+    },
+    {
+      "Timestamp": "2026-12-17T22:47:00+07:00",
+      "Average": 14.0,
+      "Maximum": 14.0,
+      "Unit": "Count"
+    },
+    {
+      "Timestamp": "2026-12-17T22:48:00+07:00",
+      "Average": 14.0,
+      "Maximum": 14.0,
+      "Unit": "Count"
+    },
+    {
+      "Timestamp": "2026-12-17T22:49:00+07:00",
+      "Average": 14.0,
+      "Maximum": 14.0,
+      "Unit": "Count"
+    },
+    {
+      "Timestamp": "2026-12-17T22:50:00+07:00",
+      "Average": 14.0,
+      "Maximum": 14.0,
+      "Unit": "Count"
+    },
+    {
+      "Timestamp": "2026-12-17T22:51:00+07:00",
+      "Average": 14.0,
+      "Maximum": 14.0,
+      "Unit": "Count"
+    },
+    {
+      "Timestamp": "2026-12-17T22:52:00+07:00",
+      "Average": 14.0,
+      "Maximum": 14.0,
+      "Unit": "Count"
+    }
+  ]
+}

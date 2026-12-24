@@ -1,0 +1,87 @@
+\subsection{Các Chức năng Nghiệp vụ và Thuật toán Cốt lõi}
+
+Hệ thống quản lý và giám sát UAV tập trung vào 5 nhóm chức năng nghiệp vụ chính, mỗi chức năng gắn liền với một thuật toán hoặc mô hình xử lý cụ thể:
+
+\subsubsection{Giám sát hành lang an toàn}
+Mỗi gói tin đo lường gửi lên từ UAV đều được kiểm tra khoảng cách so với tâm vùng bay an toàn (đặt tại khuôn viên ĐH Bách Khoa TP.HCM: vĩ độ $10.7725^\circ$, kinh độ $106.6578^\circ$, bán kính $R_{\text{safe}} = 1.2\,\text{km}$). Hệ thống sử dụng công thức \textbf{Haversine} để tính khoảng cách đường tròn lớn $d$ giữa vị trí UAV $(\varphi_1, \lambda_1)$ và tâm an toàn $(\varphi_2, \lambda_2)$:
+\begin{equation}
+d = 2 R_{\oplus} \arctan2\left(\sqrt{a},\, \sqrt{1 - a}\right), \quad a = \sin^2\!\left(\frac{\Delta\varphi}{2}\right) + \cos\varphi_1 \cos\varphi_2 \sin^2\!\left(\frac{\Delta\lambda}{2}\right)
+\end{equation}
+với $R_{\oplus} = 6371\,\text{km}$. Nếu $d > R_{\text{safe}}$, trạng thái UAV được gắn nhãn \texttt{WARNING\_OFF\_TRACK}; ngược lại là \texttt{SAFE}.
+
+\subsubsection{Máy trạng thái bay của UAV}
+Mỗi UAV vận hành theo một máy trạng thái gồm $6$ chế độ bay: \texttt{ORBIT} (bay tuần tra vòng tròn mặc định), \texttt{FORMATION} (bay theo đội hình đồng bộ), \texttt{AVOID} (né tránh va chạm tạm thời), \texttt{RTH} (quay về điểm xuất phát ở độ cao chỉ định), \texttt{HOVER} (giữ nguyên vị trí trên không) và \texttt{LAND} (hạ cánh và dừng động cơ). Khi nhận lệnh từ đám mây, UAV kiểm tra tính hợp lệ và gửi phản hồi xác nhận ACK theo tiến trình đơn điệu: \texttt{SENT} $\rightarrow$ \texttt{ACCEPTED} $\rightarrow$ \texttt{COMPLETED} (hoặc \texttt{REJECTED}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=2.2cm and 2.8cm,
+    state/.style={rectangle, rounded corners=5pt, draw=blue!60!black, fill=blue!6, thick, minimum width=2.2cm, minimum height=0.85cm, font=\small\ttfamily, align=center},
+    arr/.style={->, >=stealth, thick, draw=black!75},
+    lbl/.style={font=\scriptsize\sffamily, fill=white, inner sep=1.5pt}
+]
+\node[state] (orbit) {ORBIT};
+\node[state, right=of orbit] (form) {FORMATION};
+\node[state, below=1.8cm of orbit] (avoid) {AVOID};
+\node[state, right=of form] (hover) {HOVER};
+\node[state, below=1.8cm of form] (rth) {RTH};
+\node[state, below=1.8cm of hover] (land) {LAND};
+
+\draw[arr] (orbit) -- node[lbl, above] {FORMATION\_SYNC} (form);
+\draw[arr] (form) to[bend left=18] node[lbl, below] {Hết pha / Reset} (orbit);
+\draw[arr] (orbit) to[bend right=15] node[lbl, left] {AVOID\_VECTOR} (avoid);
+\draw[arr] (avoid) to[bend right=15] node[lbl, right] {Hết $8\,\text{s}$} (orbit);
+\draw[arr] (form) -- node[lbl, above] {HOVER} (hover);
+\draw[arr] (form) -- node[lbl, right] {RTH / SWARM\_RTH} (rth);
+\draw[arr] (hover) -- node[lbl, right] {LAND} (land);
+\draw[arr] (rth) -- node[lbl, below] {Về tâm} (land);
+\end{tikzpicture}
+\caption{Máy trạng thái điều khiển bay 6 chế độ của UAV}
+\end{figure}
+
+\subsubsection{Điều phối bay bầy đàn}
+Khi người vận hành phát lệnh điều phối toàn đội bay ($N$ UAV), hệ thống tính toán tham số phân bổ riêng cho từng thiết bị dựa trên thứ tự định danh:
+\begin{itemize}
+    \item \textbf{Đội hình tròn (\texttt{CIRCLE}):} Phân bố đều góc pha $\theta_i = \frac{2\pi i}{N}$ ($i = 0, \dots, N-1$) trên cùng bán kính và độ cao chuẩn.
+    \item \textbf{Đội hình chữ V (\texttt{V\_SHAPE}):} Chia các UAV thành hai nhánh đối xứng qua trục dẫn đầu theo bậc $r_i = \lceil i/2 \rceil$, mỗi bậc tăng dần độ cao $+3\,\text{m}$ để tránh nhiễu động dòng khí.
+    \item \textbf{Thu hồi bầy đàn (\texttt{SWARM\_RTH}):} Phân tầng độ cao hồi hương theo công thức $h_i = h_{\text{base}} + 10 \cdot i\,(\text{m})$, đảm bảo các UAV không va chạm khi cùng tiến về tâm.
+\end{itemize}
+
+\subsubsection{Chống va chạm 3D phân tán}
+Bộ bảo vệ va chạm chạy định kỳ mỗi $0.5\,\text{s}$ trên tầng xử lý nền. Để tránh xung đột khi nhiều tiến trình chạy song song, các tiến trình tranh chấp một \textbf{khóa phân tán} có thời hạn $1.5\,\text{s}$; chỉ duy nhất tiến trình giữ khóa mới được phép tính toán và phát lệnh. Với mọi cặp UAV đang bay (độ cao $> 2\,\text{m}$ và không ở trạng thái \texttt{LAND}), nếu đồng thời thỏa mãn:
+\begin{equation}
+d_{\text{horiz}} < 50\,\text{m} \quad \text{và} \quad |h_A - h_B| < 15\,\text{m}
+\end{equation}
+hệ thống sẽ phát cặp lệnh \texttt{AVOID\_VECTOR} tách tầng ngược chiều: UAV ở cao hơn tăng $+15\,\text{m}$, UAV ở thấp hơn giảm $-15\,\text{m}$ trong thời gian $8\,\text{s}$, đồng thời kích hoạt khóa chống lặp $10\,\text{s}$ cho cặp UAV đó.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    scale=0.88, transform shape,
+    node distance=3.2cm,
+    actor/.style={rectangle, draw=black!75, fill=gray!10, thick, minimum width=2.2cm, minimum height=0.75cm, font=\small\bfseries},
+    msg/.style={->, >=stealth, thick},
+    lbl/.style={font=\scriptsize\sffamily, fill=white, inner sep=1.5pt}
+]
+\node[actor] (op) {Operator / API};
+\node[actor, right=1.8cm of op] (emqx) {EMQX Broker};
+\node[actor, right=1.8cm of emqx] (wrk) {Worker (Leader)};
+\node[actor, right=1.8cm of wrk] (uav) {UAV Fleet};
+
+\draw[dashed, gray] (op.south) -- ++(0,-4.5);
+\draw[dashed, gray] (emqx.south) -- ++(0,-4.5);
+\draw[dashed, gray] (wrk.south) -- ++(0,-4.5);
+\draw[dashed, gray] (uav.south) -- ++(0,-4.5);
+
+\draw[msg, blue!70!black] ($(op.south)+(0,-0.5)$) -- node[lbl, above] {1. Lệnh đội hình / RTH (QoS 1)} ($(emqx.south)+(0,-0.5)$);
+\draw[msg, blue!70!black] ($(emqx.south)+(0,-1.05)$) -- node[lbl, above, pos=0.72] {2. Phát lệnh tới đoàn bay} ($(uav.south)+(0,-1.05)$);
+\draw[msg, green!50!black] ($(uav.south)+(0,-1.65)$) -- node[lbl, above, pos=0.28] {3. ACK (ACCEPTED $\rightarrow$ COMPLETED)} ($(emqx.south)+(0,-1.65)$);
+\draw[msg, green!50!black] ($(emqx.south)+(0,-2.2)$) -- node[lbl, above] {4. Cập nhật ACK} ($(wrk.south)+(0,-2.2)$);
+\draw[msg, red!70!black] ($(wrk.south)+(0,-3.0)$) -- node[lbl, above] {5. $d<50\text{m}, \Delta h<15\text{m} \rightarrow$ AVOID\_VECTOR} ($(emqx.south)+(0,-3.0)$);
+\draw[msg, red!70!black] ($(emqx.south)+(0,-3.65)$) -- node[lbl, above, pos=0.72] {6. Tách tầng $\pm 15\,\text{m}$ trong $8\,\text{s}$} ($(uav.south)+(0,-3.65)$);
+\end{tikzpicture}
+\caption{Luồng điều khiển 2 chiều, xác nhận ACK và tách tầng tránh va chạm 3D}
+\end{figure}
+
+\subsubsection{Giảm mẫu dữ liệu lịch sử}
+Khi phát lại hành trình bay dài (hàng trăm nghìn điểm), việc tải toàn bộ dữ liệu thô gây quá tải trình duyệt. Hệ thống gom nhóm dữ liệu theo các cửa sổ thời gian và trích xuất điểm đại diện cho từng cửa sổ, giúp giữ nguyên hình dạng quỹ đạo mà vẫn giới hạn số điểm trả về ở mức tối ưu cho bản đồ.

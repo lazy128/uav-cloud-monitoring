@@ -1,0 +1,25 @@
+\subsection{Đánh giá theo các tiêu chí đám mây}
+
+Bảng~\ref{tab:eval-summary} đối chiếu các tiêu chí đảm bảo ở Chương~2 với kết quả triển khai và thực nghiệm thực tế trên hai môi trường.
+
+\begin{table}[H]
+\centering
+\caption{Đối chiếu các tiêu chí đám mây với minh chứng thực nghiệm}
+\label{tab:eval-summary}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Tiêu chí} & \textbf{Mức đánh giá} & \textbf{Minh chứng thực nghiệm và phạm vi} \\
+\midrule
+Sẵn sàng cao & Đạt một phần & Các bản sao K3s chạy trên một nút cục bộ. Trên AWS, $2$ API task phân bổ trên $2$ AZ và $4$ worker trên $3$ AZ; broker EC2, RDS và ElastiCache dùng cấu hình đơn thực thể. \\
+Chịu lỗi và tự phục hồi & Đạt (mức thực thể) & Worker thay thế đạt \texttt{Ready} sau $7{,}40\,\text{s}$ trên K3s và \texttt{RUNNING} sau $31{,}05\,\text{s}$ trên ECS; nút EMQX thay thế gia nhập lại cụm sau $23{,}77\,\text{s}$. \\
+Co giãn độc lập & Đạt & Worker tự mở rộng từ $2 \rightarrow 5$ pod trên K3s và $2 \rightarrow 3 \rightarrow 4$ task trên ECS khi tăng tải, trong khi tầng API giữ ổn định $2$ bản sao. \\
+Cân bằng tải và hiệu năng & Đạt & Dưới tải $50$ UAV, CPU $5$ worker K3s cân bằng ở $137$--$155\,\text{mCPU}$; $4$ worker ECS nhận $121{,}43$--$122{,}33\,\text{msg/s}$ (chênh $<0{,}74\%$); ghi lô $p_{95}$ đạt $9{,}60$--$13{,}91\,\text{ms}$. \\
+Lưu trữ đa tầng & Đạt & Redis/ElastiCache giữ trạng thái nóng, TimescaleDB/RDS lưu chuỗi thời gian, API trích xuất thành công nhật ký bay dạng JSON lên MinIO và Amazon S3. \\
+Bảo mật và ACL & Đạt & Kết nối MQTT từ bộ giả lập dùng TLS $8883$, xác thực tài khoản và ACL; AWS bật TLS/SSL cho RDS/ElastiCache, IAM Task Role cho S3 và cô lập \texttt{/metrics} trong VPC. \\
+Khả năng quan sát & Đạt & Prometheus và Grafana giám sát cụm K3s; AWS dùng CloudWatch cho chỉ số dịch vụ và SSM thu chỉ số ứng dụng nội bộ từ các task worker. \\
+Tính khả chuyển & Đạt & Cùng bộ mã nguồn và ảnh container chạy đồng nhất trên K3s (IaaS) và ECS Fargate (PaaS), chỉ thay đổi cấu hình biến môi trường và dịch vụ lưu trữ tương ứng. \\
+\bottomrule
+\end{tabularx}
+\end{table}

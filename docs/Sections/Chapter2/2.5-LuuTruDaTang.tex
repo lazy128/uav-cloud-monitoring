@@ -1,0 +1,8 @@
+\subsection{Lưu trữ Đa tầng (Multi-tier Storage)}
+
+Dữ liệu hành trình UAV vừa cần truy xuất tức thời để hiển thị vị trí hiện tại trên bản đồ, vừa cần lưu trữ dài hạn để phát lại hành trình (Flight Replay) và đối soát sau chuyến bay. Hệ thống phân tách 3 tầng lưu trữ chuyên biệt:
+\begin{itemize}
+    \item \textbf{Tầng Nóng (Hot Storage -- In-Memory):} Lưu trạng thái mới nhất của từng UAV, đoạn đường bay gần nhất, trạng thái xác nhận lệnh (ACK) và khóa phân tán trong bộ nhớ RAM, kèm thời gian sống (Time-To-Live -- TTL) để tự động dọn dẹp các UAV đã ngắt kết nối.
+    \item \textbf{Tầng Ấm (Warm Storage -- Time-Series):} Lưu trữ toàn bộ chuỗi thời gian tọa độ 3D phục vụ truy vấn theo khoảng thời gian và giảm mẫu (Downsampling) cho tính năng phát lại hành trình dài.
+    \item \textbf{Tầng Lạnh (Cold Storage -- Object Storage):} Lưu trữ vĩnh viễn các tệp nhật ký chuyến bay hoàn chỉnh dưới dạng đối tượng bất biến, tối ưu dung lượng và dễ dàng tải về.
+\end{itemize}

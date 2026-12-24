@@ -1,0 +1,14 @@
+[
+    {
+        "Service": "uav-backend-api",
+        "Running": 2,
+        "Desired": 2,
+        "Launch": "FARGATE"
+    },
+    {
+        "Service": "uav-backend-worker",
+        "Running": 2,
+        "Desired": 2,
+        "Launch": "FARGATE"
+    }
+]

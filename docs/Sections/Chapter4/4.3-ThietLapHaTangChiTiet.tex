@@ -1,0 +1,33 @@
+\subsection{Thiết lập Hạ tầng và Cấu hình Chi tiết}
+
+Hệ thống được định nghĩa hoàn toàn bằng mã (Infrastructure as Code) qua bộ manifest từ \texttt{00} đến \texttt{11} trong thư mục \texttt{infra/k8s/}, tập trung vào các thiết lập trọng tâm sau:
+
+\begin{itemize}
+    \item \textbf{Đóng gói Container và Tách vai trò (\texttt{BACKEND\_MODE}):} Toàn bộ ứng dụng sử dụng 3 Docker image chạy dưới quyền \texttt{non-root} (\texttt{uav-backend}, \texttt{uav-frontend}, \texttt{uav-simulator}). Riêng image \texttt{uav-backend} được tái sử dụng cho cả hai Deployment: \texttt{backend} (\texttt{BACKEND\_MODE=api}) phục vụ REST API và \texttt{backend-worker} (\texttt{BACKEND\_MODE=worker}) chuyên tiếp nhận MQTT và điều phối tránh va chạm.
+    \item \textbf{Cụm EMQX 5.8 (2 Nodes) và Bảo mật MQTT:} Triển khai dưới dạng \texttt{StatefulSet} kết hợp Headless Service để định danh tĩnh qua FQDN và lưu trạng thái cụm trên Mnesia PVC. Cổng \texttt{8883} mở qua \texttt{LoadBalancer} có bật TLS 1 chiều; toàn bộ kết nối đều bật xác thực Username/Password và phân quyền ACL mặc định từ chối (\texttt{no\_match = deny}). Các Pod Worker dùng Shared Subscription (\texttt{\$share/workers/...}) để chia đều gói tin.
+    \item \textbf{Định tuyến Traefik Ingress (L7):} Định tuyến đường dẫn \texttt{/} tới Frontend (2 Pods Nginx stateless) và \texttt{/api}, \texttt{/health} tới Backend API; tuyệt đối không công khai đường dẫn \texttt{/metrics} ra ngoài cụm.
+    \item \textbf{Co giãn tự động (HPA v2) và Giám sát:} Cấu hình HPA riêng cho \texttt{backend} và \texttt{backend-worker} với thông số chuẩn hóa ở Bảng~\ref{tab:k8s-params}. Prometheus thu thập metrics nội bộ từ API, Worker và cAdvisor của K3s, kết nối trực tiếp tới Grafana đã nạp sẵn dashboard \texttt{uav-cloud-overview.json}.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Các thông số thiết lập trọng yếu trên cụm Kubernetes (K3s)}
+\label{tab:k8s-params}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{|p{4.5cm}|p{3.8cm}|X|}
+\hline
+\textbf{Thành phần / Manifest} & \textbf{Thông số chính} & \textbf{Giá trị \& Mục đích} \\
+\hline
+\texttt{01-emqx-broker.yaml} & Replicas / Ports & 2 Nodes StatefulSet; \texttt{8883} (TLS), \texttt{1883} (nội bộ). \\
+\hline
+\texttt{05-backend.yaml} & Probes / Grace Period & Liveness \& Readiness (\texttt{/health/ready}); \texttt{30s} graceful shutdown. \\
+\hline
+\texttt{08-hpa.yaml} & Min--Max / Target CPU & $2$--$5$ Pods; ngưỡng CPU $60\%$; \texttt{stabilizationWindowSeconds: 60}. \\
+\hline
+\texttt{03b-timescaledb.yaml} & Storage / Persistence & StatefulSet 1 Node kèm PVC lưu chuỗi thời gian \texttt{uav\_telemetry}. \\
+\hline
+\texttt{10-prometheus} \& \texttt{11-grafana} & Scrape / Dashboard & Scrape nội bộ ClusterIP mỗi $5\text{s}$--$15\text{s}$; Grafana có PVC lưu cấu hình. \\
+\hline
+\end{tabularx}
+\renewcommand{\arraystretch}{1}
+\end{table}

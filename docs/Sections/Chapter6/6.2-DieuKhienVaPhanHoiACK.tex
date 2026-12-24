@@ -1,0 +1,15 @@
+\subsection{Bảng Điều khiển 2 chiều và Phản hồi ACK}
+
+Từ thanh điều khiển bên cạnh bản đồ, người vận hành có thể thực hiện hai nhóm thao tác:
+\begin{itemize}
+    \item \textbf{Điều khiển đơn chiếc:} Chọn một UAV cụ thể để gửi lệnh \texttt{HOVER} (dừng giữ vị trí), \texttt{RTH} (quay về tâm) hoặc \texttt{LAND} (hạ cánh).
+    \item \textbf{Điều phối bầy đàn:} Phát lệnh đồng bộ toàn đội bay như \texttt{FORMATION\_SYNC} (đội hình tròn \texttt{CIRCLE} hoặc chữ V \texttt{V\_SHAPE}) và \texttt{SWARM\_RTH} (thu hồi phân tầng độ cao).
+\end{itemize}
+Trạng thái xác nhận lệnh (\texttt{SENT} $\rightarrow$ \texttt{ACCEPTED} $\rightarrow$ \texttt{COMPLETED}) được cập nhật trực tiếp trên giao diện ngay khi Worker nhận gói tin ACK từ UAV.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{Images/ui_swarm_control.png}
+\caption{Bảng điều khiển đơn chiếc, điều phối bầy đàn và trạng thái phản hồi ACK}
+\label{fig:ui-swarm}
+\end{figure}

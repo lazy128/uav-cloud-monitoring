@@ -1,0 +1,7 @@
+\subsection{Bảo mật Đường truyền và Phân quyền (Security \& ACL)}
+
+\begin{itemize}
+    \item Toàn bộ kênh truyền dữ liệu từ UAV lên đám mây phải được mã hóa bằng giao thức TLS và xác thực (Authentication) bằng thông tin định danh hợp lệ.
+    \item Áp dụng nguyên tắc đặc quyền tối thiểu (Least Privilege) thông qua danh sách kiểm soát truy cập (Access Control List -- ACL): mỗi thiết bị chỉ được phép gửi và nhận đúng kênh thông điệp (topic) thuộc quyền sở hữu của mình.
+    \item Các cổng giao tiếp nội bộ của cơ sở dữ liệu và hệ thống thu thập chỉ số phải được cô lập hoàn toàn trong mạng nội bộ, không phơi bày ra mạng công cộng.
+\end{itemize}

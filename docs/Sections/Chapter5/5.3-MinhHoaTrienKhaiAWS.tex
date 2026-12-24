@@ -1,0 +1,54 @@
+\subsection{Ảnh minh họa triển khai trên AWS Console}
+
+Hình~\ref{fig:aws-compute-console} và Hình~\ref{fig:aws-storage-console} ghi nhận trạng thái vận hành thực tế của tầng tính toán (ECS Fargate, EC2) và ba tầng lưu trữ (ElastiCache Redis, RDS PostgreSQL, Amazon S3) khi triển khai hệ thống trên AWS Console tại vùng Sydney (\texttt{ap-southeast-2}). Các chỉ số hiệu năng, co giãn và chịu lỗi chi tiết được trình bày ở Chương~7.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.98\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{Images/aws_ecs_services.png}
+    \caption{Amazon ECS Fargate đang chạy hai task API và hai task worker}
+    \label{fig:aws-ecs-console}
+\end{subfigure}
+
+\vspace{0.35cm}
+
+\begin{subfigure}[b]{0.98\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{Images/aws_ec2_emqx.png}
+    \caption{Máy chủ Amazon EC2 \texttt{t3.small} chạy EMQX và bộ giả lập, đạt trạng thái kiểm tra \texttt{3/3}}
+    \label{fig:aws-ec2-console}
+\end{subfigure}
+\caption{Trạng thái tầng tính toán khi triển khai trên AWS Console}
+\label{fig:aws-compute-console}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.98\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{Images/aws_elasticache.png}
+    \caption{Tầng nóng dùng Amazon ElastiCache Redis 7.1.0 (\texttt{cache.t4g.micro})}
+    \label{fig:aws-redis-console}
+\end{subfigure}
+
+\vspace{0.25cm}
+
+\begin{subfigure}[b]{0.98\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{Images/aws_rds.png}
+    \caption{Tầng ấm dùng Amazon RDS for PostgreSQL (\texttt{db.t4g.micro}, trạng thái \texttt{Available})}
+    \label{fig:aws-rds-console}
+\end{subfigure}
+
+\vspace{0.25cm}
+
+\begin{subfigure}[b]{0.98\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{Images/aws_s3.png}
+    \caption{Tầng lạnh dùng bucket Amazon S3 lưu nhật ký bay tại Sydney}
+    \label{fig:aws-s3-console}
+\end{subfigure}
+\caption{Trạng thái ba tầng lưu trữ khi triển khai trên AWS Console}
+\label{fig:aws-storage-console}
+\end{figure}

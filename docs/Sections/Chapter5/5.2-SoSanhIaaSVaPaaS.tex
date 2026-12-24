@@ -1,0 +1,30 @@
+\subsection{So sánh hai môi trường triển khai}
+
+Bảng~\ref{tab:iaas-vs-paas} đối chiếu trách nhiệm vận hành và kết quả thực nghiệm giữa hai môi trường khi chạy cùng một bộ mã nguồn ứng dụng (các số liệu hiệu năng lấy từ kịch bản tải cao $50$ UAV ở Chương~7).
+
+\begin{table}[H]
+\centering
+\caption{So sánh triển khai IaaS (Kubernetes K3s) và PaaS (AWS Managed Services)}
+\label{tab:iaas-vs-paas}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{|p{3.0cm}|X|X|}
+\hline
+\textbf{Tiêu chí} & \textbf{IaaS (K3s Tự quản lý)} & \textbf{PaaS (AWS Managed Services)} \\
+\hline
+\textbf{Vận hành} & Nhóm tự quản lý cụm K3s, chứng chỉ, vùng lưu trữ và giám sát nút. & AWS quản lý Fargate, RDS, ElastiCache, S3 và CloudWatch; nhóm quản lý EMQX trên EC2 và cấu hình hạ tầng Terraform. \\
+\hline
+\textbf{Co giãn worker} & HPA tăng từ $2$ lên $5$ pod \texttt{Ready} sau $54{,}7\,\text{s}$; khi hạ tải, số pod giảm về $2$ sau $109{,}2\,\text{s}$. & ECS tăng từ $2 \rightarrow 3 \rightarrow 4$ task; hai bước kích hoạt tại $+396{,}3\,\text{s}$ và $+516{,}3\,\text{s}$, hoàn tất tại $+429{,}3\,\text{s}$ và $+551{,}2\,\text{s}$. \\
+\hline
+\textbf{Tự phục hồi} & Pod worker thay thế đạt \texttt{Ready} sau $7{,}40\,\text{s}$; pod EMQX thay thế gia nhập lại cụm sau $23{,}77\,\text{s}$. & Task worker thay thế đạt trạng thái \texttt{RUNNING} sau $31{,}05\,\text{s}$; ba task còn lại tiếp tục tiếp nhận và ghi dữ liệu liên tục. \\
+\hline
+\textbf{Hiệu năng nội bộ} & $5$ worker nhận $484{,}51$ bản tin/s, ghi lô $p_{95} = 9{,}60\,\text{ms}$; độ trễ HTTP của \texttt{/api/uavs} đạt $p_{50} = 11{,}82\,\text{ms}$. & $4$ worker nhận $486{,}71$ bản tin/s, ghi lô $p_{95} = 13{,}91\,\text{ms}$; độ trễ HTTP nội bộ VPC của \texttt{/api/uavs} đạt $p_{50} = 15{,}49\,\text{ms}$. \\
+\hline
+\textbf{Bảo mật \& chi phí} & Tự quản lý Secret, chính sách mạng và chứng chỉ; chi phí phụ thuộc máy chủ vận hành. & Dùng IAM Task Role cho S3, mã hóa phía máy chủ \texttt{AES256} và TLS cho ElastiCache, RDS; chi phí linh hoạt theo mức sử dụng (pay-as-you-go). \\
+\hline
+\textbf{Khả năng chuyển đổi} & Dùng tài nguyên Kubernetes chuẩn; cấu hình lưu trữ và mạng phụ thuộc hạ tầng triển khai. & Tài nguyên Terraform và IAM gắn với AWS; ứng dụng vẫn dùng các giao thức chuẩn MQTT, Redis, PostgreSQL và S3. \\
+\hline
+\end{tabularx}
+\renewcommand{\arraystretch}{1}
+\end{table}
+
+Lưu ý rằng cụm K3s chạy cục bộ trên máy chủ Intel Core i7-12700H dùng chung tài nguyên, trong khi môi trường AWS sử dụng cấu hình quy mô nhỏ (Fargate $0{,}25\,\text{vCPU}$ / $512\,\text{MiB}$ mỗi task, RDS \texttt{db.t4g.micro}, ElastiCache \texttt{cache.t4g.micro} kèm TLS/SSL qua mạng VPC đa AZ). Do đó, độ trễ cao hơn trên AWS phản ánh một phần giới hạn tài nguyên cấp phát và độ trễ mạng thực tế, không đồng nghĩa mô hình PaaS chậm hơn IaaS.

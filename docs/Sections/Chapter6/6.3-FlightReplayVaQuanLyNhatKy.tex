@@ -1,0 +1,19 @@
+\subsection{Phát lại Hành trình (Flight Replay) và Quản lý Nhật ký}
+
+Màn hình \textit{Flight Replay} cho phép chọn bất kỳ UAV nào và khoảng thời gian cụ thể để phát lại toàn bộ quỹ đạo bay đã lưu trong TimescaleDB, kết hợp cơ chế giảm mẫu tự động giúp trình duyệt hiển thị mượt mà ngay cả với hành trình hàng trăm nghìn điểm.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{Images/ui_replay.png}
+\caption{Giao diện Flight Replay phát lại quỹ đạo lịch sử từ TimescaleDB}
+\label{fig:ui-replay}
+\end{figure}
+
+Màn hình \textit{Flight Logs} cho phép người vận hành đóng gói toàn bộ hành trình từ TimescaleDB đẩy lên lưu trữ vĩnh viễn trên MinIO S3, đồng thời liệt kê, xem trước và tải xuống các tệp nhật ký chuyến bay dưới định dạng JSON hoặc CSV.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{Images/ui_logs.png}
+\caption{Giao diện quản lý và xuất nhật ký chuyến bay từ MinIO S3}
+\label{fig:ui-logs}
+\end{figure}

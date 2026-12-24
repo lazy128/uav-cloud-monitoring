@@ -1,0 +1,7 @@
+\subsection{Khả năng Co giãn Độc lập (Independent Horizontal Scaling)}
+
+Lưu lượng dữ liệu trong hệ thống UAV biến động mạnh theo số lượng thiết bị đang bay và tần suất phát tin:
+\begin{itemize}
+    \item Tải của tầng giao diện và API (phục vụ người vận hành) khác biệt hoàn toàn với tải của tầng tiếp nhận dữ liệu đo lường (Ingestion Worker từ hàng chục UAV). Hệ thống phải cho phép mở rộng tự động theo chiều ngang (Horizontal Auto-scaling) riêng biệt từng tầng dựa trên mức sử dụng CPU thực tế.
+    \item Cơ chế co giãn cần đi kèm cửa sổ ổn định (Stabilization Window) nhằm tránh hiện tượng bật và tắt thực thể liên tục (flapping) khi tải dao động ngắn hạn.
+\end{itemize}

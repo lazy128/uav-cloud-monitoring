@@ -1,0 +1,24 @@
+\subsection{Ánh xạ Công nghệ Hạ tầng với Các Tiêu chí Đảm bảo}
+
+Để đáp ứng các tiêu chí đám mây đã đề ra ở Chương 2 trên mô hình IaaS tự quản lý, hệ thống sử dụng bộ công nghệ điều phối, trung gian thông điệp và lưu trữ dựa trên \textbf{Docker}, \textbf{Kubernetes (K3s)}~\cite{k8s_docs}, \textbf{EMQX}~\cite{emqx_docs}, \textbf{Redis}~\cite{redis_docs} và \textbf{TimescaleDB}~\cite{timescale_docs} như Bảng~\ref{tab:iaas-mapping}.
+
+\begin{table}[H]
+\centering
+\caption{Ánh xạ công nghệ hạ tầng IaaS (K3s) với các tiêu chí đảm bảo}
+\label{tab:iaas-mapping}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|p{4.2cm}|p{4.5cm}|X|}
+\hline
+\textbf{Tiêu chí Đảm bảo} & \textbf{Công nghệ Hạ tầng} & \textbf{Cơ chế Đáp ứng} \\
+\hline
+Sẵn sàng cao \& Chịu lỗi & K3s Deployment ($\ge 2$ replicas), EMQX StatefulSet ($2$ nodes), Probes & Tự khởi tạo Pod khi lỗi, duy trì cụm EMQX không SPOF qua Mnesia PVC. \\
+\hline
+Co giãn \& Cân bằng tải & Traefik Ingress (L7), K3s LoadBalancer (L4), EMQX Shared Sub, HPA v2 & Chia tải HTTP, MQTT TLS và gói tin worker; tự động scale $2$--$5$ Pods theo CPU. \\
+\hline
+Lưu trữ đa tầng & Redis, TimescaleDB StatefulSet, MinIO Deployment + PVC & Tách biệt RAM, Time-Series (PVC) và Object Storage ngay trong cụm K3s. \\
+\hline
+Bảo mật \& Quan sát & EMQX TLS 8883 + ACL, ClusterIP, Prometheus, Grafana & Mã hóa đường truyền, cô lập cổng nội bộ, thu thập metrics thời gian thực. \\
+\hline
+\end{tabularx}
+\renewcommand{\arraystretch}{1}
+\end{table}

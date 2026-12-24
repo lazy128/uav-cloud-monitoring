@@ -1,0 +1,12 @@
+\subsection{Màn hình Giám sát Bản đồ Thời gian thực}
+
+Giao diện chính (\textit{Operations}) được xây dựng bằng React, TypeScript, Tailwind CSS và thư viện bản đồ Leaflet, phục vụ qua Nginx. Bản đồ hiển thị đồng thời vị trí $50$ UAV theo thời gian thực, đuôi quỹ đạo bay tối đa $100$ điểm gần nhất, vòng tròn hành lang an toàn ($R = 1.2\,\text{km}$) và các vùng cấm bay nạp từ tệp GeoJSON.
+
+Toàn bộ dữ liệu cập nhật trên bản đồ được gom trong một lần gọi REST API duy nhất mỗi chu kỳ làm mới, giúp loại bỏ hoàn toàn tình trạng nghẽn mạng do gửi nhiều yêu cầu rời rạc theo từng UAV.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{Images/ui_operations_map.png}
+\caption{Giao diện bản đồ giám sát UAV thời gian thực với Live Trail và HUD thông số}
+\label{fig:ui-map}
+\end{figure}

@@ -1,0 +1,6 @@
+\subsection{Cân bằng tải và Hiệu năng Xử lý (Load Balancing \& Performance)}
+
+\begin{itemize}
+    \item \textbf{Cân bằng tải đa tầng (Multi-tier Load Balancing):} Áp dụng phân phối tải đồng đều ở cả tầng mạng (Layer 4 cho kết nối MQTT), tầng ứng dụng (Layer 7 cho HTTP REST API) và tầng thông điệp (Shared Subscriptions chia đều gói tin cho các Worker).
+    \item \textbf{Xử lý bất đồng bộ (Asynchronous Processing):} Tác vụ ghi dữ liệu lịch sử xuống đĩa không được phép làm chậm luồng nhận gói tin thời gian thực (Non-blocking Ingestion). Hệ thống sử dụng hàng đợi đệm trong bộ nhớ kết hợp ghi theo lô (Micro-batch) để đạt thông lượng cao (Throughput hàng trăm bản ghi/giây) mà vẫn giữ độ trễ (Latency) đọc trạng thái tức thời dưới $5\,\text{ms}$.
+\end{itemize}

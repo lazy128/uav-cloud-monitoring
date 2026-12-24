@@ -1,0 +1,355 @@
+{
+  "started_utc": "2026-12-17T15:28:42.575015+00:00",
+  "scale_down_timeline": [
+    {
+      "t_s": 0.4,
+      "workers": 5,
+      "api": 2,
+      "hpa": {
+        "backend-hpa": {
+          "current": 2,
+          "desired": 2,
+          "cpu_pct": 5
+        },
+        "backend-worker-hpa": {
+          "current": 5,
+          "desired": 5,
+          "cpu_pct": 32
+        }
+      }
+    },
+    {
+      "t_s": 15.8,
+      "workers": 5,
+      "api": 2,
+      "hpa": {
+        "backend-hpa": {
+          "current": 2,
+          "desired": 2,
+          "cpu_pct": 5
+        },
+        "backend-worker-hpa": {
+          "current": 5,
+          "desired": 5,
+          "cpu_pct": 10
+        }
+      }
+    },
+    {
+      "t_s": 31.5,
+      "workers": 5,
+      "api": 2,
+      "hpa": {
+        "backend-hpa": {
+          "current": 2,
+          "desired": 2,
+          "cpu_pct": 4
+        },
+        "backend-worker-hpa": {
+          "current": 5,
+          "desired": 5,
+          "cpu_pct": 10
+        }
+      }
+    },
+    {
+      "t_s": 47.0,
+      "workers": 4,
+      "api": 2,
+      "hpa": {
+        "backend-hpa": {
+          "current": 2,
+          "desired": 2,
+          "cpu_pct": 4
+        },
+        "backend-worker-hpa": {
+          "current": 5,
+          "desired": 4,
+          "cpu_pct": 9
+        }
+      }
+    },
+    {
+      "t_s": 62.6,
+      "workers": 4,
+      "api": 2,
+      "hpa": {
+        "backend-hpa": {
+          "current": 2,
+          "desired": 2,
+          "cpu_pct": 8
+        },
+        "backend-worker-hpa": {
+          "current": 4,
+          "desired": 4,
+          "cpu_pct": 15
+        }
+      }
+    },
+    {
+      "t_s": 78.0,
+      "workers": 3,
+      "api": 2,
+      "hpa": {
+        "backend-hpa": {
+          "current": 2,
+          "desired": 2,
+          "cpu_pct": 6
+        },
+        "backend-worker-hpa": {
+          "current": 4,
+          "desired": 3,
+          "cpu_pct": 15
+        }
+      }
+    },
+    {
+      "t_s": 93.6,
+      "workers": 3,
+      "api": 2,
+      "hpa": {
+        "backend-hpa": {
+          "current": 2,
+          "desired": 2,
+          "cpu_pct": 10
+        },
+        "backend-worker-hpa": {
+          "current": 3,
+          "desired": 3,
+          "cpu_pct": 13
+        }
+      }
+    },
+    {
+      "t_s": 109.2,
+      "workers": 2,
+      "api": 2,
+      "hpa": {
+        "backend-hpa": {
+          "current": 2,
+          "desired": 2,
+          "cpu_pct": 6
+        },
+        "backend-worker-hpa": {
+          "current": 2,
+          "desired": 2,
+          "cpu_pct": 12
+        }
+      }
+    }
+  ],
+  "warm_baseline_5uav": {
+    "start_utc": "2026-12-17T15:31:02.140784+00:00",
+    "end_utc": "2026-12-17T15:33:02.141209+00:00",
+    "workers": 2,
+    "api": 2,
+    "received_msg_per_s": 4.981525077365685,
+    "written_rows_per_s": 4.998852045925901,
+    "batch_write_p50_ms": 6.417410430687278,
+    "batch_write_p95_ms": 9.882812306919968,
+    "dropped_in_120s": 0.0,
+    "flush_errors_in_120s": 0.0
+  },
+  "swarm_command": {
+    "elapsed_ms": 20.370268000078795,
+    "response": {
+      "status": "swarm_command_sent",
+      "command_id": "swarm-1d0bcbe2",
+      "command": "FORMATION_SYNC",
+      "formation": "CIRCLE",
+      "execute_at": 1797521587.483,
+      "uav_count": 5,
+      "assignments": {
+        "UAV-01": {
+          "phase_rad": 0.0,
+          "radius_km": 0.5,
+          "angular_speed": 0.08,
+          "target_alt": 60.0
+        },
+        "UAV-02": {
+          "phase_rad": 1.2566,
+          "radius_km": 0.5,
+          "angular_speed": 0.08,
+          "target_alt": 60.0
+        },
+        "UAV-03": {
+          "phase_rad": 2.5133,
+          "radius_km": 0.5,
+          "angular_speed": 0.08,
+          "target_alt": 60.0
+        },
+        "UAV-04": {
+          "phase_rad": 3.7699,
+          "radius_km": 0.5,
+          "angular_speed": 0.08,
+          "target_alt": 60.0
+        },
+        "UAV-05": {
+          "phase_rad": 5.0265,
+          "radius_km": 0.5,
+          "angular_speed": 0.08,
+          "target_alt": 60.0
+        }
+      }
+    }
+  },
+  "clean_scale_out_2_to_5": {
+    "reached_5_workers_seconds": 54.7,
+    "timeline": [
+      {
+        "t_s": 1.2,
+        "workers": 2,
+        "api": 2,
+        "hpa": {
+          "backend-hpa": {
+            "current": 2,
+            "desired": 2,
+            "cpu_pct": 7
+          },
+          "backend-worker-hpa": {
+            "current": 2,
+            "desired": 2,
+            "cpu_pct": 16
+          }
+        }
+      },
+      {
+        "t_s": 11.8,
+        "workers": 2,
+        "api": 2,
+        "hpa": {
+          "backend-hpa": {
+            "current": 2,
+            "desired": 2,
+            "cpu_pct": 10
+          },
+          "backend-worker-hpa": {
+            "current": 2,
+            "desired": 2,
+            "cpu_pct": 12
+          }
+        }
+      },
+      {
+        "t_s": 22.6,
+        "workers": 2,
+        "api": 2,
+        "hpa": {
+          "backend-hpa": {
+            "current": 2,
+            "desired": 2,
+            "cpu_pct": 10
+          },
+          "backend-worker-hpa": {
+            "current": 2,
+            "desired": 2,
+            "cpu_pct": 12
+          }
+        }
+      },
+      {
+        "t_s": 33.3,
+        "workers": 3,
+        "api": 2,
+        "hpa": {
+          "backend-hpa": {
+            "current": 2,
+            "desired": 2,
+            "cpu_pct": 14
+          },
+          "backend-worker-hpa": {
+            "current": 2,
+            "desired": 3,
+            "cpu_pct": 86
+          }
+        }
+      },
+      {
+        "t_s": 43.8,
+        "workers": 3,
+        "api": 2,
+        "hpa": {
+          "backend-hpa": {
+            "current": 2,
+            "desired": 2,
+            "cpu_pct": 7
+          },
+          "backend-worker-hpa": {
+            "current": 3,
+            "desired": 5,
+            "cpu_pct": 182
+          }
+        }
+      },
+      {
+        "t_s": 54.7,
+        "workers": 5,
+        "api": 2,
+        "hpa": {
+          "backend-hpa": {
+            "current": 2,
+            "desired": 2,
+            "cpu_pct": 7
+          },
+          "backend-worker-hpa": {
+            "current": 3,
+            "desired": 5,
+            "cpu_pct": 182
+          }
+        }
+      },
+      {
+        "t_s": 65.6,
+        "workers": 5,
+        "api": 2,
+        "hpa": {
+          "backend-hpa": {
+            "current": 2,
+            "desired": 2,
+            "cpu_pct": 6
+          },
+          "backend-worker-hpa": {
+            "current": 5,
+            "desired": 5,
+            "cpu_pct": 272
+          }
+        }
+      },
+      {
+        "t_s": 76.3,
+        "workers": 5,
+        "api": 2,
+        "hpa": {
+          "backend-hpa": {
+            "current": 2,
+            "desired": 2,
+            "cpu_pct": 7
+          },
+          "backend-worker-hpa": {
+            "current": 5,
+            "desired": 5,
+            "cpu_pct": 215
+          }
+        }
+      },
+      {
+        "t_s": 87.0,
+        "workers": 5,
+        "api": 2,
+        "hpa": {
+          "backend-hpa": {
+            "current": 2,
+            "desired": 2,
+            "cpu_pct": 7
+          },
+          "backend-worker-hpa": {
+            "current": 5,
+            "desired": 5,
+            "cpu_pct": 173
+          }
+        }
+      }
+    ]
+  },
+  "finished_utc": "2026-12-17T15:34:36.914843+00:00"
+}

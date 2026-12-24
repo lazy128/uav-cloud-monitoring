@@ -1,0 +1,69 @@
+{
+  "metadata": {
+    "environment": "Local k3d, K3s v1.35.5+k3s1, source cdd4fa5",
+    "scenario": "baseline-5-uavs-1hz",
+    "duration_seconds": 120,
+    "warmup_seconds": 60,
+    "step_seconds": 5,
+    "rolling_rate_window_seconds": 60,
+    "replica_definition": "Pods that Prometheus successfully scraped (up=1), as observed at each evaluation."
+  },
+  "errors": [],
+  "start_utc": "2026-12-17T13:41:00+00:00",
+  "end_utc": "2026-12-17T13:43:00+00:00",
+  "start_epoch": 1797514860,
+  "end_epoch": 1797514980,
+  "range_metrics": {
+    "received_messages_per_second": {
+      "samples": 25,
+      "expected_samples": 25,
+      "missing_samples": 0,
+      "min": 4.97133318818492,
+      "median": 5.007574864563491,
+      "max": 5.018455552121026,
+      "mean": 4.993799367615451
+    },
+    "written_rows_per_second": {
+      "samples": 25,
+      "expected_samples": 25,
+      "missing_samples": 0,
+      "min": 4.935001315801701,
+      "median": 4.982089932178119,
+      "max": 5.049954586739327,
+      "mean": 4.983640955681941
+    },
+    "batch_write_p95_ms": {
+      "samples": 25,
+      "expected_samples": 25,
+      "missing_samples": 0,
+      "min": 49.47912894393526,
+      "median": 80.78947368421052,
+      "max": 88.8392857142857,
+      "mean": 76.04305879990984
+    },
+    "scrapeable_api_pods": {
+      "samples": 25,
+      "expected_samples": 25,
+      "missing_samples": 0,
+      "min": 2.0,
+      "median": 2.0,
+      "max": 2.0,
+      "mean": 2.0
+    },
+    "scrapeable_worker_pods": {
+      "samples": 25,
+      "expected_samples": 25,
+      "missing_samples": 0,
+      "min": 2.0,
+      "median": 2.0,
+      "max": 2.0,
+      "mean": 2.0
+    }
+  },
+  "window_metrics": {
+    "received_messages_per_second": 4.99991319595146,
+    "written_rows_per_second": 4.96519157653513,
+    "batch_write_p95_ms": 80.0
+  },
+  "status": "complete"
+}

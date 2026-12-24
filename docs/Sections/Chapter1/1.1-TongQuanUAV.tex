@@ -1,0 +1,31 @@
+\subsection{Khái niệm UAV và Mô hình bay VLOS / BVLOS}
+
+Thiết bị bay không người lái (UAV) là phương tiện bay không có phi công điều khiển trực tiếp trên khoang, hoạt động dựa trên bộ điều khiển từ xa hoặc hệ thống tự hành tích hợp cảm biến định vị vệ tinh GPS, đơn vị đo lường quán tính và kênh truyền dữ liệu không dây. Trong những năm gần đây, UAV được ứng dụng rộng rãi trong nhiều lĩnh vực như giám sát hạ tầng, nông nghiệp chính xác, cứu hộ cứu nạn, lập bản đồ địa hình và vận chuyển hàng hóa.
+
+Theo quy định hàng không dân dụng (ICAO, FAA)~\cite{icao_utm, faa_bvlos} và phương thức vận hành, hoạt động bay UAV được chia thành hai mô hình chính:
+\begin{itemize}
+    \item \textbf{VLOS (Bay trong tầm nhìn trực tiếp):} Người điều khiển duy trì quan sát trực tiếp UAV bằng mắt thường trong suốt chuyến bay. Phạm vi hoạt động bị giới hạn (thường dưới $500\,\text{m}$), phù hợp với các tác vụ đơn lẻ, quy mô nhỏ và ít phụ thuộc vào hạ tầng viễn thông.
+    \item \textbf{BVLOS (Bay ngoài tầm nhìn trực tiếp):} UAV hoạt động vượt ra ngoài tầm quan sát vật lý của người vận hành, dựa hoàn toàn vào dữ liệu đo lường từ xa, bản đồ số và lệnh điều khiển qua mạng truyền thông (4G/5G, vệ tinh hoặc liên kết vô tuyến tầm xa). Mô hình BVLOS là nền tảng bắt buộc cho các hệ thống giám sát diện rộng và điều phối nhiều UAV đồng thời.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{So sánh hai mô hình vận hành UAV: VLOS và BVLOS}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|p{3.6cm}|X|X|}
+\hline
+\textbf{Tiêu chí} & \textbf{VLOS (Trong tầm nhìn)} & \textbf{BVLOS (Ngoài tầm nhìn)} \\
+\hline
+Phạm vi hoạt động & Ngắn (giới hạn theo tầm mắt, $< 500\,\text{m}$). & Rộng (hàng km đến hàng chục km). \\
+\hline
+Kênh giám sát & Quan sát trực tiếp bằng mắt thường. & Dữ liệu thời gian thực (tọa độ 3D, pin, vận tốc) qua mạng. \\
+\hline
+Điều khiển & Tay cầm vô tuyến điểm-điểm. & Điều khiển 2 chiều qua đám mây, hỗ trợ lệnh bầy đàn. \\
+\hline
+An toàn bay & Người lái tự quan sát và né tránh vật cản. & Cần hành lang an toàn và cơ chế tránh va chạm tự động. \\
+\hline
+Yêu cầu hạ tầng & Thấp, xử lý cục bộ. & Cao: độ trễ thấp, sẵn sàng cao, lưu trữ lịch sử bay tập trung. \\
+\hline
+\end{tabularx}
+\renewcommand{\arraystretch}{1}
+\end{table}

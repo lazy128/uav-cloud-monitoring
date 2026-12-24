@@ -1,0 +1,13 @@
+\subsection{Hạn chế hiện tại}
+\begin{itemize}
+    \item \textbf{Phạm vi hạ tầng.} Cụm K3s thử nghiệm chạy trên một nút cục bộ với mỗi dịch vụ lưu trữ gồm một pod. Môi trường AWS triển khai EMQX đơn nút trên EC2 và RDS/ElastiCache cấu hình Single-AZ; các bài đo độ trễ HTTP thực hiện qua địa chỉ nội bộ VPC, chưa bao gồm đường truy cập từ trình duyệt qua CloudFront và ALB.
+    \item \textbf{Khả năng đối chiếu hiệu năng.} Hai môi trường có sự chênh lệch đáng kể về phần cứng cấp phát (máy chủ i7 cục bộ so với Fargate $0{,}25\,\text{vCPU}$ và các phiên bản \texttt{t4g.micro}) cũng như phương thức thu thập chỉ số. Việc định lượng tỷ lệ mất gói tin đầu cuối theo từng bản tin cần bổ sung cơ chế định danh tuần tự từ thiết bị phát đến bản ghi cơ sở dữ liệu.
+    \item \textbf{Điều phối và xác thực.} Tác vụ tránh va chạm 3D hiện xử lý tập trung tại worker, với bộ đếm chống lặp lệnh lưu trong bộ nhớ tiến trình nên có thể bị đặt lại khi chuyển giao quyền điều phối. Kết nối MQTT hiện sử dụng TLS một chiều kết hợp tài khoản và ACL, chưa áp dụng xác thực hai chiều (mTLS).
+\end{itemize}
+
+\subsection{Hướng phát triển}
+\begin{itemize}
+    \item Mở rộng kịch bản đo đầu cuối qua CloudFront/ALB, bổ sung định danh tuần tự cho bản tin telemetry và kiểm thử sự cố mức nút vật lý trên cụm K3s đa nút.
+    \item Nâng cấp kiến trúc AWS lên cấu hình sẵn sàng cao toàn diện (EMQX đa nút, RDS Multi-AZ, ElastiCache có chuyển đổi dự phòng tự động) và áp dụng xác thực mTLS bằng chứng chỉ X.509 cho từng thiết bị UAV.
+    \item Đưa kiểm tra tiệm cận xuống tầng biên (Edge) nhằm giảm độ trễ phản xạ né tránh, lưu trạng thái chống lặp lệnh dùng chung trên Redis, đồng thời mở rộng đường xử lý hình ảnh/video phục vụ giám sát thời gian thực.
+\end{itemize}

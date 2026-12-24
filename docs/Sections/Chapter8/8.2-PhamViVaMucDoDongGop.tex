@@ -1,0 +1,21 @@
+\subsection{Phạm vi Sử dụng và Mức độ Đóng góp}
+
+\subsubsection{Thiết kế Kiến trúc Đám mây và Nghiệp vụ}
+\begin{itemize}
+    \item Nhóm tự xác định các tiêu chí đảm bảo của hệ thống UAV BVLOS (Sẵn sàng cao, Co giãn độc lập, Lưu trữ 3 tầng, Bảo mật TLS/ACL, Quan sát tập trung), các thuật toán nghiệp vụ cốt lõi (Geofence Haversine, điều phối đội hình bầy đàn, tránh va chạm 3D) và mô hình ánh xạ từ IaaS (K3s) sang PaaS (AWS).
+    \item AI hỗ trợ rà soát tính nhất quán giữa đặc tả nghiệp vụ, cấu trúc lưu trữ đa tầng và các sơ đồ, biểu đồ minh họa trong báo cáo.
+\end{itemize}
+
+\subsubsection{Hiện thực hóa Mã nguồn và Hạ tầng Kubernetes (K3s)}
+\begin{itemize}
+    \item \textbf{Hiện thực mã nguồn:} Dựa trên thiết kế do nhóm đề ra, Google Antigravity và Claude Code hỗ trợ sinh phần mã khung cho các dịch vụ Python/FastAPI (\texttt{api}/\texttt{worker}), giao diện React/TypeScript/Leaflet, bộ giả lập UAV và các cấu hình triển khai Kubernetes (K3s).
+    \item \textbf{Rà soát và làm chủ hệ thống:} Các thành viên trực tiếp kiểm tra lại toàn bộ logic xử lý bất đồng bộ (hàng đợi ghi lô TimescaleDB, khóa phân tán Redis, xác nhận ACK đơn điệu) và cấu hình bảo mật EMQX TLS/ACL.
+\end{itemize}
+
+\subsubsection{Thực nghiệm trên K3s và AWS}
+\begin{itemize}
+    \item Nhóm xác định các kịch bản tải, quản lý môi trường thực nghiệm và đối chiếu số liệu trên K3s cục bộ và AWS ECS Fargate tại Sydney. Các kịch bản bao gồm tải $5$ và $50$ UAV, co giãn worker, thay thế thực thể khi gặp sự cố và lưu nhật ký lên MinIO hoặc Amazon S3.
+    \item AI hỗ trợ tổng hợp, trực quan hóa số liệu từ Prometheus, CloudWatch, ECS và chuẩn hóa trình bày các bảng, biểu đồ trong báo cáo LaTeX.
+\end{itemize}
+
+\clearpage

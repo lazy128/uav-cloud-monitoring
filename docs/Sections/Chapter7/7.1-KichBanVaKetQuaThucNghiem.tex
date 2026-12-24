@@ -1,0 +1,364 @@
+\subsection{Kịch bản và Kết quả Thực nghiệm trên IaaS (K3s) và PaaS (AWS)}
+
+Nhóm thực nghiệm trên hai môi trường: cụm \textbf{Kubernetes K3s cục bộ (IaaS)} và hạ tầng \textbf{AWS ECS Fargate cùng các dịch vụ quản lý (PaaS)} tại vùng Sydney (\texttt{ap-southeast-2}). Cả hai môi trường sử dụng cùng bộ ảnh container ứng dụng và kịch bản tải; các chỉ số được thu thập từ Prometheus, AWS CloudWatch, ECS, Application Auto Scaling và S3.
+
+\subsubsection{Môi trường và Phạm vi Thực nghiệm}
+
+Bảng~\ref{tab:exp-env} tóm tắt cấu hình hai môi trường thực nghiệm. Trên AWS, hệ thống vận hành trong VPC mặc định với máy chủ EC2 chạy broker EMQX cùng bộ giả lập, gọi API nội bộ và thu thập chỉ số worker qua AWS Systems Manager (SSM); phiên đo tập trung vào luồng xử lý dữ liệu và lưu trữ (không triển khai ALB và CloudFront).
+
+\begin{table}[H]
+\centering
+\caption{Cấu hình hai môi trường thực nghiệm IaaS (K3s) và PaaS (AWS)}
+\label{tab:exp-env}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{|p{3.2cm}|X|X|}
+\hline
+\textbf{Thành phần} & \textbf{IaaS -- Cụm K3s cục bộ} & \textbf{PaaS -- AWS Sydney (\texttt{ap-southeast-2})} \\
+\hline
+Hạ tầng tính toán & Cụm K3s 1 nút (\texttt{v1.35.5+k3s1}) trên máy chủ Intel Core i7-12700H (cấp phát $7{,}6\,\text{GiB}$ RAM cho cụm). & Amazon ECS Fargate ($0{,}25\,\text{vCPU}$, $512\,\text{MiB}$ RAM/task), phân bổ đa vùng sẵn sàng ($2$ API task trên $2$ AZ; $4$ worker trên $3$ AZ). \\
+\hline
+Cơ chế co giãn & HPA v2 cho API và Worker: $2 \rightarrow 5$ Pods, mục tiêu CPU $60\%$ trên request \texttt{100m}. & Application Auto Scaling (Target Tracking): $2 \rightarrow 5$ Tasks, mục tiêu CPU $45\%$ trên $0{,}25\,\text{vCPU}$. \\
+\hline
+MQTT Broker & EMQX 5.8.0 cụm 2 nút StatefulSet (HA, TLS 8883 + ACL). & EC2 \texttt{t3.small} chạy EMQX 5.8.0 (TLS 8883 + ACL) và bộ giả lập UAV điều khiển qua AWS SSM. \\
+\hline
+Lưu trữ 3 tầng & Redis 7; TimescaleDB 2.17.2 (PG 16); MinIO S3 (mỗi thành phần 1 Pod). & ElastiCache Redis 7.1 (\texttt{cache.t4g.micro}, TLS); RDS PostgreSQL 16.13 (\texttt{db.t4g.micro}, SSL); Amazon S3 (SSE \texttt{AES256}, IAM Role). \\
+\hline
+Quan sát & Prometheus 2.52.0 + \texttt{kubectl top}. & Thu thập \texttt{/metrics} nội bộ qua SSM + Amazon CloudWatch (ECS, RDS, ElastiCache). \\
+\hline
+\end{tabularx}
+\renewcommand{\arraystretch}{1}
+\end{table}
+
+\subsubsection{Kịch bản 1: Thông lượng Telemetry và Độ trễ Ghi lô Cơ sở dữ liệu}
+
+Hai nền tảng được đánh giá với hai mức tải: \textbf{tải cơ sở} gồm $5$ UAV với chu kỳ phát $1{,}0\,\text{s}$ ($5\,\text{msg/s}$ danh định) và \textbf{tải cao} gồm $50$ UAV với chu kỳ phát $0{,}1\,\text{s}$ ($500\,\text{msg/s}$ danh định). Thời gian đo mục tiêu là $120\,\text{s}$ (trên K3s truy vấn cửa sổ Prometheus $120\,\text{s}$; trên AWS tính chênh lệch bộ đếm giữa hai lần đọc cách nhau khoảng $124$--$125{,}4\,\text{s}$). Bảng~\ref{tab:exp-throughput} tổng hợp thông lượng tiếp nhận, tốc độ ghi cơ sở dữ liệu và độ trễ ghi lô phân vị $p_{95}$.
+
+\begin{table}[H]
+\centering
+\caption{So sánh thông lượng tiếp nhận và độ trễ ghi lô CSDL giữa K3s và AWS}
+\label{tab:exp-throughput}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{|p{2.3cm}|X|>{\centering\arraybackslash}p{1.5cm}|>{\raggedleft\arraybackslash}p{1.6cm}|>{\raggedleft\arraybackslash}p{1.6cm}|>{\raggedleft\arraybackslash}p{1.6cm}|>{\centering\arraybackslash}p{1.3cm}|}
+\hline
+\textbf{Môi trường} & \textbf{Kịch bản} & \textbf{Worker / API} & \textbf{Nhận (msg/s)} & \textbf{Ghi DB (hàng/s)} & \textbf{p95 lô (ms)} & \textbf{Rớt / Lỗi} \\
+\hline
+K3s (IaaS) & 5 UAV (120 s) & 2 / 2 & 4,98 & 5,00 & 9,88 & -- / -- \\
+\hline
+AWS (PaaS) & 5 UAV (125,4 s) & 2 / 2 & 5,02 & 5,01 & 4,94 & 0 / 0 \\
+\hline
+K3s (IaaS) & 50 UAV (120 s) & 5 / 2 & 484,51 & 484,06 & 9,60 & -- / -- \\
+\hline
+AWS (PaaS) & 50 UAV (2 worker, 125,4 s) & 2 / 2 & 485,15 & 484,88 & 9,90 & 0 / 0 \\
+\hline
+AWS (PaaS) & 50 UAV (4 worker, 124,0 s) & 4 / 2 & 486,71 & 486,37 & 13,91 & 0 / 0 \\
+\hline
+\end{tabularx}
+\renewcommand{\arraystretch}{1}
+\vspace{0.15cm}
+\begin{flushleft}
+\footnotesize Ghi chú: Ký hiệu \texttt{--} biểu thị hai bộ đếm lỗi không được thu thập trong cùng cửa sổ truy vấn trên K3s.
+\end{flushleft}
+\end{table}
+
+Ở tải cao, cả hai môi trường đều tiếp nhận ổn định khoảng $484{,}5$--$486{,}7\,\text{msg/s}$ (đạt xấp xỉ $97\%$ mức danh định $500\,\text{msg/s}$) và ghi gần như toàn bộ dữ liệu xuống cơ sở dữ liệu với độ trễ ghi lô $p_{95}$ duy trì trong khoảng $9{,}60$--$13{,}91\,\text{ms}$. Trên AWS, hai bộ đếm loại bỏ telemetry và lỗi ghi lô đều bằng $0$ ở cả ba kịch bản; khi mở rộng từ $2$ lên $4$ worker (tổng số lô ghi tăng từ $497$ lên $967$ lô trong cửa sổ đo), độ trễ $p_{95}$ tăng nhẹ từ $9{,}90\,\text{ms}$ lên $13{,}91\,\text{ms}$ do gia tăng đồng thời số kết nối ghi lên phiên bản RDS \texttt{db.t4g.micro}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{Images/grafana_overview.png}
+\caption{Bảng điều khiển Grafana giám sát thông lượng telemetry và độ trễ ghi lô trên K3s}
+\label{fig:grafana}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{Images/prometheus_targets.png}
+\caption{Trạng thái các mục tiêu thu thập chỉ số nội bộ API, worker và cAdvisor trong Prometheus}
+\label{fig:prom}
+\end{figure}
+
+\subsubsection{Kịch bản 2: Co giãn Độc lập và Cân bằng tải Shared Subscription}
+
+Khi chuyển từ tải cơ sở ($5$ UAV) sang tải cao ($50$ UAV), tầng xử lý nền tự động mở rộng trên cả K3s và AWS trong khi tầng API giữ nguyên $2$ bản sao:
+
+\begin{itemize}
+    \item \textbf{IaaS (Kubernetes HPA v2~\cite{k8s_docs}).} Tính từ ngay sau khi chuyển sang tải cao ($t=0$), mức sử dụng CPU worker tăng từ $16\%$ lên $86\%$ ở $33{,}3\,\text{s}$ ($3$ worker \texttt{Ready}) và $182\%$ ở $43{,}8\,\text{s}$, trước khi đạt tối đa $5$ worker \texttt{Ready} tại $54{,}7\,\text{s}$. Khi hạ tải về $5$ UAV, HPA giảm dần số worker theo thứ tự $5 \rightarrow 4 \rightarrow 3 \rightarrow 2$, quay về $2$ pod sau $109{,}2\,\text{s}$. Tầng API duy trì ổn định $2$ pod ($7\%$ CPU).
+    \item \textbf{PaaS (AWS ECS Target Tracking~\cite{aws_ecs_docs}).} Với $2$ worker ban đầu, CloudWatch ghi nhận CPU trung bình đạt $53{,}8$--$54{,}9\%$, vượt ngưỡng mục tiêu $45\%$. Application Auto Scaling kích hoạt bước tăng $2 \rightarrow 3$ task tại $+396{,}3\,\text{s}$ (hoàn tất ở $+429{,}3\,\text{s}$) và bước $3 \rightarrow 4$ task tại $+516{,}3\,\text{s}$ (hoàn tất ở $+551{,}2\,\text{s}$). Sau khi mở rộng lên $4$ worker, CPU trung bình giảm về $40{,}0$--$40{,}5\%$ (dưới ngưỡng mục tiêu) và RAM ổn định ở mức $13{,}5\%$ ($\approx 69\,\text{MiB}$/task). Tầng API giữ nguyên $2$ task với CPU khoảng $11\%$ khi không chạy bài đo HTTP.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.90]
+% Left subplot: K3s HPA
+\begin{scope}[xshift=0cm]
+  \draw[->] (0,0) -- (6.0,0) node[right,font=\scriptsize] {$t$ (s)};
+  \draw[->] (0,0) -- (0,3.45) node[above,font=\scriptsize] {Pods};
+  \node[font=\footnotesize\bfseries] at (3.2,3.90) {K3s HPA (50 UAV @ 10 Hz)};
+  \foreach \x/\lbl in {0/0, 1.5/30, 3.0/60, 4.5/90} {
+    \draw (\x,0.06) -- (\x,-0.06) node[below,font=\scriptsize] {\lbl};
+  }
+  \foreach \y in {1,2,3,4,5} {
+    \draw (0.06,\y*0.6) -- (-0.06,\y*0.6) node[left,font=\scriptsize] {\y};
+    \draw[gray!20] (0,\y*0.6) -- (5.6,\y*0.6);
+  }
+  \draw[very thick, blue!75!black] (0,1.2) -- (1.66,1.2) -- (1.66,1.8) -- (2.74,1.8) -- (2.74,3.0) -- (4.35,3.0);
+  \draw[very thick, dashed, teal!75!black] (0,1.14) -- (4.35,1.14);
+  \fill[blue!75!black] (1.66,1.8) circle (1.8pt) node[above left,font=\tiny] {33,3 s};
+  \fill[blue!75!black] (2.74,3.0) circle (1.8pt) node[above,font=\tiny] {54,7 s (5 Pods)};
+  \node[font=\tiny, blue!75!black, anchor=west] at (3.65,3.26) {Worker ($2 \to 5$)};
+  \node[font=\tiny, teal!75!black] at (4.2,0.85) {API (ổn định 2)};
+\end{scope}
+
+% Right subplot: AWS ECS Auto Scaling
+\begin{scope}[xshift=7.8cm]
+  \draw[->] (0,0) -- (6.0,0) node[right,font=\scriptsize] {$t$ (s)};
+  \draw[->] (0,0) -- (0,3.45) node[above,font=\scriptsize] {Tasks};
+  \node[font=\footnotesize\bfseries] at (3.2,3.90) {AWS ECS Target Tracking (50 UAV)};
+  \foreach \x/\lbl in {0/0, 1.5/180, 3.0/360, 4.5/540, 5.5/660} {
+    \draw (\x,0.06) -- (\x,-0.06) node[below,font=\scriptsize] {\lbl};
+  }
+  \foreach \y in {1,2,3,4,5} {
+    \draw (0.06,\y*0.6) -- (-0.06,\y*0.6) node[left,font=\scriptsize] {\y};
+    \draw[gray!20] (0,\y*0.6) -- (5.6,\y*0.6);
+  }
+  \draw[very thick, orange!85!black] (0,1.2) -- (3.58,1.2) -- (3.58,1.8) -- (4.59,1.8) -- (4.59,2.4) -- (5.5,2.4);
+  \draw[very thick, dashed, teal!75!black] (0,1.14) -- (5.5,1.14);
+  \fill[orange!85!black] (3.58,1.8) circle (1.8pt) node[above left,font=\tiny] {429 s (3)};
+  \fill[orange!85!black] (4.59,2.4) circle (1.8pt) node[above,font=\tiny] {551 s (4)};
+  \node[font=\tiny, orange!85!black] at (3.85,3.15) {Worker ($2 \to 3 \to 4$)};
+  \node[font=\tiny, teal!75!black] at (4.2,0.85) {API (ổn định 2)};
+\end{scope}
+\end{tikzpicture}
+\caption{Diễn biến số lượng worker và API khi co giãn dưới tải 50 UAV trên K3s và AWS (trên AWS, các mốc $+429\,\text{s}$ và $+551\,\text{s}$ là thời điểm hoàn tất, tương ứng mốc kích hoạt tại $+396{,}3\,\text{s}$ và $+516{,}3\,\text{s}$)}
+\label{fig:scaling-compare}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{Images/aws_cloudwatch_ecs.png}
+\caption{Chỉ số CPU của hai dịch vụ ECS trên CloudWatch theo chu kỳ một phút (CPU trung bình của worker giảm từ khoảng $55\%$ về khoảng $40\%$ sau khi co giãn)}
+\label{fig:aws-cloudwatch}
+\end{figure}
+
+Sự chênh lệch thời gian phản ứng giữa hai nền tảng xuất phát từ khác biệt cấu hình ngưỡng CPU ($60\%$ so với $45\%$), chu kỳ đánh giá cảnh báo CloudWatch (nhiều chu kỳ $1$ phút liên tiếp trước khi kích hoạt) và thời gian cấp phát hạ tầng mạng của Fargate so với khởi tạo container cục bộ trên K3s.
+
+Nhờ cơ chế \textbf{Shared Subscription} của MQTT 5.0~\cite{emqx_docs} với bộ lọc \path{$share/workers/uav/+/telemetry}, lưu lượng telemetry được phân phối đồng đều giữa các thực thể worker (Bảng~\ref{tab:exp-balance}). Trên K3s, mức tiêu thụ CPU của $5$ pod worker nằm trong khoảng $137$--$155\,\text{mCPU}$ và RAM ổn định ở $65$--$66\,\text{MiB}$. Trên AWS, $4$ task worker phân bố trên ba AZ nhận $121{,}43$--$122{,}33\,\text{msg/s}$ mỗi task (chênh lệch dưới $0{,}74\%$), với độ dài hàng đợi ghi duy trì ở mức $1$ bản tin.
+
+\begin{table}[H]
+\centering
+\caption{Phân bổ tải giữa các worker trên K3s và AWS dưới tải 50 UAV}
+\label{tab:exp-balance}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}p{2.15cm}p{2.95cm}p{3.05cm}>{\raggedleft\arraybackslash}X>{\raggedleft\arraybackslash}p{2.55cm}@{}}
+\toprule
+\textbf{Nền tảng} & \textbf{Thực thể Worker} & \textbf{Vùng / Nút} & \textbf{Tốc độ nhận hoặc CPU} & \textbf{Hàng đợi / RAM} \\
+\midrule
+\multirow{5}{*}{K3s (5 pod)}
+  & Worker Pod 1 & Nút K3s cục bộ & 145 mCPU & 65 MiB \\
+  & Worker Pod 2 & Nút K3s cục bộ & 137 mCPU & 65 MiB \\
+  & Worker Pod 3 & Nút K3s cục bộ & 149 mCPU & 66 MiB \\
+  & Worker Pod 4 & Nút K3s cục bộ & 155 mCPU & 65 MiB \\
+  & Worker Pod 5 & Nút K3s cục bộ & 142 mCPU & 65 MiB \\
+\midrule
+\multirow{4}{*}{AWS (4 task)}
+  & Worker Task 1 & \texttt{ap-southeast-2a} & 122,33 msg/s (15.178 gói) & 1 bản tin \\
+  & Worker Task 2 & \texttt{ap-southeast-2b} & 121,44 msg/s (15.062 gói) & 1 bản tin \\
+  & Worker Task 3 & \texttt{ap-southeast-2c} & 121,51 msg/s (15.072 gói) & 1 bản tin \\
+  & Worker Task 4 & \texttt{ap-southeast-2a} & 121,43 msg/s (15.063 gói) & 1 bản tin \\
+\bottomrule
+\end{tabularx}
+\renewcommand{\arraystretch}{1}
+\end{table}
+
+\subsubsection{Kịch bản 3: Độ trễ REST API, Tầng Nóng Redis và Lưu trữ Lạnh S3}
+
+Nhóm thực hiện $200$ yêu cầu HTTP tuần tự cho từng endpoint trong $4$ endpoint chính ở cả hai mức tải và hai nền tảng (tổng cộng $3.200$ yêu cầu, $100\%$ trả về \texttt{HTTP 200}). Các phép đo sử dụng Service nội bộ trên K3s và địa chỉ nội bộ VPC trên AWS (Bảng~\ref{tab:exp-api} và Hình~\ref{fig:api-latency-compare}). Bên cạnh đó, nhóm đánh giá tầng nóng Redis/ElastiCache và thao tác trích xuất nhật ký bay sang tầng lạnh MinIO/S3.
+
+\begin{table}[H]
+\centering
+\caption{Độ trễ REST API ($200$ yêu cầu/endpoint, 0 lỗi) giữa K3s và AWS ở tải 5 và 50 UAV}
+\label{tab:exp-api}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{|p{3.6cm}|>{\raggedleft\arraybackslash}p{1.85cm}|>{\raggedleft\arraybackslash}p{1.95cm}|>{\raggedleft\arraybackslash}p{1.85cm}|>{\raggedleft\arraybackslash}p{2.05cm}|X|}
+\hline
+\multirow{2}{*}{\textbf{Endpoint REST API}} & \multicolumn{2}{c|}{\textbf{K3s (5 / 50 UAV)}} & \multicolumn{2}{c|}{\textbf{AWS (5 / 50 UAV)}} & \multirow{2}{*}{\textbf{Tầng}} \\
+\cline{2-5}
+ & \textbf{p50 (ms)} & \textbf{p95 (ms)} & \textbf{p50 (ms)} & \textbf{p95 (ms)} & \\
+\hline
+\texttt{/api/uavs} & 8,30 / 11,82 & 19,90 / 33,38 & 9,64 / 15,49 & 36,51 / 74,10 & Hot (Redis) \\
+\hline
+\texttt{/api/uavs/\{id\}/path} & 3,66 / 5,16 & 6,45 / 16,24 & 7,51 / 7,93 & 63,25 / 96,71 & Hot (List) \\
+\hline
+\texttt{/api/uavs/\{id\}/history} & 13,04 / 78,03 & 29,99 / 109,86 & 8,91 / 105,64 & 99,44 / 302,40 & Warm (DB) \\
+\hline
+\texttt{/health/ready} & 8,12 / 11,37 & 35,32 / 50,42 & 12,99 / 13,50 & 102,58 / 103,92 & Kiểm tra dịch vụ \\
+\hline
+\end{tabularx}
+\renewcommand{\arraystretch}{1}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.92]
+% Left: p50 latency comparison under 50 UAV stress
+\begin{scope}[xshift=0cm]
+  \draw[->] (0,0) -- (6.2,0);
+  \draw[->] (0,0) -- (0,3.2) node[above,font=\scriptsize] {ms};
+  \node[font=\footnotesize\bfseries] at (3.1,3.55) {Độ trễ trung vị $p_{50}$ (tải 50 UAV)};
+  \foreach \y/\lbl in {0/0, 0.75/30, 1.5/60, 2.25/90, 3.0/120} {
+    \draw (0.06,\y) -- (-0.06,\y) node[left,font=\scriptsize] {\lbl};
+    \draw[gray!20] (0,\y) -- (6.0,\y);
+  }
+  \fill[blue!70!black] (0.4,0) rectangle (0.85,0.30);
+  \node[above,font=\tiny] at (0.625,0.30) {11,8};
+  \fill[orange!85!black] (0.9,0) rectangle (1.35,0.39);
+  \node[above,font=\tiny] at (1.125,0.39) {15,5};
+  \node[below,font=\tiny] at (0.875,-0.05) {\texttt{/uavs}};
+  \fill[blue!70!black] (1.9,0) rectangle (2.35,0.13);
+  \node[above,font=\tiny] at (2.125,0.13) {5,2};
+  \fill[orange!85!black] (2.4,0) rectangle (2.85,0.20);
+  \node[above,font=\tiny] at (2.625,0.20) {7,9};
+  \node[below,font=\tiny] at (2.375,-0.05) {\texttt{/path}};
+  \fill[blue!70!black] (3.4,0) rectangle (3.85,1.95);
+  \node[above,font=\tiny] at (3.625,1.95) {78,0};
+  \fill[orange!85!black] (3.9,0) rectangle (4.35,2.64);
+  \node[above,font=\tiny] at (4.125,2.64) {105,6};
+  \node[below,font=\tiny] at (3.875,-0.05) {\texttt{/history}};
+  \fill[blue!70!black] (4.9,0) rectangle (5.35,0.28);
+  \node[above,font=\tiny] at (5.125,0.28) {11,4};
+  \fill[orange!85!black] (5.4,0) rectangle (5.85,0.34);
+  \node[above,font=\tiny] at (5.625,0.34) {13,5};
+  \node[below,font=\tiny] at (5.375,-0.05) {\texttt{/ready}};
+  \fill[blue!70!black] (0.5,2.75) rectangle (0.8,2.92); \node[right,font=\tiny] at (0.82,2.83) {K3s (IaaS)};
+  \fill[orange!85!black] (0.5,2.45) rectangle (0.8,2.62); \node[right,font=\tiny] at (0.82,2.53) {AWS (PaaS)};
+\end{scope}
+
+% Right: p95 latency comparison under 50 UAV stress
+\begin{scope}[xshift=7.6cm]
+  \draw[->] (0,0) -- (6.2,0);
+  \draw[->] (0,0) -- (0,3.2) node[above,font=\scriptsize] {ms};
+  \node[font=\footnotesize\bfseries] at (3.1,3.55) {Độ trễ đuôi $p_{95}$ (tải 50 UAV)};
+  \foreach \y/\lbl in {0/0, 0.75/80, 1.5/160, 2.25/240, 3.0/320} {
+    \draw (0.06,\y) -- (-0.06,\y) node[left,font=\scriptsize] {\lbl};
+    \draw[gray!20] (0,\y) -- (6.0,\y);
+  }
+  \fill[blue!70!black] (0.4,0) rectangle (0.85,0.31);
+  \node[above,font=\tiny] at (0.625,0.31) {33,4};
+  \fill[orange!85!black] (0.9,0) rectangle (1.35,0.69);
+  \node[above,font=\tiny] at (1.125,0.69) {74,1};
+  \node[below,font=\tiny] at (0.875,-0.05) {\texttt{/uavs}};
+  \fill[blue!70!black] (1.9,0) rectangle (2.35,0.15);
+  \node[above,font=\tiny] at (2.125,0.15) {16,2};
+  \fill[orange!85!black] (2.4,0) rectangle (2.85,0.91);
+  \node[above,font=\tiny] at (2.625,0.91) {96,7};
+  \node[below,font=\tiny] at (2.375,-0.05) {\texttt{/path}};
+  \fill[blue!70!black] (3.4,0) rectangle (3.85,1.03);
+  \node[above,font=\tiny] at (3.625,1.03) {109,9};
+  \fill[orange!85!black] (3.9,0) rectangle (4.35,2.84);
+  \node[above,font=\tiny] at (4.125,2.84) {302,4};
+  \node[below,font=\tiny] at (3.875,-0.05) {\texttt{/history}};
+  \fill[blue!70!black] (4.9,0) rectangle (5.35,0.47);
+  \node[above,font=\tiny] at (5.125,0.47) {50,4};
+  \fill[orange!85!black] (5.4,0) rectangle (5.85,0.97);
+  \node[above,font=\tiny] at (5.625,0.97) {103,9};
+  \node[below,font=\tiny] at (5.375,-0.05) {\texttt{/ready}};
+\end{scope}
+\end{tikzpicture}
+\caption{So sánh độ trễ REST API ($p_{50}$ và $p_{95}$, $200$ yêu cầu/endpoint) dưới tải 50 UAV giữa K3s và AWS}
+\label{fig:api-latency-compare}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Tầng nóng (Redis và ElastiCache).} Phép đo trực tiếp $1.000$ lệnh \texttt{HGETALL} vào Redis trên K3s đạt $p_{50}=0{,}19\,\text{ms}$, $p_{95}=0{,}39\,\text{ms}$ ở tải $5$ UAV và $p_{50}=0{,}28\,\text{ms}$, $p_{95}=0{,}58\,\text{ms}$ ở tải $50$ UAV, thấp hơn nhiều so với mục tiêu $5\,\text{ms}$ ở Chương~2. Trên AWS, Security Group của ElastiCache (cổng \texttt{6379} TLS) chỉ mở riêng cho các task ECS API/Worker theo nguyên tắc cô lập mạng VPC; tầng nóng được đánh giá thông qua hai endpoint đọc Redis (\texttt{/api/uavs}, \texttt{/path}) cùng chỉ số CloudWatch (\texttt{EngineCPUUtilization} ở mức $4{,}4$--$5{,}7\%$, tối đa $14$ kết nối dưới tải cao). Độ trễ $p_{95}$ trên AWS cao hơn K3s ở cả bốn endpoint chủ yếu do cấu hình tài nguyên quy mô nhỏ ($0{,}25\,\text{vCPU}$ / $512\,\text{MiB}$, \texttt{db.t4g.micro}, \texttt{cache.t4g.micro}), độ trễ mạng liên AZ và chi phí mã hóa TLS/SSL so với cụm cục bộ trên máy chủ i7-12700H, không đồng nghĩa mô hình PaaS chậm hơn IaaS.
+    \item \textbf{Tầng ấm và tầng lạnh (cơ sở dữ liệu và lưu trữ đối tượng).} Thao tác trích xuất nhật ký qua \texttt{POST /api/logs/archive/STRESS-001} đọc dữ liệu lịch sử từ cơ sở dữ liệu và đóng gói tệp JSON lưu sang tầng lạnh:
+    \begin{itemize}
+        \item \textbf{K3s (MinIO):} Trích xuất $17.233$ điểm dữ liệu thành tệp JSON dung lượng $2{,}26\,\text{MiB}$ trong \textbf{$220{,}1\,\text{ms}$}; bảng lịch sử TimescaleDB lưu tổng cộng $863.985$ bản ghi của toàn đoàn bay.
+        \item \textbf{AWS (Amazon S3):} Trích xuất $8.447$ điểm dữ liệu từ RDS PostgreSQL lên S3 thành tệp JSON dung lượng $1{,}11\,\text{MiB}$ trong \textbf{$413{,}2\,\text{ms}$}, áp dụng mã hóa phía máy chủ \texttt{AES256} và phân quyền qua IAM Task Role.
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Kịch bản 4: Kiểm thử Chịu lỗi, Tự phục hồi và Điều khiển 2 chiều}
+
+Nhóm đánh giá khả năng tự phục hồi dưới tải cao $50$ UAV bằng cách dừng đột ngột pod worker đang giữ khóa điều phối và một nút broker EMQX trên K3s, đồng thời dừng một trong bốn task worker trên AWS (Bảng~\ref{tab:exp-failover} và Hình~\ref{fig:k3s-failover-series}). Trên K3s, độ liên tục dữ liệu được tính bằng tỷ lệ số bản ghi lưu xuống TimescaleDB trong cửa sổ theo dõi ($54$ giây cho sự cố worker và $52$ giây cho sự cố broker) so với tốc độ ghi trung bình trước sự cố.
+
+\begin{table}[H]
+\centering
+\caption{Kết quả kiểm thử chịu lỗi và tự phục hồi dưới tải 50 UAV ($500\,\text{msg/s}$ danh định)}
+\label{tab:exp-failover}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{|p{3.4cm}|p{2.5cm}|p{2.4cm}|X|}
+\hline
+\textbf{Kịch bản sự cố} & \textbf{Phục hồi thực thể} & \textbf{Chuyển giao / Duy trì} & \textbf{Độ liên tục dữ liệu ghi nhận} \\
+\hline
+K3s: Xóa đột ngột pod worker giữ khóa điều phối & Pod thay thế \texttt{Ready} sau \textbf{7,40 s} & Khóa phân tán Redis chuyển sang worker khác sau khoảng trống ngắn ($\approx 0{,}4\,\text{s}$). & Ghi $445$ hàng ngay trong giây xảy ra sự cố; toàn bộ $54$ giây sau sự cố đều có dữ liệu, đạt $25.245 / 26.005$ hàng kỳ vọng (\textbf{97,08\%}). \\
+\hline
+K3s: Xóa đột ngột nút \texttt{emqx-broker-1} & Cụm trở lại $2$ pod \texttt{Ready} sau \textbf{23,77 s} & Hai nút broker tự đồng bộ và gia nhập lại cụm. & Gián đoạn $1$ giây tại $t+1$ ($0$ hàng) và phục hồi ngay $500$ hàng ở $t+2$; đạt $24.500 / 25.316$ hàng kỳ vọng (\textbf{96,78\%}) trong $52$ giây. \\
+\hline
+AWS: Dừng đột ngột $1$ trong $4$ task worker & Task thay thế đạt \texttt{RUNNING} sau \textbf{31,05 s} & Ba task còn lại duy trì tiếp nhận và ghi liên tục. & Trong $72{,}55\,\text{s}$, ba task còn lại tiếp nhận thêm $30.420$ bản tin và ghi $30.454$ hàng ($0$ rớt / $0$ lỗi). Sau $30\,\text{s}$ hoạt động, task thay thế đã nhận $3.663$ bản tin và ghi $3.638$ hàng. \\
+\hline
+\end{tabularx}
+\renewcommand{\arraystretch}{1}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.90]
+% Left: K3s Worker force-kill per-second rows/s
+\begin{scope}[xshift=0cm]
+  \draw[->] (0,0) -- (5.9,0) node[right,font=\scriptsize] {$\Delta t$ (s)};
+  \draw[->] (0,0) -- (0,3.2) node[above,font=\scriptsize] {hàng/s};
+  \node[font=\footnotesize\bfseries] at (3.2,3.92) {K3s: Xóa đột ngột Worker giữ khóa};
+  \foreach \t/\lbl in {0/-5, 1.0/0, 2.0/+5, 3.0/+10, 4.0/+15, 5.0/+20} {
+    \draw (\t,0.06) -- (\t,-0.06) node[below,font=\scriptsize] {\lbl};
+  }
+  \foreach \y/\lbl in {0/0, 1.39/250, 2.78/500} {
+    \draw (0.06,\y) -- (-0.06,\y) node[left,font=\scriptsize] {\lbl};
+    \draw[gray!20] (0,\y) -- (5.6,\y);
+  }
+  \draw[dashed, thick, red!75!black] (1.0,0) -- (1.0,3.05) node[above,font=\tiny,red!75!black] {Kill};
+  \draw[dashed, thick, green!55!black] (2.48,0) -- (2.48,3.05) node[above,font=\tiny,green!55!black] {Ready 7,4 s};
+  \draw[thick, blue!75!black]
+    (0.0,2.78) -- (0.2,2.78) -- (0.4,2.22) -- (0.6,2.78) -- (0.8,2.78) --
+    (1.0,2.47) -- (1.2,2.78) -- (1.4,2.50) -- (1.6,2.78) -- (1.8,2.78) --
+    (2.0,2.50) -- (2.2,2.78) -- (2.4,2.78) -- (2.6,2.50) -- (2.8,2.78) --
+    (3.0,2.78) -- (3.2,2.50) -- (3.4,2.78) -- (3.6,2.78) -- (3.8,2.50) --
+    (4.0,2.78) -- (4.2,2.50) -- (4.4,2.78) -- (4.6,2.78) -- (4.8,2.50) --
+    (5.0,2.78) -- (5.2,2.50) -- (5.4,2.78);
+  \node[font=\tiny, blue!75!black] at (3.7,1.0) {445 hàng ở giây xảy ra sự cố};
+\end{scope}
+
+% Right: K3s EMQX broker-1 force-kill per-second rows/s
+\begin{scope}[xshift=7.6cm]
+  \draw[->] (0,0) -- (5.9,0) node[right,font=\scriptsize] {$\Delta t$ (s)};
+  \draw[->] (0,0) -- (0,3.2) node[above,font=\scriptsize] {hàng/s};
+  \node[font=\footnotesize\bfseries] at (3.2,3.92) {K3s: Xóa đột ngột \texttt{emqx-broker-1}};
+  \foreach \t/\lbl in {0/-5, 0.9/0, 1.8/+5, 2.7/+10, 3.6/+15, 4.5/+20, 5.4/+25} {
+    \draw (\t,0.06) -- (\t,-0.06) node[below,font=\scriptsize] {\lbl};
+  }
+  \foreach \y/\lbl in {0/0, 1.39/250, 2.78/500} {
+    \draw (0.06,\y) -- (-0.06,\y) node[left,font=\scriptsize] {\lbl};
+    \draw[gray!20] (0,\y) -- (5.6,\y);
+  }
+  \draw[dashed, thick, red!75!black] (0.9,0) -- (0.9,3.05) node[above,font=\tiny,red!75!black] {Kill};
+  \draw[dashed, thick, green!55!black] (5.18,0) -- (5.18,3.05) node[above,font=\tiny,green!55!black] {Ready 23,8 s};
+  \draw[thick, teal!75!black]
+    (0.0,2.78) -- (0.18,2.50) -- (0.36,2.78) -- (0.54,2.78) -- (0.72,2.78) --
+    (0.90,1.94) -- (1.08,0.00) -- (1.26,2.78) -- (1.44,2.50) -- (1.62,2.50) --
+    (1.80,2.78) -- (1.98,2.78) -- (2.16,2.50) -- (2.34,2.78) -- (2.52,2.78) --
+    (2.70,2.50) -- (2.88,2.78) -- (3.06,2.78) -- (3.24,2.50) -- (3.42,2.78) --
+    (3.60,2.78) -- (3.78,2.78) -- (3.96,2.50) -- (4.14,2.78) -- (4.32,2.78) --
+    (4.50,2.50) -- (4.68,2.78) -- (4.86,2.78) -- (5.04,2.78) -- (5.22,2.50) -- (5.40,2.78);
+  \fill[red!75!black] (1.08,0.00) circle (1.8pt);
+  \node[font=\tiny, red!75!black, anchor=west] at (1.25,0.45) {0 hàng ở giây $t+1$};
+\end{scope}
+\end{tikzpicture}
+\caption{Tốc độ ghi TimescaleDB theo từng giây trong hai kịch bản kiểm thử chịu lỗi trên K3s}
+\label{fig:k3s-failover-series}
+\end{figure}
+
+Về luồng điều khiển 2 chiều và an toàn bay, khi gửi lệnh \texttt{FORMATION\_SYNC} qua \path{/api/swarm/commands} (đội hình tròn bán kính $0{,}5\,\text{km}$, độ cao $60\,\text{m}$), API trả về \texttt{swarm\_command\_sent} kèm phân bổ pha góc cho từng UAV với độ trễ phản hồi \textbf{$20{,}37\,\text{ms}$} trên K3s ($5$ UAV) và \textbf{$73{,}44\,\text{ms}$} trên AWS ($50$ UAV). Dưới tải cao trên AWS ($4$ worker, cửa sổ $124\,\text{s}$), hệ thống ghi nhận $21.749$ cảnh báo vi phạm hành lang an toàn và $164$ lượt phát lệnh tách tầng tránh va chạm 3D.

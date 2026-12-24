@@ -1,0 +1,25 @@
+\subsection{Bộ Công nghệ Cốt lõi Phát triển Nghiệp vụ}
+
+Tách biệt khỏi lớp hạ tầng điều phối, phần mềm nghiệp vụ của hệ thống được xây dựng trên bộ công nghệ hiện đại, tối ưu cho xử lý bất đồng bộ và trực quan hóa thời gian thực:
+
+\begin{table}[H]
+\centering
+\caption{Bộ công nghệ cốt lõi phát triển nghiệp vụ hệ thống UAV Monitoring}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|p{3.6cm}|p{4.2cm}|X|}
+\hline
+\textbf{Thành phần} & \textbf{Công nghệ} & \textbf{Vai trò nghiệp vụ} \\
+\hline
+\textbf{Backend API \& Worker} & Python, FastAPI, Uvicorn & Xử lý logic kiểm tra hành lang, điều phối bầy đàn, chống va chạm 3D và cung cấp REST API hiệu năng cao. \\
+\hline
+\textbf{Giao diện (Frontend)} & React, TypeScript, Vite, Tailwind CSS, Leaflet & Trực quan hóa bản đồ UAV thời gian thực, hiển thị vùng cấm bay, bảng điều khiển 2 chiều và Flight Replay. \\
+\hline
+\textbf{Bộ nhớ đệm (Hot)} & Redis 7 & Lưu trạng thái tức thời, đuôi quỹ đạo ngắn, trạng thái ACK và khóa phân tán điều phối. \\
+\hline
+\textbf{CSDL Chuỗi thời gian} & TimescaleDB 2.17 (PostgreSQL 16) & Lưu trữ toàn bộ lịch sử telemetry theo thời gian, hỗ trợ truy vấn và giảm mẫu nhanh. \\
+\hline
+\textbf{Lưu trữ đối tượng} & MinIO (tương thích AWS S3, \texttt{boto3}) & Lưu trữ vĩnh viễn tệp nhật ký chuyến bay hoàn chỉnh dưới dạng đối tượng JSON. \\
+\hline
+\end{tabularx}
+\renewcommand{\arraystretch}{1}
+\end{table}

@@ -1,0 +1,17 @@
+\subsection{Bài toán đặt ra và Hướng tiếp cận Đám mây}
+
+Khi chuyển dịch từ mô hình đơn chiếc VLOS sang vận hành đoàn bay BVLOS với hàng chục đến hàng trăm UAV hoạt động đồng thời, kiến trúc máy chủ đơn lẻ truyền thống bộc lộ nhiều điểm nghẽn nghiêm trọng:
+\begin{enumerate}
+    \item \textbf{Nghẽn cổ chai ở tầng tiếp nhận:} Hàng chục UAV gửi gói tin GPS liên tục với tần suất cao (ví dụ $10\,\text{Hz}$ mỗi thiết bị) khiến một tiến trình đơn lẻ dễ bị quá tải kết nối, làm tăng độ trễ hoặc mất gói tin.
+    \item \textbf{Xung đột giữa ghi lịch sử và đọc thời gian thực:} Nếu ghi trực tiếp từng gói tin vào cơ sở dữ liệu quan hệ truyền thống rồi mới cho giao diện truy vấn, chi phí đọc/ghi đĩa sẽ làm chậm cả luồng cập nhật bản đồ lẫn luồng điều khiển.
+    \item \textbf{Điểm lỗi đơn:} Khi máy chủ hoặc bộ trung gian thông điệp duy nhất gặp sự cố, toàn bộ đoàn bay mất kết nối giám sát và không thể nhận lệnh khẩn cấp (như quay về điểm xuất phát).
+    \item \textbf{Thiếu khả năng điều phối đồng bộ và tránh va chạm:} Khi nhiều UAV bay gần nhau, cần có cơ chế phân tích khoảng cách không gian 3D tập trung để kịp thời phát lệnh tách tầng an toàn.
+\end{enumerate}
+
+Để giải quyết toàn diện các thách thức trên, nhóm lựa chọn hướng tiếp cận \textbf{Điện toán Đám mây} với các nguyên tắc cốt lõi:
+\begin{itemize}
+    \item \textbf{Tách bạch tầng tiếp nhận, xử lý và hiển thị:} Đóng gói các thành phần thành các container độc lập, tách riêng dịch vụ phục vụ API (\texttt{api}) và dịch vụ tiếp nhận, điều phối dữ liệu (\texttt{worker}) để co giãn linh hoạt theo tải thực tế.
+    \item \textbf{Giao tiếp hướng sự kiện 2 chiều:} Sử dụng cụm MQTT Broker hỗ trợ cân bằng tải thuê bao và mã hóa TLS cho cả luồng dữ liệu đi lên lẫn luồng lệnh điều khiển đi xuống.
+    \item \textbf{Lưu trữ đa tầng:} Kết hợp bộ nhớ đệm trong RAM (Redis) cho trạng thái tức thời, cơ sở dữ liệu chuỗi thời gian (TimescaleDB) cho lịch sử hành trình, và lưu trữ đối tượng (MinIO/S3) cho nhật ký chuyến bay bất biến.
+    \item \textbf{Khả chuyển giữa IaaS và PaaS:} Thiết kế hệ thống chạy đồng nhất trên cụm Kubernetes tự quản lý (K3s -- IaaS) và dễ dàng ánh xạ sang các dịch vụ quản lý trên nền tảng AWS (PaaS).
+\end{itemize}

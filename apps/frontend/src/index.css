@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background-color: #081421;
+  color: #e8f3ff;
+  font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+/* Leaflet tactical markers */
+.uav-marker {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #22dd94;
+  border: 2px solid #e8f3ff;
+  box-shadow: 0 0 10px rgba(34, 221, 148, 0.75);
+  transition: transform 0.2s ease;
+}
+
+.uav-marker.selected {
+  transform: scale(1.25);
+  box-shadow: 0 0 0 4px rgba(22, 135, 255, 0.45), 0 0 14px rgba(34, 221, 148, 0.9);
+}
+
+.uav-marker.danger {
+  background: #fa5364;
+  box-shadow: 0 0 0 0 rgba(250, 83, 100, 0.7);
+  animation: uav-pulse 1.4s infinite;
+}
+
+.uav-marker.stale {
+  background: #efb32a;
+  box-shadow: 0 0 8px rgba(239, 179, 42, 0.65);
+}
+
+.uav-marker.unknown {
+  background: #94a3b8;
+  box-shadow: 0 0 6px rgba(148, 163, 184, 0.5);
+}
+
+@keyframes uav-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(250, 83, 100, 0.75);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(250, 83, 100, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(250, 83, 100, 0);
+  }
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: #11243a !important;
+  color: #e8f3ff !important;
+  border: 1px solid #223d5b;
+}
+
+.leaflet-control-attribution {
+  background: rgba(8, 20, 33, 0.75) !important;
+  color: #97b1cc !important;
+  font-size: 10px !important;
+}
+
+.leaflet-control-attribution a {
+  color: #58d7ed !important;
+}
+
+.map-dark-tiles .leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(90%) saturate(85%);
+}
+
+.leaflet-bar a {
+  background-color: #11243a !important;
+  color: #e8f3ff !important;
+  border-color: #223d5b !important;
+}
+
+.leaflet-bar a:hover {
+  background-color: #1b3555 !important;
+}

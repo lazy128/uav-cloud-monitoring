@@ -1,0 +1,15 @@
+{
+  "verified_utc": "2026-12-17T17:17:02.735213+00:00",
+  "aws_plan_type": "FREE",
+  "aws_plan_status": "ACTIVE",
+  "trial_resources_remaining": {
+    "TerraformResources": 0,
+    "ECSClusters": 0,
+    "EC2Instances": 0,
+    "RDSInstances": 0,
+    "ElastiCacheGroups": 0,
+    "ECRRepositories": 0,
+    "CloudWatchLogGroups": 0,
+    "S3Buckets": 0
+  }
+}

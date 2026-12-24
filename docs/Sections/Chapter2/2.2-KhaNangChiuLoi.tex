@@ -1,0 +1,7 @@
+\subsection{Khả năng Chịu lỗi và Tự phục hồi (Fault Tolerance \& Self-Healing)}
+
+Bên cạnh việc chạy dự phòng nhiều thực thể, hệ thống cần chủ động phát hiện và khắc phục sự cố mà không cần sự can thiệp thủ công:
+\begin{itemize}
+    \item \textbf{Tự phục hồi (Self-Healing):} Khi một container hoặc Pod gặp sự cố và dừng đột ngột, bộ điều phối phải tự động phát hiện thông qua cơ chế kiểm tra sức khỏe định kỳ (Liveness/Readiness Probes) và khởi tạo lại thực thể thay thế trong thời gian ngắn nhất.
+    \item \textbf{Nhất quán khi điều phối phân tán:} Khi có nhiều thực thể xử lý nền cùng chạy song song để chịu lỗi, hệ thống phải đảm bảo các tác vụ điều phối toàn cục (như kiểm tra va chạm 3D) chỉ do duy nhất một thực thể dẫn đầu (Leader) đảm nhiệm tại một thời điểm thông qua khóa phân tán (Distributed Lock), tránh phát lệnh trùng lặp hoặc xung đột. Nếu thực thể dẫn đầu gặp sự cố, quyền điều phối phải tự động chuyển giao sang thực thể khác.
+\end{itemize}

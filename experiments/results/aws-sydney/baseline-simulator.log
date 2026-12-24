@@ -1,0 +1,6 @@
+14:01:39 [INFO] [Simulator] [sim-uav-02] Đã kết nối thành công tới Broker 127.0.0.1:8883 (TLS=True)
+14:01:39 [INFO] [Simulator] [sim-uav-03] Đã kết nối thành công tới Broker 127.0.0.1:8883 (TLS=True)
+14:01:39 [INFO] [Simulator] [sim-uav-04] Đã kết nối thành công tới Broker 127.0.0.1:8883 (TLS=True)
+14:01:39 [INFO] [Simulator] [sim-uav-05] Đã kết nối thành công tới Broker 127.0.0.1:8883 (TLS=True)
+14:01:39 [INFO] [Simulator] Toàn bộ 5 UAV đã sẵn sàng. Bắt đầu vòng lặp telemetry (chu kỳ 1.0s)...
+14:01:39 [INFO] [Simulator] UAV-01: r=0.55km pin=100.0% | UAV-02: r=0.7km pin=100.0% | UAV-03: r=0.85km pin=100.0% | UAV-04: r=1.05km pin=100.0% | UAV-05: r=1.15km pin=100.0%

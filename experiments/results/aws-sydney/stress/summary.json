@@ -1,0 +1,43 @@
+{
+  "metadata": {
+    "environment": "AWS ECS Fargate",
+    "region": "ap-southeast-2",
+    "cluster": "resource-1-cluster",
+    "service": "uav-backend-worker",
+    "scenario": "stress-50-uavs-10hz",
+    "requested_duration_seconds": 120,
+    "method": "Counter deltas across two private Prometheus scrapes. Batch p95 is estimated from aggregated histogram buckets."
+  },
+  "status": "complete",
+  "errors": [],
+  "start_utc": "2026-12-17T14:12:53.286101+00:00",
+  "end_utc": "2026-12-17T14:14:58.723375+00:00",
+  "window_metrics": {
+    "workers": 2,
+    "observed_duration_seconds_min": 125.42475485801697,
+    "observed_duration_seconds_max": 125.42681550979614,
+    "received_messages_per_second": 485.1474512588011,
+    "written_rows_per_second": 484.88435866382287,
+    "batch_write_p95_ms": 9.898109243697478,
+    "batch_write_observations": 497,
+    "window_counter_deltas": {
+      "received": 60850,
+      "written": 60817,
+      "dropped": 0,
+      "flush_errors": 0
+    },
+    "batch_write_bucket_deltas": {
+      "0.005": 239,
+      "0.01": 477,
+      "0.025": 482,
+      "0.05": 485,
+      "0.1": 496,
+      "0.25": 497,
+      "0.5": 497,
+      "1.0": 497,
+      "2.5": 497,
+      "5.0": 497,
+      "+Inf": 497
+    }
+  }
+}

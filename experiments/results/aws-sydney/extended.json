@@ -1,0 +1,2378 @@
+{
+  "started_utc": "2026-12-17T15:25:03.877909+00:00",
+  "region": "ap-southeast-2",
+  "account_id": "000000000000",
+  "cluster": "resource-1-cluster",
+  "commit": "cdd4fa5",
+  "ec2_instance_id": "i-05ec36be4ca0a1fd9",
+  "s3_bucket": "resource-2",
+  "baseline_sim_log": "15:33:26 [INFO] [Simulator] [sim-uav-02] Đã kết nối thành công tới Broker 127.0.0.1:8883 (TLS=True)\n15:33:26 [INFO] [Simulator] [sim-uav-03] Đã kết nối thành công tới Broker 127.0.0.1:8883 (TLS=True)\n15:33:26 [INFO] [Simulator] [sim-uav-04] Đã kết nối thành công tới Broker 127.0.0.1:8883 (TLS=True)\n15:33:26 [INFO] [Simulator] [sim-uav-05] Đã kết nối thành công tới Broker 127.0.0.1:8883 (TLS=True)\n15:33:26 [INFO] [Simulator] Toàn bộ 5 UAV đã sẵn sàng. Bắt đầu vòng lặp telemetry (chu kỳ 1.0s)...\n15:33:26 [INFO] [Simulator] UAV-01: r=0.55km pin=100.0% | UAV-02: r=0.7km pin=100.0% | UAV-03: r=0.85km pin=100.0% | UAV-04: r=1.05km pin=100.0% | UAV-05: r=1.15km pin=100.0%",
+  "api_tasks": {
+    "resource-3": {
+      "arn": "resource-4",
+      "ip": "172.31.20.249",
+      "az": "ap-southeast-2c",
+      "health": "HEALTHY",
+      "started_at": "2026-12-17T22:32:25.394000+07:00"
+    },
+    "resource-5": {
+      "arn": "resource-6",
+      "ip": "172.31.1.205",
+      "az": "ap-southeast-2a",
+      "health": "HEALTHY",
+      "started_at": "2026-12-17T22:32:54.004000+07:00"
+    }
+  },
+  "baseline_services": [
+    {
+      "service": "uav-backend-api",
+      "running": 2,
+      "desired": 2,
+      "pending": 0,
+      "launch": "FARGATE",
+      "recent_events": [
+        {
+          "at": "2026-12-17T22:34:02.539000+07:00",
+          "message": "(service uav-backend-api) has reached a steady state."
+        },
+        {
+          "at": "2026-12-17T22:34:02.538000+07:00",
+          "message": "(service uav-backend-api) (deployment ecs-svc/4716627749942827823) deployment completed."
+        },
+        {
+          "at": "2026-12-17T22:32:29.337000+07:00",
+          "message": "(service uav-backend-api) has started 1 tasks: (task resource-5)."
+        },
+        {
+          "at": "2026-12-17T22:32:09.287000+07:00",
+          "message": "(service uav-backend-api) has started 1 tasks: (task resource-3)."
+        }
+      ]
+    },
+    {
+      "service": "uav-backend-worker",
+      "running": 2,
+      "desired": 2,
+      "pending": 0,
+      "launch": "FARGATE",
+      "recent_events": [
+        {
+          "at": "2026-12-17T22:33:20.042000+07:00",
+          "message": "(service uav-backend-worker) has reached a steady state."
+        },
+        {
+          "at": "2026-12-17T22:33:20.041000+07:00",
+          "message": "(service uav-backend-worker) (deployment ecs-svc/6344708097933594469) deployment completed."
+        },
+        {
+          "at": "2026-12-17T22:32:27.139000+07:00",
+          "message": "(service uav-backend-worker) has started 1 tasks: (task resource-7)."
+        },
+        {
+          "at": "2026-12-17T22:32:07.492000+07:00",
+          "message": "(service uav-backend-worker) has started 1 tasks: (task resource-8)."
+        }
+      ]
+    }
+  ],
+  "baseline_api": {
+    "health_ready": {
+      "status": "ready",
+      "checks": {
+        "redis": true,
+        "mqtt_publisher": true,
+        "timescaledb": true
+      },
+      "redis": "connected",
+      "timescaledb": "connected",
+      "minio": "connected"
+    },
+    "active_uav_count": 5,
+    "sample_uav_id": "UAV-01",
+    "latency": {
+      "/health/ready": {
+        "requests": 200,
+        "errors": 0,
+        "p50_ms": 12.994362999961595,
+        "p95_ms": 102.5753130000453,
+        "p99_ms": 303.4337169999617,
+        "mean_ms": 50.11850028500077,
+        "max_ms": 367.04919600003905
+      },
+      "/api/uavs": {
+        "requests": 200,
+        "errors": 0,
+        "p50_ms": 9.63568600002418,
+        "p95_ms": 36.50568099999418,
+        "p99_ms": 41.3682510001081,
+        "mean_ms": 13.173302694995073,
+        "max_ms": 73.73846600000888
+      },
+      "/api/uavs/UAV-01/path": {
+        "requests": 200,
+        "errors": 0,
+        "p50_ms": 7.514977000028011,
+        "p95_ms": 63.24729400000706,
+        "p99_ms": 67.24570899996252,
+        "mean_ms": 16.77815320000491,
+        "max_ms": 67.83636000000115
+      },
+      "/api/uavs/UAV-01/history": {
+        "requests": 200,
+        "errors": 0,
+        "p50_ms": 8.907304999979715,
+        "p95_ms": 99.4393170000194,
+        "p99_ms": 188.39356000000862,
+        "mean_ms": 33.520681654998725,
+        "max_ms": 190.48928699999124
+      }
+    }
+  },
+  "stress_started_utc": "2026-12-17T15:35:06.905267+00:00",
+  "stress_sim_log": "15:35:20 [INFO] [Simulator] Đã gửi 1500 gói tin | Tốc độ: 503.1 msgs/sec | CPU Backend sẽ tăng...\n15:35:20 [INFO] [Simulator] Đã gửi 1550 gói tin | Tốc độ: 502.5 msgs/sec | CPU Backend sẽ tăng...\n15:35:20 [INFO] [Simulator] Đã gửi 1600 gói tin | Tốc độ: 501.9 msgs/sec | CPU Backend sẽ tăng...\n15:35:20 [INFO] [Simulator] Đã gửi 1650 gói tin | Tốc độ: 501.4 msgs/sec | CPU Backend sẽ tăng...\n15:35:20 [INFO] [Simulator] Đã gửi 1700 gói tin | Tốc độ: 500.9 msgs/sec | CPU Backend sẽ tăng...\n15:35:20 [INFO] [Simulator] Đã gửi 1750 gói tin | Tốc độ: 500.5 msgs/sec | CPU Backend sẽ tăng...",
+  "autoscaling_timeline": [
+    {
+      "t_seconds": 6.2,
+      "utc": "2026-12-17T15:35:33.151554+00:00",
+      "worker_running": 2,
+      "worker_desired": 2,
+      "worker_pending": 0,
+      "api_running": 2,
+      "api_desired": 2,
+      "scaling_activities_count": 0,
+      "alarms": {
+        "TargetTracking-service/resource-1-cluster/uav-backend-api-AlarmHigh-resource-9": "INSUFFICIENT_DATA",
+        "TargetTracking-service/resource-1-cluster/uav-backend-api-AlarmLow-resource-10": "INSUFFICIENT_DATA",
+        "TargetTracking-service/resource-1-cluster/uav-backend-worker-AlarmHigh-resource-11": "INSUFFICIENT_DATA",
+        "TargetTracking-service/resource-1-cluster/uav-backend-worker-AlarmLow-resource-12": "INSUFFICIENT_DATA"
+      }
+    },
+    {
+      "t_seconds": 27.2,
+      "utc": "2026-12-17T15:35:54.079678+00:00",
+      "worker_running": 2,
+      "worker_desired": 2,
+      "worker_pending": 0,
+      "api_running": 2,
+      "api_desired": 2,
+      "scaling_activities_count": 0,
+      "alarms": {
+        "TargetTracking-service/resource-1-cluster/uav-backend-api-AlarmHigh-resource-9": "OK",
+        "TargetTracking-service/resource-1-cluster/uav-backend-api-AlarmLow-resource-10": "INSUFFICIENT_DATA",
+        "TargetTracking-service/resource-1-cluster/uav-backend-worker-AlarmHigh-resource-11": "OK",
+        "TargetTracking-service/resource-1-cluster/uav-backend-worker-AlarmLow-resource-12": "INSUFFICIENT_DATA"
+      }
+    },
+    {
+      "t_seconds": 48.2,
+      "utc": "2026-12-17T15:36:15.102054+00:00",
+      "worker_running": 2,
+      "worker_desired": 2,
+      "worker_pending": 0,
+      "api_running": 2,
+      "api_desired": 2,
+      "scaling_activities_count": 0,
+      "alarms": {
+        "TargetTracking-service/resource-1-cluster/uav-backend-api-AlarmHigh-resource-9": "OK",
+        "TargetTracking-service/resource-1-cluster/uav-backend-api-AlarmLow-resource-10": "INSUFFICIENT_DATA",
+        "TargetTracking-service/resource-1-cluster/uav-backend-worker-AlarmHigh-resource-11": "OK",
+        "TargetTracking-service/resource-1-cluster/uav-backend-worker-AlarmLow-resource-12": "INSUFFICIENT_DATA"
+      }
+    },
+    {
+      "t_seconds": 69.6,
+      "utc": "2026-12-17T15:36:36.564281+00:00",
+      "worker_running": 2,
+      "worker_desired": 2,
+      "worker_pending": 0,
+      "api_running": 2,
+      "api_desired": 2,
+      "scaling_activities_count": 0,
+      "alarms": {
+        "TargetTracking-service/resource-1-cluster/uav-backend-api-AlarmHigh-resource-9": "OK",
+        "TargetTracking-service/resource-1-cluster/uav-backend-api-AlarmLow-resource-10": "INSUFFICIENT_DATA",
+        "TargetTracking-service/resource-1-cluster/uav-backend-worker-AlarmHigh-resource-11": "OK",
+        "TargetTracking-service/resource-1-cluster/uav-backend-worker-AlarmLow-resource-12": "INSUFFICIENT_DATA"
+      }
+    },
+    {
+      "t_seconds": 90.6,
+      "utc": "2026-12-17T15:36:57.539824+00:00",
+      "worker_running": 2,
+      "worker_desired": 2,
+      "worker_pending": 0,
+      "api_running": 2,
+      "api_desired": 2,
+      "scaling_activities_count": 0,
+      "alarms": {
+        "TargetTracking-service/resource-1-cluster/uav-backend-api-AlarmHigh-resource-9": "OK",
+        "TargetTracking-service/resource-1-cluster/uav-backend-api-AlarmLow-resource-10": "INSUFFICIENT_DATA",
+        "TargetTracking-service/resource-1-cluster/uav-backend-worker-AlarmHigh-resource-11": "OK",
+        "TargetTracking-service/resource-1-cluster/uav-backend-worker-AlarmLow-resource-12": "INSUFFICIENT_DATA"
+      }
+    },
+    {
+      "t_seconds": 111.5,
+      "utc": "2026-12-17T15:37:18.388157+00:00",
+      "worker_running": 2,
+      "worker_desired": 2,
+      "worker_pending": 0,
+      "api_running": 2,
+      "api_desired": 2,
+      "scaling_activities_count": 0,
+      "alarms": {
+        "TargetTracking-service/resource-1-cluster/uav-backend-api-AlarmHigh-resource-9": "OK",
+        "TargetTracking-service/resource-1-cluster/uav-backend-api-AlarmLow-resource-10": "INSUFFICIENT_DATA",
+        "TargetTracking-service/resource-1-cluster/uav-backend-worker-AlarmHigh-resource-11": "OK",
+        "TargetTracking-service/resource-1-cluster/uav-backend-worker-AlarmLow-resource-12": "INSUFFICIENT_DATA"
+      }
+    },
+    {
+      "t_seconds": 132.3,
+      "utc": "2026-12-17T15:37:39.186183+00:00",
+      "worker_running": 2,
+      "worker_desired": 2,
+      "worker_pending": 0,
+      "api_running": 2,
+      "api_desired": 2,
+      "scaling_activities_count": 0,
+      "alarms": {
+        "TargetTracking-service/resource-1-cluster/uav-backend-api-AlarmHigh-resource-9": "OK",
+        "TargetTracking-service/resource-1-cluster/uav-backend-api-AlarmLow-resource-10": "INSUFFICIENT_DATA",
+        "TargetTracking-service/resource-1-cluster/uav-backend-worker-AlarmHigh-resource-11": "OK",
+        "TargetTracking-service/resource-1-cluster/uav-backend-worker-AlarmLow-resource-12": "INSUFFICIENT_DATA"
+      }
+    },
+    {
+      "t_seconds": 153.2,
+      "utc": "2026-12-17T15:38:00.102227+00:00",
+      "worker_running": 2,
+      "worker_desired": 2,
+      "worker_pending": 0,
+      "api_running": 2,
+      "api_desired": 2,
+      "scaling_activities_count": 0,
+      "alarms": {
+        "TargetTracking-service/resource-1-cluster/uav-backend-api-AlarmHigh-resource-9": "OK",
+        "TargetTracking-service/resource-1-cluster/uav-backend-api-AlarmLow-resource-10": "INSUFFICIENT_DATA",
+        "TargetTracking-service/resource-1-cluster/uav-backend-worker-AlarmHigh-resource-11": "OK",
+        "TargetTracking-service/resource-1-cluster/uav-backend-worker-AlarmLow-resource-12": "INSUFFICIENT_DATA"
+      }
+    },
+    {
+      "t_seconds": 174.2,
+      "utc": "2026-12-17T15:38:21.082040+00:00",
+      "worker_running": 2,
+      "worker_desired": 2,
+      "worker_pending": 0,
+      "api_running": 2,
+      "api_desired": 2,
+      "scaling_activities_count": 0,
+      "alarms": {
+        "TargetTracking-service/resource-1-cluster/uav-backend-api-AlarmHigh-resource-9": "OK",
+        "TargetTracking-service/resource-1-cluster/uav-backend-api-AlarmLow-resource-10": "INSUFFICIENT_DATA",
+        "TargetTracking-service/resource-1-cluster/uav-backend-worker-AlarmHigh-resource-11": "OK",
+        "TargetTracking-service/resource-1-cluster/uav-backend-worker-AlarmLow-resource-12": "INSUFFICIENT_DATA"
+      }
+    },
+    {
+      "t_seconds": 195.2,
+      "utc": "2026-12-17T15:38:42.088251+00:00",
+      "worker_running": 2,
+      "worker_desired": 2,
+      "worker_pending": 0,
+      "api_running": 2,
+      "api_desired": 2,
+      "scaling_activities_count": 0,
+      "alarms": {
+        "TargetTracking-service/resource-1-cluster/uav-backend-api-AlarmHigh-resource-9": "OK",
+        "TargetTracking-service/resource-1-cluster/uav-backend-api-AlarmLow-resource-10": "INSUFFICIENT_DATA",
+        "TargetTracking-service/resource-1-cluster/uav-backend-worker-AlarmHigh-resource-11": "OK",
+        "TargetTracking-service/resource-1-cluster/uav-backend-worker-AlarmLow-resource-12": "INSUFFICIENT_DATA"
+      }
+    },
+    {
+      "t_seconds": 216.3,
+      "utc": "2026-12-17T15:39:03.246752+00:00",
+      "worker_running": 2,
+      "worker_desired": 2,
+      "worker_pending": 0,
+      "api_running": 2,
+      "api_desired": 2,
+      "scaling_activities_count": 0,
+      "alarms": {
+        "TargetTracking-service/resource-1-cluster/uav-backend-api-AlarmHigh-resource-9": "OK",
+        "TargetTracking-service/resource-1-cluster/uav-backend-api-AlarmLow-resource-10": "INSUFFICIENT_DATA",
+        "TargetTracking-service/resource-1-cluster/uav-backend-worker-AlarmHigh-resource-11": "OK",
+        "TargetTracking-service/resource-1-cluster/uav-backend-worker-AlarmLow-resource-12": "INSUFFICIENT_DATA"
+      }
+    },
+    {
+      "t_seconds": 237.2,
+      "utc": "2026-12-17T15:39:24.095803+00:00",
+      "worker_running": 2,
+      "worker_desired": 2,
+      "worker_pending": 0,
+      "api_running": 2,
+      "api_desired": 2,
+      "scaling_activities_count": 0,
+      "alarms": {
+        "TargetTracking-service/resource-1-cluster/uav-backend-api-AlarmHigh-resource-9": "OK",
+        "TargetTracking-service/resource-1-cluster/uav-backend-api-AlarmLow-resource-10": "INSUFFICIENT_DATA",
+        "TargetTracking-service/resource-1-cluster/uav-backend-worker-AlarmHigh-resource-11": "OK",
+        "TargetTracking-service/resource-1-cluster/uav-backend-worker-AlarmLow-resource-12": "INSUFFICIENT_DATA"
+      }
+    },
+    {
+      "t_seconds": 258.4,
+      "utc": "2026-12-17T15:39:45.363166+00:00",
+      "worker_running": 2,
+      "worker_desired": 2,
+      "worker_pending": 0,
+      "api_running": 2,
+      "api_desired": 2,
+      "scaling_activities_count": 0,
+      "alarms": {
+        "TargetTracking-service/resource-1-cluster/uav-backend-api-AlarmHigh-resource-9": "OK",
+        "TargetTracking-service/resource-1-cluster/uav-backend-api-AlarmLow-resource-10": "INSUFFICIENT_DATA",
+        "TargetTracking-service/resource-1-cluster/uav-backend-worker-AlarmHigh-resource-11": "OK",
+        "TargetTracking-service/resource-1-cluster/uav-backend-worker-AlarmLow-resource-12": "INSUFFICIENT_DATA"
+      }
+    },
+    {
+      "t_seconds": 280.1,
+      "utc": "2026-12-17T15:40:07.035765+00:00",
+      "worker_running": 2,
+      "worker_desired": 2,
+      "worker_pending": 0,
+      "api_running": 2,
+      "api_desired": 2,
+      "scaling_activities_count": 0,
+      "alarms": {
+        "TargetTracking-service/resource-1-cluster/uav-backend-api-AlarmHigh-resource-9": "OK",
+        "TargetTracking-service/resource-1-cluster/uav-backend-api-AlarmLow-resource-10": "INSUFFICIENT_DATA",
+        "TargetTracking-service/resource-1-cluster/uav-backend-worker-AlarmHigh-resource-11": "OK",
+        "TargetTracking-service/resource-1-cluster/uav-backend-worker-AlarmLow-resource-12": "OK"
+      }
+    },
+    {
+      "t_seconds": 301.0,
+      "utc": "2026-12-17T15:40:27.924504+00:00",
+      "worker_running": 2,
+      "worker_desired": 2,
+      "worker_pending": 0,
+      "api_running": 2,
+      "api_desired": 2,
+      "scaling_activities_count": 0,
+      "alarms": {
+        "TargetTracking-service/resource-1-cluster/uav-backend-api-AlarmHigh-resource-9": "OK",
+        "TargetTracking-service/resource-1-cluster/uav-backend-api-AlarmLow-resource-10": "INSUFFICIENT_DATA",
+        "TargetTracking-service/resource-1-cluster/uav-backend-worker-AlarmHigh-resource-11": "OK",
+        "TargetTracking-service/resource-1-cluster/uav-backend-worker-AlarmLow-resource-12": "OK"
+      }
+    },
+    {
+      "t_seconds": 322.3,
+      "utc": "2026-12-17T15:40:49.203825+00:00",
+      "worker_running": 2,
+      "worker_desired": 2,
+      "worker_pending": 0,
+      "api_running": 2,
+      "api_desired": 2,
+      "scaling_activities_count": 0,
+      "alarms": {
+        "TargetTracking-service/resource-1-cluster/uav-backend-api-AlarmHigh-resource-9": "OK",
+        "TargetTracking-service/resource-1-cluster/uav-backend-api-AlarmLow-resource-10": "INSUFFICIENT_DATA",
+        "TargetTracking-service/resource-1-cluster/uav-backend-worker-AlarmHigh-resource-11": "OK",
+        "TargetTracking-service/resource-1-cluster/uav-backend-worker-AlarmLow-resource-12": "OK"
+      }
+    },
+    {
+      "t_seconds": 343.4,
+      "utc": "2026-12-17T15:41:10.281060+00:00",
+      "worker_running": 2,
+      "worker_desired": 2,
+      "worker_pending": 0,
+      "api_running": 2,
+      "api_desired": 2,
+      "scaling_activities_count": 0,
+      "alarms": {
+        "TargetTracking-service/resource-1-cluster/uav-backend-api-AlarmHigh-resource-9": "OK",
+        "TargetTracking-service/resource-1-cluster/uav-backend-api-AlarmLow-resource-10": "INSUFFICIENT_DATA",
+        "TargetTracking-service/resource-1-cluster/uav-backend-worker-AlarmHigh-resource-11": "OK",
+        "TargetTracking-service/resource-1-cluster/uav-backend-worker-AlarmLow-resource-12": "OK"
+      }
+    },
+    {
+      "t_seconds": 364.3,
+      "utc": "2026-12-17T15:41:31.227944+00:00",
+      "worker_running": 2,
+      "worker_desired": 2,
+      "worker_pending": 0,
+      "api_running": 2,
+      "api_desired": 2,
+      "scaling_activities_count": 0,
+      "alarms": {
+        "TargetTracking-service/resource-1-cluster/uav-backend-api-AlarmHigh-resource-9": "OK",
+        "TargetTracking-service/resource-1-cluster/uav-backend-api-AlarmLow-resource-10": "INSUFFICIENT_DATA",
+        "TargetTracking-service/resource-1-cluster/uav-backend-worker-AlarmHigh-resource-11": "OK",
+        "TargetTracking-service/resource-1-cluster/uav-backend-worker-AlarmLow-resource-12": "OK"
+      }
+    },
+    {
+      "t_seconds": 385.1,
+      "utc": "2026-12-17T15:41:52.011935+00:00",
+      "worker_running": 2,
+      "worker_desired": 3,
+      "worker_pending": 0,
+      "api_running": 2,
+      "api_desired": 2,
+      "scaling_activities_count": 1,
+      "alarms": {
+        "TargetTracking-service/resource-1-cluster/uav-backend-api-AlarmHigh-resource-9": "OK",
+        "TargetTracking-service/resource-1-cluster/uav-backend-api-AlarmLow-resource-10": "INSUFFICIENT_DATA",
+        "TargetTracking-service/resource-1-cluster/uav-backend-worker-AlarmHigh-resource-11": "ALARM",
+        "TargetTracking-service/resource-1-cluster/uav-backend-worker-AlarmLow-resource-12": "OK"
+      }
+    },
+    {
+      "t_seconds": 406.9,
+      "utc": "2026-12-17T15:42:13.780487+00:00",
+      "worker_running": 3,
+      "worker_desired": 3,
+      "worker_pending": 0,
+      "api_running": 2,
+      "api_desired": 2,
+      "scaling_activities_count": 1,
+      "alarms": {
+        "TargetTracking-service/resource-1-cluster/uav-backend-api-AlarmHigh-resource-9": "OK",
+        "TargetTracking-service/resource-1-cluster/uav-backend-api-AlarmLow-resource-10": "INSUFFICIENT_DATA",
+        "TargetTracking-service/resource-1-cluster/uav-backend-worker-AlarmHigh-resource-11": "ALARM",
+        "TargetTracking-service/resource-1-cluster/uav-backend-worker-AlarmLow-resource-12": "OK"
+      }
+    },
+    {
+      "t_seconds": 428.0,
+      "utc": "2026-12-17T15:42:34.880484+00:00",
+      "worker_running": 3,
+      "worker_desired": 3,
+      "worker_pending": 0,
+      "api_running": 2,
+      "api_desired": 2,
+      "scaling_activities_count": 1,
+      "alarms": {
+        "TargetTracking-service/resource-1-cluster/uav-backend-api-AlarmHigh-resource-9": "OK",
+        "TargetTracking-service/resource-1-cluster/uav-backend-api-AlarmLow-resource-10": "INSUFFICIENT_DATA",
+        "TargetTracking-service/resource-1-cluster/uav-backend-worker-AlarmHigh-resource-11": "ALARM",
+        "TargetTracking-service/resource-1-cluster/uav-backend-worker-AlarmLow-resource-12": "OK"
+      }
+    },
+    {
+      "t_seconds": 449.4,
+      "utc": "2026-12-17T15:42:56.294541+00:00",
+      "worker_running": 3,
+      "worker_desired": 3,
+      "worker_pending": 0,
+      "api_running": 2,
+      "api_desired": 2,
+      "scaling_activities_count": 1,
+      "alarms": {
+        "TargetTracking-service/resource-1-cluster/uav-backend-api-AlarmHigh-resource-9": "OK",
+        "TargetTracking-service/resource-1-cluster/uav-backend-api-AlarmLow-resource-10": "INSUFFICIENT_DATA",
+        "TargetTracking-service/resource-1-cluster/uav-backend-worker-AlarmHigh-resource-11": "ALARM",
+        "TargetTracking-service/resource-1-cluster/uav-backend-worker-AlarmLow-resource-12": "OK"
+      }
+    },
+    {
+      "t_seconds": 470.1,
+      "utc": "2026-12-17T15:43:17.061160+00:00",
+      "worker_running": 3,
+      "worker_desired": 3,
+      "worker_pending": 0,
+      "api_running": 2,
+      "api_desired": 2,
+      "scaling_activities_count": 1,
+      "alarms": {
+        "TargetTracking-service/resource-1-cluster/uav-backend-api-AlarmHigh-resource-9": "OK",
+        "TargetTracking-service/resource-1-cluster/uav-backend-api-AlarmLow-resource-10": "INSUFFICIENT_DATA",
+        "TargetTracking-service/resource-1-cluster/uav-backend-worker-AlarmHigh-resource-11": "ALARM",
+        "TargetTracking-service/resource-1-cluster/uav-backend-worker-AlarmLow-resource-12": "OK"
+      }
+    }
+  ],
+  "stress_services_after_scale": [
+    {
+      "service": "uav-backend-api",
+      "running": 2,
+      "desired": 2,
+      "pending": 0,
+      "launch": "FARGATE",
+      "recent_events": [
+        {
+          "at": "2026-12-17T22:34:02.539000+07:00",
+          "message": "(service uav-backend-api) has reached a steady state."
+        },
+        {
+          "at": "2026-12-17T22:34:02.538000+07:00",
+          "message": "(service uav-backend-api) (deployment ecs-svc/4716627749942827823) deployment completed."
+        },
+        {
+          "at": "2026-12-17T22:32:29.337000+07:00",
+          "message": "(service uav-backend-api) has started 1 tasks: (task resource-5)."
+        },
+        {
+          "at": "2026-12-17T22:32:09.287000+07:00",
+          "message": "(service uav-backend-api) has started 1 tasks: (task resource-3)."
+        }
+      ]
+    },
+    {
+      "service": "uav-backend-worker",
+      "running": 3,
+      "desired": 3,
+      "pending": 0,
+      "launch": "FARGATE",
+      "recent_events": [
+        {
+          "at": "2026-12-17T22:42:41.894000+07:00",
+          "message": "(service uav-backend-worker) has reached a steady state."
+        },
+        {
+          "at": "2026-12-17T22:41:54.026000+07:00",
+          "message": "(service uav-backend-worker) has started 1 tasks: (task resource-13)."
+        },
+        {
+          "at": "2026-12-17T22:33:20.042000+07:00",
+          "message": "(service uav-backend-worker) has reached a steady state."
+        },
+        {
+          "at": "2026-12-17T22:33:20.041000+07:00",
+          "message": "(service uav-backend-worker) (deployment ecs-svc/6344708097933594469) deployment completed."
+        },
+        {
+          "at": "2026-12-17T22:32:27.139000+07:00",
+          "message": "(service uav-backend-worker) has started 1 tasks: (task resource-7)."
+        },
+        {
+          "at": "2026-12-17T22:32:07.492000+07:00",
+          "message": "(service uav-backend-worker) has started 1 tasks: (task resource-8)."
+        }
+      ]
+    }
+  ],
+  "worker_scaling_activities": [
+    {
+      "ActivityId": "resource-14",
+      "ServiceNamespace": "ecs",
+      "ResourceId": "service/resource-1-cluster/uav-backend-worker",
+      "ScalableDimension": "ecs:service:DesiredCount",
+      "Description": "Setting desired count to 4.",
+      "Cause": "monitor alarm TargetTracking-service/resource-1-cluster/uav-backend-worker-AlarmHigh-resource-11 in state ALARM triggered policy resource-1-worker-cpu-scaling",
+      "StartTime": "2026-12-17T22:43:43.214000+07:00",
+      "EndTime": "2026-12-17T22:44:18.150000+07:00",
+      "StatusCode": "Successful",
+      "StatusMessage": "Successfully set desired count to 4. Change successfully fulfilled by ecs."
+    },
+    {
+      "ActivityId": "resource-15",
+      "ServiceNamespace": "ecs",
+      "ResourceId": "service/resource-1-cluster/uav-backend-worker",
+      "ScalableDimension": "ecs:service:DesiredCount",
+      "Description": "Setting desired count to 3.",
+      "Cause": "monitor alarm TargetTracking-service/resource-1-cluster/uav-backend-worker-AlarmHigh-resource-11 in state ALARM triggered policy resource-1-worker-cpu-scaling",
+      "StartTime": "2026-12-17T22:41:43.227000+07:00",
+      "EndTime": "2026-12-17T22:42:16.164000+07:00",
+      "StatusCode": "Successful",
+      "StatusMessage": "Successfully set desired count to 3. Change successfully fulfilled by ecs."
+    }
+  ],
+  "stress_scaled_summary": {
+    "scenario": "stress-50-uavs-10hz-scaled",
+    "workers_before": 4,
+    "workers_after": 4,
+    "workers_stable": true,
+    "start_utc": "2026-12-17T15:46:44.668260+00:00",
+    "end_utc": "2026-12-17T15:48:48.813386+00:00",
+    "observed_duration_seconds_min": 124.02694034576416,
+    "observed_duration_seconds_max": 124.07776880264282,
+    "received_messages_per_second": 486.7056948549125,
+    "written_rows_per_second": 486.3671167683444,
+    "batch_write_p95_ms": 13.910714285714262,
+    "batch_write_observations": 967,
+    "window_counter_deltas": {
+      "received": 60375,
+      "written": 60333,
+      "dropped": 0,
+      "flush_errors": 0,
+      "geofence": 21749,
+      "collision": 164,
+      "commands": 0
+    },
+    "per_worker": {
+      "resource-16": {
+        "elapsed_seconds": 124.08,
+        "az": "ap-southeast-2a",
+        "ip": "172.31.3.227",
+        "received": 15178,
+        "received_per_s": 122.33,
+        "written": 15173,
+        "written_per_s": 122.29,
+        "dropped": 0,
+        "dropped_per_s": 0.0,
+        "flush_errors": 0,
+        "flush_errors_per_s": 0.0,
+        "geofence": 6680,
+        "geofence_per_s": 53.84,
+        "collision": 5,
+        "collision_per_s": 0.04,
+        "commands": 0,
+        "commands_per_s": 0.0,
+        "queue_size_end": 1.0
+      },
+      "resource-13": {
+        "elapsed_seconds": 124.03,
+        "az": "ap-southeast-2b",
+        "ip": "172.31.39.150",
+        "received": 15062,
+        "received_per_s": 121.44,
+        "written": 15055,
+        "written_per_s": 121.38,
+        "dropped": 0,
+        "dropped_per_s": 0.0,
+        "flush_errors": 0,
+        "flush_errors_per_s": 0.0,
+        "geofence": 4218,
+        "geofence_per_s": 34.01,
+        "collision": 53,
+        "collision_per_s": 0.43,
+        "commands": 0,
+        "commands_per_s": 0.0,
+        "queue_size_end": 1.0
+      },
+      "resource-7": {
+        "elapsed_seconds": 124.04,
+        "az": "ap-southeast-2c",
+        "ip": "172.31.28.129",
+        "received": 15072,
+        "received_per_s": 121.51,
+        "written": 15087,
+        "written_per_s": 121.63,
+        "dropped": 0,
+        "dropped_per_s": 0.0,
+        "flush_errors": 0,
+        "flush_errors_per_s": 0.0,
+        "geofence": 6633,
+        "geofence_per_s": 53.47,
+        "collision": 40,
+        "collision_per_s": 0.32,
+        "commands": 0,
+        "commands_per_s": 0.0,
+        "queue_size_end": 1.0
+      },
+      "resource-8": {
+        "elapsed_seconds": 124.05,
+        "az": "ap-southeast-2a",
+        "ip": "172.31.11.170",
+        "received": 15063,
+        "received_per_s": 121.43,
+        "written": 15018,
+        "written_per_s": 121.07,
+        "dropped": 0,
+        "dropped_per_s": 0.0,
+        "flush_errors": 0,
+        "flush_errors_per_s": 0.0,
+        "geofence": 4218,
+        "geofence_per_s": 34.0,
+        "collision": 66,
+        "collision_per_s": 0.53,
+        "commands": 0,
+        "commands_per_s": 0.0,
+        "queue_size_end": 1.0
+      }
+    },
+    "batch_write_bucket_deltas": {
+      "0.005": 244,
+      "0.01": 915,
+      "0.025": 929,
+      "0.05": 930,
+      "0.1": 966,
+      "0.25": 967,
+      "0.5": 967,
+      "1.0": 967,
+      "2.5": 967,
+      "5.0": 967,
+      "+Inf": 967
+    }
+  },
+  "stress_api_and_archive": {
+    "health_ready": {
+      "status": "ready",
+      "checks": {
+        "redis": true,
+        "mqtt_publisher": true,
+        "timescaledb": true
+      },
+      "redis": "connected",
+      "timescaledb": "connected",
+      "minio": "connected"
+    },
+    "active_uav_count": 50,
+    "sample_uav_id": "STRESS-001",
+    "latency": {
+      "/health/ready": {
+        "requests": 200,
+        "errors": 0,
+        "p50_ms": 13.504458999932467,
+        "p95_ms": 103.91958100012744,
+        "p99_ms": 300.52337799997986,
+        "mean_ms": 52.53283564999606,
+        "max_ms": 606.810760999906
+      },
+      "/api/uavs": {
+        "requests": 200,
+        "errors": 0,
+        "p50_ms": 15.486971000200356,
+        "p95_ms": 74.10049599980084,
+        "p99_ms": 78.37691800000357,
+        "mean_ms": 34.531153904998746,
+        "max_ms": 82.13960200009751
+      },
+      "/api/uavs/STRESS-001/path": {
+        "requests": 200,
+        "errors": 0,
+        "p50_ms": 7.931029000019407,
+        "p95_ms": 96.70515800007706,
+        "p99_ms": 100.0352590001512,
+        "mean_ms": 28.37075469501542,
+        "max_ms": 100.23049599999467
+      },
+      "/api/uavs/STRESS-001/history": {
+        "requests": 200,
+        "errors": 0,
+        "p50_ms": 105.64094599999407,
+        "p95_ms": 302.40469899990785,
+        "p99_ms": 496.1273000001256,
+        "mean_ms": 143.961669054994,
+        "max_ms": 497.6207559998329
+      }
+    },
+    "swarm_command": {
+      "elapsed_ms": 73.44110000008186,
+      "response": {
+        "status": "swarm_command_sent",
+        "command_id": "swarm-0fb7f2b2",
+        "command": "FORMATION_SYNC",
+        "formation": "CIRCLE",
+        "execute_at": 1797522589.369,
+        "uav_count": 50,
+        "assignments": {
+          "STRESS-001": {
+            "phase_rad": 0.0,
+            "radius_km": 0.5,
+            "angular_speed": 0.08,
+            "target_alt": 60.0
+          },
+          "STRESS-002": {
+            "phase_rad": 0.1257,
+            "radius_km": 0.5,
+            "angular_speed": 0.08,
+            "target_alt": 60.0
+          },
+          "STRESS-003": {
+            "phase_rad": 0.2513,
+            "radius_km": 0.5,
+            "angular_speed": 0.08,
+            "target_alt": 60.0
+          },
+          "STRESS-004": {
+            "phase_rad": 0.377,
+            "radius_km": 0.5,
+            "angular_speed": 0.08,
+            "target_alt": 60.0
+          },
+          "STRESS-005": {
+            "phase_rad": 0.5027,
+            "radius_km": 0.5,
+            "angular_speed": 0.08,
+            "target_alt": 60.0
+          },
+          "STRESS-006": {
+            "phase_rad": 0.6283,
+            "radius_km": 0.5,
+            "angular_speed": 0.08,
+            "target_alt": 60.0
+          },
+          "STRESS-007": {
+            "phase_rad": 0.754,
+            "radius_km": 0.5,
+            "angular_speed": 0.08,
+            "target_alt": 60.0
+          },
+          "STRESS-008": {
+            "phase_rad": 0.8796,
+            "radius_km": 0.5,
+            "angular_speed": 0.08,
+            "target_alt": 60.0
+          },
+          "STRESS-009": {
+            "phase_rad": 1.0053,
+            "radius_km": 0.5,
+            "angular_speed": 0.08,
+            "target_alt": 60.0
+          },
+          "STRESS-010": {
+            "phase_rad": 1.131,
+            "radius_km": 0.5,
+            "angular_speed": 0.08,
+            "target_alt": 60.0
+          },
+          "STRESS-011": {
+            "phase_rad": 1.2566,
+            "radius_km": 0.5,
+            "angular_speed": 0.08,
+            "target_alt": 60.0
+          },
+          "STRESS-012": {
+            "phase_rad": 1.3823,
+            "radius_km": 0.5,
+            "angular_speed": 0.08,
+            "target_alt": 60.0
+          },
+          "STRESS-013": {
+            "phase_rad": 1.508,
+            "radius_km": 0.5,
+            "angular_speed": 0.08,
+            "target_alt": 60.0
+          },
+          "STRESS-014": {
+            "phase_rad": 1.6336,
+            "radius_km": 0.5,
+            "angular_speed": 0.08,
+            "target_alt": 60.0
+          },
+          "STRESS-015": {
+            "phase_rad": 1.7593,
+            "radius_km": 0.5,
+            "angular_speed": 0.08,
+            "target_alt": 60.0
+          },
+          "STRESS-016": {
+            "phase_rad": 1.885,
+            "radius_km": 0.5,
+            "angular_speed": 0.08,
+            "target_alt": 60.0
+          },
+          "STRESS-017": {
+            "phase_rad": 2.0106,
+            "radius_km": 0.5,
+            "angular_speed": 0.08,
+            "target_alt": 60.0
+          },
+          "STRESS-018": {
+            "phase_rad": 2.1363,
+            "radius_km": 0.5,
+            "angular_speed": 0.08,
+            "target_alt": 60.0
+          },
+          "STRESS-019": {
+            "phase_rad": 2.2619,
+            "radius_km": 0.5,
+            "angular_speed": 0.08,
+            "target_alt": 60.0
+          },
+          "STRESS-020": {
+            "phase_rad": 2.3876,
+            "radius_km": 0.5,
+            "angular_speed": 0.08,
+            "target_alt": 60.0
+          },
+          "STRESS-021": {
+            "phase_rad": 2.5133,
+            "radius_km": 0.5,
+            "angular_speed": 0.08,
+            "target_alt": 60.0
+          },
+          "STRESS-022": {
+            "phase_rad": 2.6389,
+            "radius_km": 0.5,
+            "angular_speed": 0.08,
+            "target_alt": 60.0
+          },
+          "STRESS-023": {
+            "phase_rad": 2.7646,
+            "radius_km": 0.5,
+            "angular_speed": 0.08,
+            "target_alt": 60.0
+          },
+          "STRESS-024": {
+            "phase_rad": 2.8903,
+            "radius_km": 0.5,
+            "angular_speed": 0.08,
+            "target_alt": 60.0
+          },
+          "STRESS-025": {
+            "phase_rad": 3.0159,
+            "radius_km": 0.5,
+            "angular_speed": 0.08,
+            "target_alt": 60.0
+          },
+          "STRESS-026": {
+            "phase_rad": 3.1416,
+            "radius_km": 0.5,
+            "angular_speed": 0.08,
+            "target_alt": 60.0
+          },
+          "STRESS-027": {
+            "phase_rad": 3.2673,
+            "radius_km": 0.5,
+            "angular_speed": 0.08,
+            "target_alt": 60.0
+          },
+          "STRESS-028": {
+            "phase_rad": 3.3929,
+            "radius_km": 0.5,
+            "angular_speed": 0.08,
+            "target_alt": 60.0
+          },
+          "STRESS-029": {
+            "phase_rad": 3.5186,
+            "radius_km": 0.5,
+            "angular_speed": 0.08,
+            "target_alt": 60.0
+          },
+          "STRESS-030": {
+            "phase_rad": 3.6442,
+            "radius_km": 0.5,
+            "angular_speed": 0.08,
+            "target_alt": 60.0
+          },
+          "STRESS-031": {
+            "phase_rad": 3.7699,
+            "radius_km": 0.5,
+            "angular_speed": 0.08,
+            "target_alt": 60.0
+          },
+          "STRESS-032": {
+            "phase_rad": 3.8956,
+            "radius_km": 0.5,
+            "angular_speed": 0.08,
+            "target_alt": 60.0
+          },
+          "STRESS-033": {
+            "phase_rad": 4.0212,
+            "radius_km": 0.5,
+            "angular_speed": 0.08,
+            "target_alt": 60.0
+          },
+          "STRESS-034": {
+            "phase_rad": 4.1469,
+            "radius_km": 0.5,
+            "angular_speed": 0.08,
+            "target_alt": 60.0
+          },
+          "STRESS-035": {
+            "phase_rad": 4.2726,
+            "radius_km": 0.5,
+            "angular_speed": 0.08,
+            "target_alt": 60.0
+          },
+          "STRESS-036": {
+            "phase_rad": 4.3982,
+            "radius_km": 0.5,
+            "angular_speed": 0.08,
+            "target_alt": 60.0
+          },
+          "STRESS-037": {
+            "phase_rad": 4.5239,
+            "radius_km": 0.5,
+            "angular_speed": 0.08,
+            "target_alt": 60.0
+          },
+          "STRESS-038": {
+            "phase_rad": 4.6496,
+            "radius_km": 0.5,
+            "angular_speed": 0.08,
+            "target_alt": 60.0
+          },
+          "STRESS-039": {
+            "phase_rad": 4.7752,
+            "radius_km": 0.5,
+            "angular_speed": 0.08,
+            "target_alt": 60.0
+          },
+          "STRESS-040": {
+            "phase_rad": 4.9009,
+            "radius_km": 0.5,
+            "angular_speed": 0.08,
+            "target_alt": 60.0
+          },
+          "STRESS-041": {
+            "phase_rad": 5.0265,
+            "radius_km": 0.5,
+            "angular_speed": 0.08,
+            "target_alt": 60.0
+          },
+          "STRESS-042": {
+            "phase_rad": 5.1522,
+            "radius_km": 0.5,
+            "angular_speed": 0.08,
+            "target_alt": 60.0
+          },
+          "STRESS-043": {
+            "phase_rad": 5.2779,
+            "radius_km": 0.5,
+            "angular_speed": 0.08,
+            "target_alt": 60.0
+          },
+          "STRESS-044": {
+            "phase_rad": 5.4035,
+            "radius_km": 0.5,
+            "angular_speed": 0.08,
+            "target_alt": 60.0
+          },
+          "STRESS-045": {
+            "phase_rad": 5.5292,
+            "radius_km": 0.5,
+            "angular_speed": 0.08,
+            "target_alt": 60.0
+          },
+          "STRESS-046": {
+            "phase_rad": 5.6549,
+            "radius_km": 0.5,
+            "angular_speed": 0.08,
+            "target_alt": 60.0
+          },
+          "STRESS-047": {
+            "phase_rad": 5.7805,
+            "radius_km": 0.5,
+            "angular_speed": 0.08,
+            "target_alt": 60.0
+          },
+          "STRESS-048": {
+            "phase_rad": 5.9062,
+            "radius_km": 0.5,
+            "angular_speed": 0.08,
+            "target_alt": 60.0
+          },
+          "STRESS-049": {
+            "phase_rad": 6.0319,
+            "radius_km": 0.5,
+            "angular_speed": 0.08,
+            "target_alt": 60.0
+          },
+          "STRESS-050": {
+            "phase_rad": 6.1575,
+            "radius_km": 0.5,
+            "angular_speed": 0.08,
+            "target_alt": 60.0
+          }
+        }
+      }
+    },
+    "archive": {
+      "elapsed_ms": 413.2238380000217,
+      "response": {
+        "message": "Flight log archived successfully",
+        "filename": "STRESS-001_20261217_154947.json",
+        "points_count": 8447,
+        "source": "timescaledb"
+      },
+      "logs_count": 1
+    }
+  },
+  "s3_verified_objects": [
+    {
+      "key": "STRESS-001_20261217_154947.json",
+      "size_bytes": 1163052,
+      "last_modified": "2026-12-17T15:49:48+00:00",
+      "sse": "AES256",
+      "content_type": "application/json"
+    }
+  ],
+  "worker_failover": {
+    "stopped_task_id": "resource-16",
+    "stop_utc": "2026-12-17T15:50:03.976475+00:00",
+    "desired_count": 4,
+    "workers_before": 4,
+    "workers_after": 4,
+    "replacement_task_id": "resource-17",
+    "replacement_running_seconds": 31.05,
+    "surviving_workers": {
+      "resource-13": {
+        "elapsed_seconds": 72.56,
+        "received_delta": 10146,
+        "written_delta": 10154,
+        "dropped_delta": 0,
+        "flush_errors_delta": 0
+      },
+      "resource-7": {
+        "elapsed_seconds": 72.54,
+        "received_delta": 10137,
+        "written_delta": 10150,
+        "dropped_delta": 0,
+        "flush_errors_delta": 0
+      },
+      "resource-8": {
+        "elapsed_seconds": 72.55,
+        "received_delta": 10137,
+        "written_delta": 10150,
+        "dropped_delta": 0,
+        "flush_errors_delta": 0
+      }
+    },
+    "replacement_worker_after_30s": {
+      "task_id": "resource-17",
+      "received": 3663,
+      "written": 3638,
+      "dropped": 0,
+      "flush_errors": 0
+    },
+    "service_events": [
+      {
+        "at": "2026-12-17T22:51:07.106000+07:00",
+        "message": "(service uav-backend-worker) has reached a steady state."
+      },
+      {
+        "at": "2026-12-17T22:50:18.125000+07:00",
+        "message": "(service uav-backend-worker) has started 1 tasks: (task resource-17)."
+      },
+      {
+        "at": "2026-12-17T22:44:44.835000+07:00",
+        "message": "(service uav-backend-worker) has reached a steady state."
+      },
+      {
+        "at": "2026-12-17T22:43:46.159000+07:00",
+        "message": "(service uav-backend-worker) has started 1 tasks: (task resource-16)."
+      },
+      {
+        "at": "2026-12-17T22:42:41.894000+07:00",
+        "message": "(service uav-backend-worker) has reached a steady state."
+      },
+      {
+        "at": "2026-12-17T22:41:54.026000+07:00",
+        "message": "(service uav-backend-worker) has started 1 tasks: (task resource-13)."
+      },
+      {
+        "at": "2026-12-17T22:33:20.042000+07:00",
+        "message": "(service uav-backend-worker) has reached a steady state."
+      },
+      {
+        "at": "2026-12-17T22:33:20.041000+07:00",
+        "message": "(service uav-backend-worker) (deployment ecs-svc/6344708097933594469) deployment completed."
+      }
+    ]
+  },
+  "cloudwatch": {
+    "window_utc": {
+      "start": "2026-12-17T15:25:03Z",
+      "end": "2026-12-17T15:54:00Z"
+    },
+    "ecs_worker_cpu": [
+      {
+        "Timestamp": "2026-12-17T22:32:00+07:00",
+        "Average": 7.819443106651307,
+        "Maximum": 31.277772426605228,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:33:00+07:00",
+        "Average": 15.12332300345103,
+        "Maximum": 46.42752456665039,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:34:00+07:00",
+        "Average": 9.367371996243794,
+        "Maximum": 15.712752342224121,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:35:00+07:00",
+        "Average": 32.02526823679606,
+        "Maximum": 60.97713851928711,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:36:00+07:00",
+        "Average": 54.13778622945149,
+        "Maximum": 68.28739929199219,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:37:00+07:00",
+        "Average": 53.78993097941081,
+        "Maximum": 68.15428924560547,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:38:00+07:00",
+        "Average": 54.11896197001139,
+        "Maximum": 68.63211059570312,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:39:00+07:00",
+        "Average": 54.11281522115071,
+        "Maximum": 68.09380340576172,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:40:00+07:00",
+        "Average": 54.73064613342285,
+        "Maximum": 69.74939727783203,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:41:00+07:00",
+        "Average": 54.93143081665039,
+        "Maximum": 69.3658676147461,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:42:00+07:00",
+        "Average": 44.09479077657064,
+        "Maximum": 63.67334175109863,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:43:00+07:00",
+        "Average": 42.80016750759549,
+        "Maximum": 53.075504302978516,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:44:00+07:00",
+        "Average": 39.77861404418945,
+        "Maximum": 72.4297046661377,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:45:00+07:00",
+        "Average": 40.45118935902913,
+        "Maximum": 66.11944580078125,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:46:00+07:00",
+        "Average": 40.06091101964315,
+        "Maximum": 64.0750503540039,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:47:00+07:00",
+        "Average": 40.134488105773926,
+        "Maximum": 63.984867095947266,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:48:00+07:00",
+        "Average": 40.05461041132609,
+        "Maximum": 65.36817169189453,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:49:00+07:00",
+        "Average": 40.286295096079506,
+        "Maximum": 64.30817413330078,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:50:00+07:00",
+        "Average": 36.73191401163737,
+        "Maximum": 67.28215789794922,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:51:00+07:00",
+        "Average": 28.86333425839742,
+        "Maximum": 61.93703842163087,
+        "Unit": "Percent"
+      }
+    ],
+    "ecs_worker_memory": [
+      {
+        "Timestamp": "2026-12-17T22:32:00+07:00",
+        "Average": 2.213541666666667,
+        "Maximum": 8.854166666666668,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:33:00+07:00",
+        "Average": 12.358940972222221,
+        "Maximum": 13.0859375,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:34:00+07:00",
+        "Average": 13.0859375,
+        "Maximum": 13.0859375,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:35:00+07:00",
+        "Average": 13.492838541666668,
+        "Maximum": 14.35546875,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:36:00+07:00",
+        "Average": 13.460286458333332,
+        "Maximum": 14.35546875,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:37:00+07:00",
+        "Average": 13.492838541666668,
+        "Maximum": 14.35546875,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:38:00+07:00",
+        "Average": 13.492838541666668,
+        "Maximum": 14.35546875,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:39:00+07:00",
+        "Average": 13.460286458333332,
+        "Maximum": 14.35546875,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:40:00+07:00",
+        "Average": 13.460286458333332,
+        "Maximum": 14.35546875,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:41:00+07:00",
+        "Average": 13.4765625,
+        "Maximum": 14.2578125,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:42:00+07:00",
+        "Average": 11.483651620370368,
+        "Maximum": 14.35546875,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:43:00+07:00",
+        "Average": 13.628472222222221,
+        "Maximum": 14.35546875,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:44:00+07:00",
+        "Average": 12.076822916666666,
+        "Maximum": 14.35546875,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:45:00+07:00",
+        "Average": 13.541666666666666,
+        "Maximum": 14.453125,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:46:00+07:00",
+        "Average": 13.557942708333332,
+        "Maximum": 14.35546875,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:47:00+07:00",
+        "Average": 13.541666666666666,
+        "Maximum": 14.35546875,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:48:00+07:00",
+        "Average": 13.5498046875,
+        "Maximum": 14.453125,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:49:00+07:00",
+        "Average": 13.5498046875,
+        "Maximum": 14.453125,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:50:00+07:00",
+        "Average": 10.826822916666666,
+        "Maximum": 14.35546875,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:51:00+07:00",
+        "Average": 13.153754340277777,
+        "Maximum": 14.35546875,
+        "Unit": "Percent"
+      }
+    ],
+    "ecs_api_cpu": [
+      {
+        "Timestamp": "2026-12-17T22:32:00+07:00",
+        "Average": 12.985723853111267,
+        "Maximum": 51.94289541244507,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:33:00+07:00",
+        "Average": 24.928225576877594,
+        "Maximum": 100.0,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:34:00+07:00",
+        "Average": 13.807280421257019,
+        "Maximum": 28.841245651245117,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:35:00+07:00",
+        "Average": 25.62792284289996,
+        "Maximum": 99.60157775878906,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:36:00+07:00",
+        "Average": 11.430265863736471,
+        "Maximum": 19.138246536254883,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:37:00+07:00",
+        "Average": 11.239407499631245,
+        "Maximum": 19.48314094543457,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:38:00+07:00",
+        "Average": 11.080282837152481,
+        "Maximum": 19.03619956970215,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:39:00+07:00",
+        "Average": 11.414229442675907,
+        "Maximum": 19.521146774291992,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:40:00+07:00",
+        "Average": 11.463730504115423,
+        "Maximum": 19.731836318969727,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:41:00+07:00",
+        "Average": 11.342798074086506,
+        "Maximum": 20.03611946105957,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:42:00+07:00",
+        "Average": 11.295104324817657,
+        "Maximum": 19.31573486328125,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:43:00+07:00",
+        "Average": 11.443629910548527,
+        "Maximum": 19.80774688720703,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:44:00+07:00",
+        "Average": 11.373189797004063,
+        "Maximum": 19.20931625366211,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:45:00+07:00",
+        "Average": 11.529546111822128,
+        "Maximum": 20.59400749206543,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:46:00+07:00",
+        "Average": 11.26288874944051,
+        "Maximum": 19.421876907348633,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:47:00+07:00",
+        "Average": 11.195413668950398,
+        "Maximum": 19.498571395874023,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:48:00+07:00",
+        "Average": 11.275120854377747,
+        "Maximum": 19.37744140625,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:49:00+07:00",
+        "Average": 56.58654455343882,
+        "Maximum": 100.0,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:50:00+07:00",
+        "Average": 11.400279601414997,
+        "Maximum": 20.083786010742188,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:51:00+07:00",
+        "Average": 11.196080595254898,
+        "Maximum": 19.693374633789062,
+        "Unit": "Percent"
+      }
+    ],
+    "ecs_api_memory": [
+      {
+        "Timestamp": "2026-12-17T22:32:00+07:00",
+        "Average": 2.490234375,
+        "Maximum": 9.9609375,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:33:00+07:00",
+        "Average": 13.395182291666668,
+        "Maximum": 15.33203125,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:34:00+07:00",
+        "Average": 15.364583333333332,
+        "Maximum": 16.40625,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:35:00+07:00",
+        "Average": 15.72265625,
+        "Maximum": 16.2109375,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:36:00+07:00",
+        "Average": 15.738932291666668,
+        "Maximum": 16.2109375,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:37:00+07:00",
+        "Average": 15.738932291666668,
+        "Maximum": 16.2109375,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:38:00+07:00",
+        "Average": 15.738932291666668,
+        "Maximum": 16.2109375,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:39:00+07:00",
+        "Average": 15.72265625,
+        "Maximum": 16.2109375,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:40:00+07:00",
+        "Average": 15.738932291666668,
+        "Maximum": 16.2109375,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:41:00+07:00",
+        "Average": 15.72265625,
+        "Maximum": 16.2109375,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:42:00+07:00",
+        "Average": 15.72265625,
+        "Maximum": 16.2109375,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:43:00+07:00",
+        "Average": 15.755208333333332,
+        "Maximum": 16.2109375,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:44:00+07:00",
+        "Average": 15.72265625,
+        "Maximum": 16.2109375,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:45:00+07:00",
+        "Average": 15.706380208333332,
+        "Maximum": 16.2109375,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:46:00+07:00",
+        "Average": 15.690104166666668,
+        "Maximum": 16.2109375,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:47:00+07:00",
+        "Average": 15.738932291666668,
+        "Maximum": 16.2109375,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:48:00+07:00",
+        "Average": 15.755208333333332,
+        "Maximum": 16.2109375,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:49:00+07:00",
+        "Average": 16.129557291666664,
+        "Maximum": 17.3828125,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:50:00+07:00",
+        "Average": 16.764322916666668,
+        "Maximum": 18.359375,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:51:00+07:00",
+        "Average": 16.813151041666668,
+        "Maximum": 18.359375,
+        "Unit": "Percent"
+      }
+    ],
+    "rds_cpu": [
+      {
+        "Timestamp": "2026-12-17T22:27:00+07:00",
+        "Average": 0.0191454794130013,
+        "Maximum": 0.0191454794130013,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:28:00+07:00",
+        "Average": 26.98333333333333,
+        "Maximum": 26.98333333333333,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:29:00+07:00",
+        "Average": 32.30482156542601,
+        "Maximum": 32.30482156542601,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:30:00+07:00",
+        "Average": 8.776027762947143,
+        "Maximum": 8.776027762947143,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:31:00+07:00",
+        "Average": 5.608333333333333,
+        "Maximum": 5.608333333333333,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:32:00+07:00",
+        "Average": 4.255425459269499,
+        "Maximum": 4.255425459269499,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:33:00+07:00",
+        "Average": 5.48947087831534,
+        "Maximum": 5.48947087831534,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:34:00+07:00",
+        "Average": 4.558333333333333,
+        "Maximum": 4.558333333333333,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:35:00+07:00",
+        "Average": 5.07703081232493,
+        "Maximum": 5.07703081232493,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:36:00+07:00",
+        "Average": 4.725,
+        "Maximum": 4.725,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:37:00+07:00",
+        "Average": 4.498200719712115,
+        "Maximum": 4.498200719712115,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:38:00+07:00",
+        "Average": 6.0106374110075524,
+        "Maximum": 6.0106374110075524,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:39:00+07:00",
+        "Average": 5.372940372857071,
+        "Maximum": 5.372940372857071,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:40:00+07:00",
+        "Average": 5.141580973650439,
+        "Maximum": 5.141580973650439,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:41:00+07:00",
+        "Average": 5.366666666666667,
+        "Maximum": 5.366666666666667,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:42:00+07:00",
+        "Average": 4.585167400293451,
+        "Maximum": 4.585167400293451,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:43:00+07:00",
+        "Average": 5.283333333333333,
+        "Maximum": 5.283333333333333,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:44:00+07:00",
+        "Average": 4.558333333333333,
+        "Maximum": 4.558333333333333,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:45:00+07:00",
+        "Average": 6.041565973900434,
+        "Maximum": 6.041565973900434,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:46:00+07:00",
+        "Average": 5.5334255570926185,
+        "Maximum": 5.5334255570926185,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:47:00+07:00",
+        "Average": 4.65848861628721,
+        "Maximum": 4.65848861628721,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:48:00+07:00",
+        "Average": 5.045030020013343,
+        "Maximum": 5.045030020013343,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:49:00+07:00",
+        "Average": 5.141666666666667,
+        "Maximum": 5.141666666666667,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:50:00+07:00",
+        "Average": 7.4834348882895485,
+        "Maximum": 7.4834348882895485,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:51:00+07:00",
+        "Average": 5.25,
+        "Maximum": 5.25,
+        "Unit": "Percent"
+      }
+    ],
+    "rds_write_latency": [
+      {
+        "Timestamp": "2026-12-17T22:29:00+07:00",
+        "Average": 0.001611823759063023,
+        "Maximum": 0.001611823759063023,
+        "Unit": "Seconds"
+      },
+      {
+        "Timestamp": "2026-12-17T22:30:00+07:00",
+        "Average": 0.001702127659574468,
+        "Maximum": 0.001702127659574468,
+        "Unit": "Seconds"
+      },
+      {
+        "Timestamp": "2026-12-17T22:31:00+07:00",
+        "Average": 9.433962264150943e-05,
+        "Maximum": 9.433962264150943e-05,
+        "Unit": "Seconds"
+      },
+      {
+        "Timestamp": "2026-12-17T22:32:00+07:00",
+        "Average": 0.0008,
+        "Maximum": 0.0008,
+        "Unit": "Seconds"
+      },
+      {
+        "Timestamp": "2026-12-17T22:33:00+07:00",
+        "Average": 0.0003846153846153846,
+        "Maximum": 0.0003846153846153846,
+        "Unit": "Seconds"
+      },
+      {
+        "Timestamp": "2026-12-17T22:34:00+07:00",
+        "Average": 0.002916666666666667,
+        "Maximum": 0.002916666666666667,
+        "Unit": "Seconds"
+      },
+      {
+        "Timestamp": "2026-12-17T22:35:00+07:00",
+        "Average": 0.002008324661810614,
+        "Maximum": 0.002008324661810614,
+        "Unit": "Seconds"
+      },
+      {
+        "Timestamp": "2026-12-17T22:36:00+07:00",
+        "Average": 0.0006837098692033293,
+        "Maximum": 0.0006837098692033293,
+        "Unit": "Seconds"
+      },
+      {
+        "Timestamp": "2026-12-17T22:37:00+07:00",
+        "Average": 0.00043507817811012917,
+        "Maximum": 0.00043507817811012917,
+        "Unit": "Seconds"
+      },
+      {
+        "Timestamp": "2026-12-17T22:38:00+07:00",
+        "Average": 0.0023670411985018728,
+        "Maximum": 0.0023670411985018728,
+        "Unit": "Seconds"
+      },
+      {
+        "Timestamp": "2026-12-17T22:39:00+07:00",
+        "Average": 0.002648026315789474,
+        "Maximum": 0.002648026315789474,
+        "Unit": "Seconds"
+      },
+      {
+        "Timestamp": "2026-12-17T22:40:00+07:00",
+        "Average": 0.001165486155827431,
+        "Maximum": 0.001165486155827431,
+        "Unit": "Seconds"
+      },
+      {
+        "Timestamp": "2026-12-17T22:41:00+07:00",
+        "Average": 0.00010575016523463318,
+        "Maximum": 0.00010575016523463318,
+        "Unit": "Seconds"
+      },
+      {
+        "Timestamp": "2026-12-17T22:42:00+07:00",
+        "Average": 0.0005814788226848528,
+        "Maximum": 0.0005814788226848528,
+        "Unit": "Seconds"
+      },
+      {
+        "Timestamp": "2026-12-17T22:43:00+07:00",
+        "Average": 0.0006224627875507443,
+        "Maximum": 0.0006224627875507443,
+        "Unit": "Seconds"
+      },
+      {
+        "Timestamp": "2026-12-17T22:44:00+07:00",
+        "Average": 0.0021226232052774545,
+        "Maximum": 0.0021226232052774545,
+        "Unit": "Seconds"
+      },
+      {
+        "Timestamp": "2026-12-17T22:45:00+07:00",
+        "Average": 0.0012087297146054841,
+        "Maximum": 0.0012087297146054841,
+        "Unit": "Seconds"
+      },
+      {
+        "Timestamp": "2026-12-17T22:46:00+07:00",
+        "Average": 0.0007792207792207792,
+        "Maximum": 0.0007792207792207792,
+        "Unit": "Seconds"
+      },
+      {
+        "Timestamp": "2026-12-17T22:47:00+07:00",
+        "Average": 0.001320240043644299,
+        "Maximum": 0.001320240043644299,
+        "Unit": "Seconds"
+      },
+      {
+        "Timestamp": "2026-12-17T22:48:00+07:00",
+        "Average": 0.0012535290796160362,
+        "Maximum": 0.0012535290796160362,
+        "Unit": "Seconds"
+      },
+      {
+        "Timestamp": "2026-12-17T22:49:00+07:00",
+        "Average": 0.002418079096045198,
+        "Maximum": 0.002418079096045198,
+        "Unit": "Seconds"
+      },
+      {
+        "Timestamp": "2026-12-17T22:50:00+07:00",
+        "Average": 0.0015874855156431055,
+        "Maximum": 0.0015874855156431055,
+        "Unit": "Seconds"
+      },
+      {
+        "Timestamp": "2026-12-17T22:51:00+07:00",
+        "Average": 0.0007056694813027744,
+        "Maximum": 0.0007056694813027744,
+        "Unit": "Seconds"
+      },
+      {
+        "Timestamp": "2026-12-17T22:52:00+07:00",
+        "Average": 0.0002017291066282421,
+        "Maximum": 0.0002017291066282421,
+        "Unit": "Seconds"
+      }
+    ],
+    "rds_connections": [
+      {
+        "Timestamp": "2026-12-17T22:29:00+07:00",
+        "Average": 0.0,
+        "Maximum": 0.0,
+        "Unit": "Count"
+      },
+      {
+        "Timestamp": "2026-12-17T22:30:00+07:00",
+        "Average": 0.0,
+        "Maximum": 0.0,
+        "Unit": "Count"
+      },
+      {
+        "Timestamp": "2026-12-17T22:31:00+07:00",
+        "Average": 0.0,
+        "Maximum": 0.0,
+        "Unit": "Count"
+      },
+      {
+        "Timestamp": "2026-12-17T22:32:00+07:00",
+        "Average": 0.0,
+        "Maximum": 0.0,
+        "Unit": "Count"
+      },
+      {
+        "Timestamp": "2026-12-17T22:33:00+07:00",
+        "Average": 8.0,
+        "Maximum": 8.0,
+        "Unit": "Count"
+      },
+      {
+        "Timestamp": "2026-12-17T22:34:00+07:00",
+        "Average": 8.0,
+        "Maximum": 8.0,
+        "Unit": "Count"
+      },
+      {
+        "Timestamp": "2026-12-17T22:35:00+07:00",
+        "Average": 8.0,
+        "Maximum": 8.0,
+        "Unit": "Count"
+      },
+      {
+        "Timestamp": "2026-12-17T22:36:00+07:00",
+        "Average": 8.0,
+        "Maximum": 8.0,
+        "Unit": "Count"
+      },
+      {
+        "Timestamp": "2026-12-17T22:37:00+07:00",
+        "Average": 8.0,
+        "Maximum": 8.0,
+        "Unit": "Count"
+      },
+      {
+        "Timestamp": "2026-12-17T22:38:00+07:00",
+        "Average": 8.0,
+        "Maximum": 8.0,
+        "Unit": "Count"
+      },
+      {
+        "Timestamp": "2026-12-17T22:39:00+07:00",
+        "Average": 8.0,
+        "Maximum": 8.0,
+        "Unit": "Count"
+      },
+      {
+        "Timestamp": "2026-12-17T22:40:00+07:00",
+        "Average": 8.0,
+        "Maximum": 8.0,
+        "Unit": "Count"
+      },
+      {
+        "Timestamp": "2026-12-17T22:41:00+07:00",
+        "Average": 8.0,
+        "Maximum": 8.0,
+        "Unit": "Count"
+      },
+      {
+        "Timestamp": "2026-12-17T22:42:00+07:00",
+        "Average": 10.0,
+        "Maximum": 10.0,
+        "Unit": "Count"
+      },
+      {
+        "Timestamp": "2026-12-17T22:43:00+07:00",
+        "Average": 6.0,
+        "Maximum": 6.0,
+        "Unit": "Count"
+      },
+      {
+        "Timestamp": "2026-12-17T22:44:00+07:00",
+        "Average": 8.0,
+        "Maximum": 8.0,
+        "Unit": "Count"
+      },
+      {
+        "Timestamp": "2026-12-17T22:45:00+07:00",
+        "Average": 8.0,
+        "Maximum": 8.0,
+        "Unit": "Count"
+      },
+      {
+        "Timestamp": "2026-12-17T22:46:00+07:00",
+        "Average": 8.0,
+        "Maximum": 8.0,
+        "Unit": "Count"
+      },
+      {
+        "Timestamp": "2026-12-17T22:47:00+07:00",
+        "Average": 8.0,
+        "Maximum": 8.0,
+        "Unit": "Count"
+      },
+      {
+        "Timestamp": "2026-12-17T22:48:00+07:00",
+        "Average": 8.0,
+        "Maximum": 8.0,
+        "Unit": "Count"
+      },
+      {
+        "Timestamp": "2026-12-17T22:49:00+07:00",
+        "Average": 8.0,
+        "Maximum": 8.0,
+        "Unit": "Count"
+      },
+      {
+        "Timestamp": "2026-12-17T22:50:00+07:00",
+        "Average": 6.0,
+        "Maximum": 6.0,
+        "Unit": "Count"
+      },
+      {
+        "Timestamp": "2026-12-17T22:51:00+07:00",
+        "Average": 8.0,
+        "Maximum": 8.0,
+        "Unit": "Count"
+      },
+      {
+        "Timestamp": "2026-12-17T22:52:00+07:00",
+        "Average": 7.0,
+        "Maximum": 7.0,
+        "Unit": "Count"
+      }
+    ],
+    "redis_cpu": [
+      {
+        "Timestamp": "2026-12-17T22:31:00+07:00",
+        "Average": 0.2570253598355038,
+        "Maximum": 0.2570253598355038,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:32:00+07:00",
+        "Average": 0.31698365031698367,
+        "Maximum": 0.31698365031698367,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:33:00+07:00",
+        "Average": 0.383525095881274,
+        "Maximum": 0.383525095881274,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:34:00+07:00",
+        "Average": 0.4502251125562781,
+        "Maximum": 0.4502251125562781,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:35:00+07:00",
+        "Average": 3.082305898033989,
+        "Maximum": 3.082305898033989,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:36:00+07:00",
+        "Average": 4.8214881548214885,
+        "Maximum": 4.8214881548214885,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:37:00+07:00",
+        "Average": 5.658179397570311,
+        "Maximum": 5.658179397570311,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:38:00+07:00",
+        "Average": 5.192211682476286,
+        "Maximum": 5.192211682476286,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:39:00+07:00",
+        "Average": 5.2245034217993656,
+        "Maximum": 5.2245034217993656,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:40:00+07:00",
+        "Average": 5.083333333333333,
+        "Maximum": 5.083333333333333,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:41:00+07:00",
+        "Average": 5.017502917152859,
+        "Maximum": 5.017502917152859,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:42:00+07:00",
+        "Average": 4.85,
+        "Maximum": 4.85,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:43:00+07:00",
+        "Average": 4.663557628247835,
+        "Maximum": 4.663557628247835,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:44:00+07:00",
+        "Average": 4.5356011339002835,
+        "Maximum": 4.5356011339002835,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:45:00+07:00",
+        "Average": 4.601533844614871,
+        "Maximum": 4.601533844614871,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:46:00+07:00",
+        "Average": 4.4,
+        "Maximum": 4.4,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:47:00+07:00",
+        "Average": 4.598467177607464,
+        "Maximum": 4.598467177607464,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:48:00+07:00",
+        "Average": 4.61974649766511,
+        "Maximum": 4.61974649766511,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:49:00+07:00",
+        "Average": 4.984994998332778,
+        "Maximum": 4.984994998332778,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:50:00+07:00",
+        "Average": 4.650775129188198,
+        "Maximum": 4.650775129188198,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:51:00+07:00",
+        "Average": 2.763902763902764,
+        "Maximum": 2.763902763902764,
+        "Unit": "Percent"
+      },
+      {
+        "Timestamp": "2026-12-17T22:52:00+07:00",
+        "Average": 0.41729260557502923,
+        "Maximum": 0.41729260557502923,
+        "Unit": "Percent"
+      }
+    ],
+    "redis_connections": [
+      {
+        "Timestamp": "2026-12-17T22:30:00+07:00",
+        "Average": 3.0,
+        "Maximum": 3.0,
+        "Unit": "Count"
+      },
+      {
+        "Timestamp": "2026-12-17T22:31:00+07:00",
+        "Average": 6.0,
+        "Maximum": 6.0,
+        "Unit": "Count"
+      },
+      {
+        "Timestamp": "2026-12-17T22:32:00+07:00",
+        "Average": 7.0,
+        "Maximum": 7.0,
+        "Unit": "Count"
+      },
+      {
+        "Timestamp": "2026-12-17T22:33:00+07:00",
+        "Average": 9.0,
+        "Maximum": 9.0,
+        "Unit": "Count"
+      },
+      {
+        "Timestamp": "2026-12-17T22:34:00+07:00",
+        "Average": 9.0,
+        "Maximum": 9.0,
+        "Unit": "Count"
+      },
+      {
+        "Timestamp": "2026-12-17T22:35:00+07:00",
+        "Average": 10.0,
+        "Maximum": 10.0,
+        "Unit": "Count"
+      },
+      {
+        "Timestamp": "2026-12-17T22:36:00+07:00",
+        "Average": 10.0,
+        "Maximum": 10.0,
+        "Unit": "Count"
+      },
+      {
+        "Timestamp": "2026-12-17T22:37:00+07:00",
+        "Average": 10.0,
+        "Maximum": 10.0,
+        "Unit": "Count"
+      },
+      {
+        "Timestamp": "2026-12-17T22:38:00+07:00",
+        "Average": 10.0,
+        "Maximum": 10.0,
+        "Unit": "Count"
+      },
+      {
+        "Timestamp": "2026-12-17T22:39:00+07:00",
+        "Average": 10.0,
+        "Maximum": 10.0,
+        "Unit": "Count"
+      },
+      {
+        "Timestamp": "2026-12-17T22:40:00+07:00",
+        "Average": 10.0,
+        "Maximum": 10.0,
+        "Unit": "Count"
+      },
+      {
+        "Timestamp": "2026-12-17T22:41:00+07:00",
+        "Average": 10.0,
+        "Maximum": 10.0,
+        "Unit": "Count"
+      },
+      {
+        "Timestamp": "2026-12-17T22:42:00+07:00",
+        "Average": 12.0,
+        "Maximum": 12.0,
+        "Unit": "Count"
+      },
+      {
+        "Timestamp": "2026-12-17T22:43:00+07:00",
+        "Average": 12.0,
+        "Maximum": 12.0,
+        "Unit": "Count"
+      },
+      {
+        "Timestamp": "2026-12-17T22:44:00+07:00",
+        "Average": 14.0,
+        "Maximum": 14.0,
+        "Unit": "Count"
+      },
+      {
+        "Timestamp": "2026-12-17T22:45:00+07:00",
+        "Average": 14.0,
+        "Maximum": 14.0,
+        "Unit": "Count"
+      },
+      {
+        "Timestamp": "2026-12-17T22:46:00+07:00",
+        "Average": 14.0,
+        "Maximum": 14.0,
+        "Unit": "Count"
+      },
+      {
+        "Timestamp": "2026-12-17T22:47:00+07:00",
+        "Average": 14.0,
+        "Maximum": 14.0,
+        "Unit": "Count"
+      },
+      {
+        "Timestamp": "2026-12-17T22:48:00+07:00",
+        "Average": 14.0,
+        "Maximum": 14.0,
+        "Unit": "Count"
+      },
+      {
+        "Timestamp": "2026-12-17T22:49:00+07:00",
+        "Average": 14.0,
+        "Maximum": 14.0,
+        "Unit": "Count"
+      },
+      {
+        "Timestamp": "2026-12-17T22:50:00+07:00",
+        "Average": 14.0,
+        "Maximum": 14.0,
+        "Unit": "Count"
+      },
+      {
+        "Timestamp": "2026-12-17T22:51:00+07:00",
+        "Average": 14.0,
+        "Maximum": 14.0,
+        "Unit": "Count"
+      },
+      {
+        "Timestamp": "2026-12-17T22:52:00+07:00",
+        "Average": 14.0,
+        "Maximum": 14.0,
+        "Unit": "Count"
+      }
+    ]
+  },
+  "finished_utc": "2026-12-17T15:53:20.108072+00:00"
+}

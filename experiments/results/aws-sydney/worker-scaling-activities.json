@@ -1,0 +1,26 @@
+[
+  {
+    "ActivityId": "resource-14",
+    "ServiceNamespace": "ecs",
+    "ResourceId": "service/resource-1-cluster/uav-backend-worker",
+    "ScalableDimension": "ecs:service:DesiredCount",
+    "Description": "Setting desired count to 4.",
+    "Cause": "monitor alarm TargetTracking-service/resource-1-cluster/uav-backend-worker-AlarmHigh-resource-11 in state ALARM triggered policy resource-1-worker-cpu-scaling",
+    "StartTime": "2026-12-17T22:43:43.214000+07:00",
+    "EndTime": "2026-12-17T22:44:18.150000+07:00",
+    "StatusCode": "Successful",
+    "StatusMessage": "Successfully set desired count to 4. Change successfully fulfilled by ecs."
+  },
+  {
+    "ActivityId": "resource-15",
+    "ServiceNamespace": "ecs",
+    "ResourceId": "service/resource-1-cluster/uav-backend-worker",
+    "ScalableDimension": "ecs:service:DesiredCount",
+    "Description": "Setting desired count to 3.",
+    "Cause": "monitor alarm TargetTracking-service/resource-1-cluster/uav-backend-worker-AlarmHigh-resource-11 in state ALARM triggered policy resource-1-worker-cpu-scaling",
+    "StartTime": "2026-12-17T22:41:43.227000+07:00",
+    "EndTime": "2026-12-17T22:42:16.164000+07:00",
+    "StatusCode": "Successful",
+    "StatusMessage": "Successfully set desired count to 3. Change successfully fulfilled by ecs."
+  }
+]

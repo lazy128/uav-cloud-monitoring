@@ -1,0 +1,45 @@
+\subsection{Kiến trúc tham chiếu và ánh xạ dịch vụ trên AWS}
+
+Hệ thống dùng cùng mã nguồn ứng dụng trên K3s và AWS theo định hướng tách bạch cấu hình của AWS Well-Architected Framework~\cite{aws_waf}. Cấu hình khi chạy xác định vai trò API hoặc worker, địa chỉ broker MQTT và các dịch vụ lưu trữ. Bảng~\ref{tab:aws-mapping} trình bày cách các thành phần trên K3s được triển khai trong cấu hình Terraform đầy đủ của hệ thống. Amazon ECS Fargate~\cite{aws_ecs_docs} và các dịch vụ dữ liệu do AWS quản lý, còn nhóm vận hành EMQX trên Amazon EC2.
+
+\begin{table}[H]
+\centering
+\caption{Ánh xạ thành phần hệ thống từ K3s sang kiến trúc tham chiếu trên AWS}
+\label{tab:aws-mapping}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{|p{3.3cm}|p{4.0cm}|X|}
+\hline
+\textbf{Lớp hệ thống} & \textbf{IaaS (Kubernetes K3s)} & \textbf{Triển khai trên AWS} \\
+\hline
+\textbf{Tính toán \& co giãn} & Deployment API và worker, co giãn theo CPU qua HPA. & \textbf{Amazon ECS Fargate} chạy API và worker thành hai dịch vụ riêng. Mỗi dịch vụ co giãn từ 2 đến 5 task với mục tiêu CPU $45\%$. \\
+\hline
+\textbf{Giao diện web} & Deployment \texttt{frontend} (Nginx). & \textbf{Amazon CloudFront} phục vụ giao diện React từ bucket S3 riêng qua Origin Access Control (OAC). \\
+\hline
+\textbf{Cân bằng tải HTTP} & Traefik Ingress (L7). & \textbf{Application Load Balancer (ALB)} nhận HTTP cổng 80 từ CloudFront, chuyển tiếp tới API qua cổng 8000. \\
+\hline
+\textbf{MQTT \& giả lập} & EMQX StatefulSet hai nút và UAV Simulator. & \textbf{Amazon EC2} chạy EMQX 5.8 và UAV Simulator. Nhóm điều khiển simulator qua AWS Systems Manager (SSM). Simulator kết nối với broker qua MQTT TLS cổng 8883 trên loopback. \\
+\hline
+\textbf{Kho ảnh container} & Ảnh Docker cục bộ. & \textbf{Amazon ECR} lưu ảnh backend và simulator. \\
+\hline
+\textbf{Lưu trữ nóng} & Redis 7 (ClusterIP). & \textbf{Amazon ElastiCache Redis 7.1} lưu trạng thái UAV trong VPC, bật TLS. \\
+\hline
+\textbf{Lưu trữ ấm} & TimescaleDB 2.17 / PostgreSQL 16. & \textbf{Amazon RDS for PostgreSQL 16} lưu dữ liệu telemetry trong VPC. \\
+\hline
+\textbf{Lưu trữ lạnh} & MinIO tương thích S3. & \textbf{Amazon S3} lưu nhật ký bay, truy cập qua S3 Gateway Endpoint. \\
+\hline
+\textbf{Giám sát \& cảnh báo} & Prometheus và Grafana. & \textbf{Amazon CloudWatch} lưu nhật ký ECS và cung cấp chỉ số tài nguyên, cảnh báo co giãn. Worker cung cấp \texttt{/metrics} trên cổng 8000. \\
+\hline
+\end{tabularx}
+\renewcommand{\arraystretch}{1}
+\end{table}
+
+Cấu hình tham chiếu trong Hình~\ref{fig:aws-arch} nhận HTTPS cổng 443 từ trình duyệt. CloudFront định tuyến \texttt{/api/*} và \texttt{/health*} đến ALB qua HTTP cổng 80. Security group của ALB giới hạn nguồn truy cập đến các địa chỉ CloudFront, còn listener kiểm tra tiêu đề \texttt{X-Origin-Verify} trước khi chuyển tiếp. API và worker kết nối đến EMQX qua MQTT cổng 1883 bằng địa chỉ riêng trong VPC. Nhật ký chuyến bay được lưu vào bucket S3 riêng, tách với bucket phục vụ giao diện.
+
+Phiên thực nghiệm trên AWS tại vùng Sydney (\texttt{ap-southeast-2}) triển khai các thành phần xử lý dữ liệu và lưu trữ cốt lõi gồm ECS Fargate, EC2 (EMQX và simulator), ElastiCache, RDS và S3 trong VPC mặc định. Các phép đo thông lượng, độ trễ và chịu lỗi ở Chương~7 được thực hiện trong mạng nội bộ VPC thông qua AWS Systems Manager (SSM), không bao gồm lớp phân phối giao diện web qua CloudFront và ALB.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Images/aws_arch.png}
+\caption{Kiến trúc AWS tham chiếu theo cấu hình Terraform đầy đủ}
+\label{fig:aws-arch}
+\end{figure}

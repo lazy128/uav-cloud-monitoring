@@ -1,0 +1,43 @@
+\subsection{Phân bổ Dữ liệu Đa tầng và Vai trò của Lớp API}
+
+Để tối ưu cả tốc độ phản hồi thời gian thực lẫn khả năng lưu trữ dài hạn, dữ liệu của hệ thống được phân bổ qua 3 tầng lưu trữ chuyên biệt:
+
+\begin{itemize}
+    \item \textbf{Tầng Nóng (Redis):} Lưu trữ trạng thái mới nhất của từng UAV đang hoạt động, đoạn quỹ đạo ngắn gần nhất (tối đa $100$ điểm) phục vụ vẽ đuôi bay trực tiếp trên bản đồ, trạng thái thực thi và xác nhận lệnh ACK, cùng khóa phân tán điều phối tránh va chạm. Dữ liệu được gắn thời gian sống để tự động loại bỏ các UAV đã ngắt kết nối.
+    \item \textbf{Tầng Ấm (TimescaleDB):} Lưu trữ toàn bộ $100\%$ chuỗi thời gian tọa độ 3D, vận tốc, dung lượng pin và trạng thái cảnh báo hành lang của mọi UAV. Dữ liệu từ luồng tiếp nhận được đẩy vào hàng đợi đệm trong bộ nhớ rồi ghi theo lô xuống đĩa, phục vụ tính năng phát lại hành trình và trích xuất nhật ký đầy đủ.
+    \item \textbf{Tầng Lạnh (MinIO / S3):} Lưu trữ vĩnh viễn các tệp nhật ký chuyến bay hoàn chỉnh dưới dạng đối tượng bất biến (JSON), phục vụ tra cứu, đối soát và tải về (JSON/CSV) mà không ảnh hưởng đến hiệu năng của tầng nóng và tầng ấm.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    scale=0.90, transform shape,
+    node distance=1.8cm and 2.2cm,
+    box/.style={rectangle, rounded corners=4pt, draw=black!70, fill=blue!5, thick, minimum width=2.8cm, minimum height=0.95cm, align=center, font=\small},
+    db/.style={rectangle, rounded corners=4pt, draw=teal!70!black, fill=teal!8, thick, minimum width=2.9cm, minimum height=1.0cm, align=center, font=\small},
+    arr/.style={->, >=stealth, thick, draw=black!75},
+    lbl/.style={font=\scriptsize\sffamily, fill=white, inner sep=1.5pt}
+]
+\node[box] (wrk) {\textbf{Backend Worker}\\(Tiếp nhận dữ liệu)};
+\node[db, right=2.4cm of wrk, yshift=1.8cm] (redis) {\textbf{Tầng Nóng (Redis)}\\Trạng thái tức thời, ACK};
+\node[db, right=2.4cm of wrk, yshift=0.0cm] (tsdb) {\textbf{Tầng Ấm (TimescaleDB)}\\Chuỗi thời gian 100\%};
+\node[db, right=2.4cm of wrk, yshift=-1.8cm] (minio) {\textbf{Tầng Lạnh (MinIO/S3)}\\Nhật ký bay bất biến};
+\node[box, right=2.4cm of tsdb] (api) {\textbf{Backend API}\\(Cung cấp REST API)};
+
+\draw[arr] (wrk) -- node[lbl, above, sloped] {Cập nhật $<5\,\text{ms}$} (redis);
+\draw[arr] (wrk) -- node[lbl, above] {Hàng đợi $\rightarrow$ Ghi lô} (tsdb);
+\draw[arr] (redis) -- node[lbl, above, sloped] {Đọc đội bay} (api);
+\draw[arr] (tsdb) -- node[lbl, above] {Phát lại hành trình} (api);
+\draw[arr] (tsdb.south) -- node[lbl, left] {Trích xuất} (minio.north);
+\draw[arr] (api) -- node[lbl, below, sloped] {Lưu / Tải nhật ký} (minio);
+\end{tikzpicture}
+\caption{Mô hình phân bổ dữ liệu 3 tầng và luồng tương tác với lớp API}
+\end{figure}
+
+Lớp \textbf{Backend API} đóng vai trò cổng giao tiếp thống nhất giữa giao diện người dùng (React) và các tầng lưu trữ, điều khiển, phục vụ 4 nhóm nghiệp vụ chính:
+\begin{enumerate}
+    \item \textbf{Cung cấp trạng thái đội bay thời gian thực:} Gộp danh sách UAV đang hoạt động, vị trí hiện tại, trạng thái ACK và đoạn đường bay gần nhất trong một lần gọi duy nhất để tránh nghẽn do gửi quá nhiều yêu cầu rời rạc.
+    \item \textbf{Truy vấn lịch sử và phát lại hành trình:} Cho phép lọc dữ liệu theo khoảng thời gian và tự động giảm mẫu từ tầng ấm.
+    \item \textbf{Phát lệnh điều khiển 2 chiều:} Tiếp nhận yêu cầu điều khiển đơn chiếc hoặc bầy đàn từ người vận hành và chuyển tiếp xuống UAV thông qua kênh MQTT.
+    \item \textbf{Lưu trữ và xuất nhật ký chuyến bay:} Đóng gói toàn bộ hành trình từ tầng ấm đẩy lên tầng lạnh, đồng thời liệt kê và cung cấp tệp nhật ký cho người dùng tải về.
+\end{enumerate}

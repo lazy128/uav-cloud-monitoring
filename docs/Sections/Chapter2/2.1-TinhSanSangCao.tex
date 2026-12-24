@@ -1,0 +1,7 @@
+\subsection{Tính Sẵn sàng cao (High Availability)}
+
+Trong hệ thống giám sát UAV bay ngoài tầm nhìn trực tiếp (BVLOS), việc gián đoạn kết nối dù chỉ vài giây có thể dẫn đến mất dấu phương tiện hoặc không kịp thời phát lệnh tránh va chạm. Do đó, hệ thống phải đảm bảo duy trì hoạt động liên tục thông qua việc loại bỏ các điểm lỗi đơn (Single Point of Failure -- SPOF):
+\begin{itemize}
+    \item Mọi thành phần trọng yếu ở tầng ứng dụng và trung gian thông điệp (MQTT Broker, dịch vụ API, dịch vụ xử lý nền và giao diện web) đều phải được triển khai tối thiểu $2$ thực thể (replicas) chạy song song; các tầng lưu trữ dữ liệu có thể mở rộng sang mô hình cụm hoặc Multi-AZ khi vận hành thực tế.
+    \item Trạng thái của cụm MQTT Broker phải được đồng bộ giữa các nút mạng để khi một nút ngừng hoạt động, các kết nối UAV vẫn được tiếp nhận bình thường qua nút còn lại.
+\end{itemize}

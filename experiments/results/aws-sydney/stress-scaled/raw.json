@@ -1,0 +1,266 @@
+{
+  "workers_before": {
+    "resource-16": {
+      "arn": "resource-24",
+      "ip": "172.31.3.227",
+      "az": "ap-southeast-2a",
+      "health": "HEALTHY",
+      "started_at": "2026-12-17T22:44:07.008000+07:00"
+    },
+    "resource-13": {
+      "arn": "resource-25",
+      "ip": "172.31.39.150",
+      "az": "ap-southeast-2b",
+      "health": "HEALTHY",
+      "started_at": "2026-12-17T22:42:09.241000+07:00"
+    },
+    "resource-7": {
+      "arn": "resource-26",
+      "ip": "172.31.28.129",
+      "az": "ap-southeast-2c",
+      "health": "HEALTHY",
+      "started_at": "2026-12-17T22:32:42.436000+07:00"
+    },
+    "resource-8": {
+      "arn": "resource-27",
+      "ip": "172.31.11.170",
+      "az": "ap-southeast-2a",
+      "health": "HEALTHY",
+      "started_at": "2026-12-17T22:32:21.021000+07:00"
+    }
+  },
+  "workers_after": {
+    "resource-16": {
+      "arn": "resource-24",
+      "ip": "172.31.3.227",
+      "az": "ap-southeast-2a",
+      "health": "HEALTHY",
+      "started_at": "2026-12-17T22:44:07.008000+07:00"
+    },
+    "resource-13": {
+      "arn": "resource-25",
+      "ip": "172.31.39.150",
+      "az": "ap-southeast-2b",
+      "health": "HEALTHY",
+      "started_at": "2026-12-17T22:42:09.241000+07:00"
+    },
+    "resource-7": {
+      "arn": "resource-26",
+      "ip": "172.31.28.129",
+      "az": "ap-southeast-2c",
+      "health": "HEALTHY",
+      "started_at": "2026-12-17T22:32:42.436000+07:00"
+    },
+    "resource-8": {
+      "arn": "resource-27",
+      "ip": "172.31.11.170",
+      "az": "ap-southeast-2a",
+      "health": "HEALTHY",
+      "started_at": "2026-12-17T22:32:21.021000+07:00"
+    }
+  },
+  "before": {
+    "resource-16": {
+      "scrape_epoch": 1797522404.6682596,
+      "buckets": {
+        "0.005": 0,
+        "0.01": 263,
+        "0.025": 264,
+        "0.05": 266,
+        "0.1": 285,
+        "0.25": 285,
+        "0.5": 285,
+        "1.0": 285,
+        "2.5": 285,
+        "5.0": 285,
+        "+Inf": 285
+      },
+      "received": 17760,
+      "written": 17737,
+      "dropped": 0,
+      "flush_errors": 0,
+      "geofence": 7813,
+      "collision": 13,
+      "commands": 0,
+      "queue_size": 1.0,
+      "process_started": 1797522246.55
+    },
+    "resource-13": {
+      "scrape_epoch": 1797522404.7389598,
+      "buckets": {
+        "0.005": 0,
+        "0.01": 484,
+        "0.025": 490,
+        "0.05": 491,
+        "0.1": 520,
+        "0.25": 521,
+        "0.5": 521,
+        "1.0": 521,
+        "2.5": 521,
+        "5.0": 521,
+        "+Inf": 521
+      },
+      "received": 37498,
+      "written": 37485,
+      "dropped": 0,
+      "flush_errors": 0,
+      "geofence": 12072,
+      "collision": 87,
+      "commands": 0,
+      "queue_size": 1.0,
+      "process_started": 1797522128.67
+    },
+    "resource-7": {
+      "scrape_epoch": 1797522404.7510166,
+      "buckets": {
+        "0.005": 1395,
+        "0.01": 1481,
+        "0.025": 1492,
+        "0.05": 1499,
+        "0.1": 1528,
+        "0.25": 1531,
+        "0.5": 1531,
+        "1.0": 1531,
+        "2.5": 1531,
+        "5.0": 1531,
+        "+Inf": 1531
+      },
+      "received": 139442,
+      "written": 139414,
+      "dropped": 0,
+      "flush_errors": 0,
+      "geofence": 59415,
+      "collision": 96,
+      "commands": 0,
+      "queue_size": 1.0,
+      "process_started": 1797521561.35
+    },
+    "resource-8": {
+      "scrape_epoch": 1797522404.7672327,
+      "buckets": {
+        "0.005": 375,
+        "0.01": 1480,
+        "0.025": 1490,
+        "0.05": 1496,
+        "0.1": 1522,
+        "0.25": 1522,
+        "0.5": 1522,
+        "1.0": 1522,
+        "2.5": 1522,
+        "5.0": 1522,
+        "+Inf": 1522
+      },
+      "received": 139451,
+      "written": 139433,
+      "dropped": 0,
+      "flush_errors": 0,
+      "geofence": 40589,
+      "collision": 239,
+      "commands": 0,
+      "queue_size": 1.0,
+      "process_started": 1797521540.65
+    }
+  },
+  "after": {
+    "resource-16": {
+      "scrape_epoch": 1797522528.7460284,
+      "buckets": {
+        "0.005": 0,
+        "0.01": 482,
+        "0.025": 487,
+        "0.05": 489,
+        "0.1": 525,
+        "0.25": 525,
+        "0.5": 525,
+        "1.0": 525,
+        "2.5": 525,
+        "5.0": 525,
+        "+Inf": 525
+      },
+      "received": 32938,
+      "written": 32910,
+      "dropped": 0,
+      "flush_errors": 0,
+      "geofence": 14493,
+      "collision": 18,
+      "commands": 0,
+      "queue_size": 1.0,
+      "process_started": 1797522246.55
+    },
+    "resource-13": {
+      "scrape_epoch": 1797522528.7659001,
+      "buckets": {
+        "0.005": 0,
+        "0.01": 709,
+        "0.025": 721,
+        "0.05": 722,
+        "0.1": 761,
+        "0.25": 762,
+        "0.5": 762,
+        "1.0": 762,
+        "2.5": 762,
+        "5.0": 762,
+        "+Inf": 762
+      },
+      "received": 52560,
+      "written": 52540,
+      "dropped": 0,
+      "flush_errors": 0,
+      "geofence": 16290,
+      "collision": 140,
+      "commands": 0,
+      "queue_size": 1.0,
+      "process_started": 1797522128.67
+    },
+    "resource-7": {
+      "scrape_epoch": 1797522528.7930267,
+      "buckets": {
+        "0.005": 1627,
+        "0.01": 1718,
+        "0.025": 1731,
+        "0.05": 1738,
+        "0.1": 1772,
+        "0.25": 1775,
+        "0.5": 1775,
+        "1.0": 1775,
+        "2.5": 1775,
+        "5.0": 1775,
+        "+Inf": 1775
+      },
+      "received": 154514,
+      "written": 154501,
+      "dropped": 0,
+      "flush_errors": 0,
+      "geofence": 66048,
+      "collision": 136,
+      "commands": 0,
+      "queue_size": 1.0,
+      "process_started": 1797521561.35
+    },
+    "resource-8": {
+      "scrape_epoch": 1797522528.8133862,
+      "buckets": {
+        "0.005": 387,
+        "0.01": 1714,
+        "0.025": 1726,
+        "0.05": 1733,
+        "0.1": 1763,
+        "0.25": 1764,
+        "0.5": 1764,
+        "1.0": 1764,
+        "2.5": 1764,
+        "5.0": 1764,
+        "+Inf": 1764
+      },
+      "received": 154514,
+      "written": 154451,
+      "dropped": 0,
+      "flush_errors": 0,
+      "geofence": 44807,
+      "collision": 305,
+      "commands": 0,
+      "queue_size": 1.0,
+      "process_started": 1797521540.65
+    }
+  }
+}

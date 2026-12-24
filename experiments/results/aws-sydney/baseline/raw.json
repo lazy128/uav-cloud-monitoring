@@ -1,0 +1,115 @@
+{
+  "metadata": {
+    "environment": "AWS ECS Fargate",
+    "region": "ap-southeast-2",
+    "cluster": "resource-1-cluster",
+    "service": "uav-backend-worker",
+    "scenario": "baseline-5-uavs-1hz",
+    "requested_duration_seconds": 120,
+    "method": "Counter deltas across two private Prometheus scrapes. Batch p95 is estimated from aggregated histogram buckets."
+  },
+  "workers_before": {
+    "resource-18": "172.31.34.73",
+    "resource-19": "172.31.8.41"
+  },
+  "before": {
+    "command_id": "resource-20",
+    "output": "task resource-18 1797516516.144577949\nprocess_started 1.79751643127e+09\nbucket 0.005 108.0\nbucket 0.01 113.0\nbucket 0.025 114.0\nbucket 0.05 115.0\nbucket 0.1 115.0\nbucket 0.25 115.0\nbucket 0.5 115.0\nbucket 1.0 115.0\nbucket 2.5 115.0\nbucket 5.0 115.0\nbucket +Inf 115.0\nwritten 190.0\nflush_errors 0.0\nreceived 190\ndropped 0\ntask resource-19 1797516516.155721313\nprocess_started 1.79751641084e+09\nbucket 0.005 144.0\nbucket 0.01 144.0\nbucket 0.025 146.0\nbucket 0.05 147.0\nbucket 0.1 148.0\nbucket 0.25 150.0\nbucket 0.5 150.0\nbucket 1.0 150.0\nbucket 2.5 150.0\nbucket 5.0 150.0\nbucket +Inf 150.0\nwritten 300.0\nflush_errors 0.0\nreceived 300\ndropped 0\n",
+    "samples": {
+      "resource-18": {
+        "scrape_epoch": 1797516516.144578,
+        "buckets": {
+          "0.005": 108,
+          "0.01": 113,
+          "0.025": 114,
+          "0.05": 115,
+          "0.1": 115,
+          "0.25": 115,
+          "0.5": 115,
+          "1.0": 115,
+          "2.5": 115,
+          "5.0": 115,
+          "+Inf": 115
+        },
+        "process_started": 1797516431.27,
+        "written": 190,
+        "flush_errors": 0,
+        "received": 190,
+        "dropped": 0
+      },
+      "resource-19": {
+        "scrape_epoch": 1797516516.1557214,
+        "buckets": {
+          "0.005": 144,
+          "0.01": 144,
+          "0.025": 146,
+          "0.05": 147,
+          "0.1": 148,
+          "0.25": 150,
+          "0.5": 150,
+          "1.0": 150,
+          "2.5": 150,
+          "5.0": 150,
+          "+Inf": 150
+        },
+        "process_started": 1797516410.84,
+        "written": 300,
+        "flush_errors": 0,
+        "received": 300,
+        "dropped": 0
+      }
+    }
+  },
+  "workers_after": {
+    "resource-18": "172.31.34.73",
+    "resource-19": "172.31.8.41"
+  },
+  "after": {
+    "command_id": "resource-21",
+    "output": "task resource-18 1797516641.558211261\nprocess_started 1.79751643127e+09\nbucket 0.005 288.0\nbucket 0.01 300.0\nbucket 0.025 304.0\nbucket 0.05 305.0\nbucket 0.1 306.0\nbucket 0.25 306.0\nbucket 0.5 306.0\nbucket 1.0 306.0\nbucket 2.5 306.0\nbucket 5.0 306.0\nbucket +Inf 306.0\nwritten 505.0\nflush_errors 0.0\nreceived 505\ndropped 0\ntask resource-19 1797516641.569137389\nprocess_started 1.79751641084e+09\nbucket 0.005 332.0\nbucket 0.01 334.0\nbucket 0.025 338.0\nbucket 0.05 339.0\nbucket 0.1 340.0\nbucket 0.25 342.0\nbucket 0.5 342.0\nbucket 1.0 342.0\nbucket 2.5 342.0\nbucket 5.0 342.0\nbucket +Inf 342.0\nwritten 613.0\nflush_errors 0.0\nreceived 615\ndropped 0\n",
+    "samples": {
+      "resource-18": {
+        "scrape_epoch": 1797516641.5582113,
+        "buckets": {
+          "0.005": 288,
+          "0.01": 300,
+          "0.025": 304,
+          "0.05": 305,
+          "0.1": 306,
+          "0.25": 306,
+          "0.5": 306,
+          "1.0": 306,
+          "2.5": 306,
+          "5.0": 306,
+          "+Inf": 306
+        },
+        "process_started": 1797516431.27,
+        "written": 505,
+        "flush_errors": 0,
+        "received": 505,
+        "dropped": 0
+      },
+      "resource-19": {
+        "scrape_epoch": 1797516641.5691373,
+        "buckets": {
+          "0.005": 332,
+          "0.01": 334,
+          "0.025": 338,
+          "0.05": 339,
+          "0.1": 340,
+          "0.25": 342,
+          "0.5": 342,
+          "1.0": 342,
+          "2.5": 342,
+          "5.0": 342,
+          "+Inf": 342
+        },
+        "process_started": 1797516410.84,
+        "written": 613,
+        "flush_errors": 0,
+        "received": 615,
+        "dropped": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,272 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: emqx-secret
+  namespace: uav-system
+  labels:
+    app: emqx-broker
+type: Opaque
+stringData:
+  node-cookie: "demo-node-cookie-change-me"
+  backend-username: "uav-backend"
+  backend-password: "demo-backend-password-change-me"
+  uav-password: "demo-uav-password-change-me"
+  init-users.csv: |
+    user_id,password,is_superuser
+    UAV-01,demo-uav-password-change-me,false
+    UAV-02,demo-uav-password-change-me,false
+    UAV-03,demo-uav-password-change-me,false
+    UAV-04,demo-uav-password-change-me,false
+    UAV-05,demo-uav-password-change-me,false
+    uav-simulator,demo-uav-password-change-me,false
+    uav-backend,demo-backend-password-change-me,false
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: emqx-config
+  namespace: uav-system
+  labels:
+    app: emqx-broker
+data:
+  emqx.conf: |
+    node {
+      data_dir = "data"
+    }
+
+    # Tu dong ghep cum Cluster qua DNS Headless Service cua K8s
+    cluster {
+      name = emqxcl
+      discovery_strategy = dns
+      autoheal = true
+      dns {
+        name = "emqx-headless.uav-system.svc.cluster.local"
+        record_type = srv
+      }
+    }
+
+    dashboard {
+      listeners {
+        http {
+          bind = 18083
+        }
+      }
+    }
+
+    # Cong 1883 noi bo K3s (cho Backend): Bat buoc xac thuc uav-backend
+    listeners.tcp.default {
+      bind = "0.0.0.0:1883"
+      enable_authn = true
+    }
+
+    # Cong 8883 phoi ra ngoai (cho UAV qua LoadBalancer): Bat TLS 1 chieu + Username/Password
+    listeners.ssl.default {
+      bind = "0.0.0.0:8883"
+      enable_authn = true
+      ssl_options {
+        certfile = "${EMQX_ETC_DIR}/certs/cert.pem"
+        keyfile = "${EMQX_ETC_DIR}/certs/key.pem"
+        verify = verify_none
+      }
+    }
+
+    # Xac thuc Username/Password bang Built-in Database (nap tu Secret)
+    authentication = [
+      {
+        mechanism = password_based
+        backend = built_in_database
+        user_id_type = username
+        bootstrap_file = "/etc/emqx/secrets/init-users.csv"
+        bootstrap_type = plain
+      }
+    ]
+
+    # Phan quyen ACL theo file
+    authorization {
+      no_match = deny
+      sources = [
+        {
+          type = file
+          enable = true
+          path = "/etc/emqx/acl.conf"
+        }
+      ]
+    }
+
+  acl.conf: |
+    %% 1. Cho phep Dashboard doc metrics he thong
+    {allow, {username, {re, "^dashboard$"}}, subscribe, ["$SYS/#"]}.
+
+    %% 2. Tai khoan "uav-backend" (Backend Consumer va Command Publisher)
+    {allow, {user, "uav-backend"}, subscribe, ["$share/workers/uav/+/telemetry", "$share/workers/uav/+/status", "uav/+/telemetry", "uav/+/status"]}.
+    {allow, {user, "uav-backend"}, publish, ["uav/+/commands", "swarm/+/commands"]}.
+
+    %% 3. Tai khoan "uav-simulator" phuc vu Stress Test HPA nhieu UAV cung luc
+    {allow, {user, "uav-simulator"}, publish, ["uav/+/telemetry", "uav/+/status"]}.
+    {allow, {user, "uav-simulator"}, subscribe, ["uav/+/commands", "swarm/+/commands"]}.
+
+    %% 4. Tung UAV rieng le: Dang nhap bang Username nao chi duoc gui/nhan dung topic cua UAV do + broadcast swarm
+    {allow, all, publish, ["uav/${username}/telemetry", "uav/${username}/status"]}.
+    {allow, all, subscribe, ["uav/${username}/commands", "swarm/+/commands"]}.
+
+    %% 5. Chan toan bo truy cap trai phep khac
+    {deny, all}.
+---
+# Headless Service phuc vu tu dong phat hien node trong cum (DNS Discovery)
+apiVersion: v1
+kind: Service
+metadata:
+  name: emqx-headless
+  namespace: uav-system
+  labels:
+    app: emqx-broker
+spec:
+  clusterIP: None
+  publishNotReadyAddresses: true
+  selector:
+    app: emqx-broker
+  ports:
+    - name: ekka
+      port: 4370
+    - name: epmd
+      port: 4369
+    - name: mqtt-internal
+      port: 1883
+    - name: mqtt-ssl
+      port: 8883
+    - name: dashboard
+      port: 18083
+---
+# Cum EMQX gom 2 Node dang StatefulSet (Dinh danh bang FQDN on dinh theo POD_NAME)
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: emqx-broker
+  namespace: uav-system
+  labels:
+    app: emqx-broker
+spec:
+  serviceName: emqx-headless
+  replicas: 2
+  selector:
+    matchLabels:
+      app: emqx-broker
+  template:
+    metadata:
+      labels:
+        app: emqx-broker
+    spec:
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        fsGroup: 1000
+      containers:
+        - name: emqx
+          image: emqx/emqx:5.8.0
+          env:
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: EMQX_NODE__NAME
+              value: "emqx@$(POD_NAME).emqx-headless.uav-system.svc.cluster.local"
+            - name: EMQX_NODE__COOKIE
+              valueFrom:
+                secretKeyRef:
+                  name: emqx-secret
+                  key: node-cookie
+          ports:
+            - name: mqtt-internal
+              containerPort: 1883
+            - name: mqtt-ssl
+              containerPort: 8883
+            - name: dashboard
+              containerPort: 18083
+            - name: ekka
+              containerPort: 4370
+            - name: epmd
+              containerPort: 4369
+          livenessProbe:
+            tcpSocket:
+              port: 1883
+            initialDelaySeconds: 15
+            periodSeconds: 10
+          readinessProbe:
+            tcpSocket:
+              port: 1883
+            initialDelaySeconds: 10
+            periodSeconds: 5
+          resources:
+            requests:
+              cpu: 100m
+              memory: 384Mi
+            limits:
+              cpu: 500m
+              memory: 1Gi
+          volumeMounts:
+            - name: emqx-data
+              mountPath: /opt/emqx/data
+            - name: emqx-config
+              mountPath: /opt/emqx/etc/emqx.conf
+              subPath: emqx.conf
+            - name: emqx-config
+              mountPath: /etc/emqx/acl.conf
+              subPath: acl.conf
+            - name: emqx-secret
+              mountPath: /etc/emqx/secrets
+              readOnly: true
+      volumes:
+        - name: emqx-config
+          configMap:
+            name: emqx-config
+        - name: emqx-secret
+          secret:
+            secretName: emqx-secret
+  volumeClaimTemplates:
+    - metadata:
+        name: emqx-data
+      spec:
+        accessModes:
+          - ReadWriteOnce
+        resources:
+          requests:
+            storage: 1Gi
+---
+# Service 1: Noi bo cum K8s (Backend ket noi cong 1883 co xac thuc, Dashboard 18083)
+apiVersion: v1
+kind: Service
+metadata:
+  name: emqx-broker
+  namespace: uav-system
+  labels:
+    app: emqx-broker
+spec:
+  type: ClusterIP
+  selector:
+    app: emqx-broker
+  ports:
+    - name: mqtt
+      port: 1883
+      targetPort: 1883
+    - name: mqtt-ssl
+      port: 8883
+      targetPort: 8883
+    - name: dashboard
+      port: 18083
+      targetPort: 18083
+---
+# Service 2: LoadBalancer chuyen dung don UAV ngoai mang qua TLS 1 chieu (Port 8883)
+apiVersion: v1
+kind: Service
+metadata:
+  name: emqx-broker-mqtt
+  namespace: uav-system
+  labels:
+    app: emqx-broker
+spec:
+  type: LoadBalancer
+  selector:
+    app: emqx-broker
+  ports:
+    - name: mqtt-ssl
+      port: 8883
+      targetPort: 8883
