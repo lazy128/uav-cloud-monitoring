@@ -6,7 +6,17 @@ A team project for the Cloud Computing course at HCMUT. The system tracks simula
 
 ![Live operations map with 50 simulated UAVs](docs/Images/ui_operations_map.png)
 
-## Infrastructure and VM logs
+## V2 · Private workloads and HTTPS at the origin
+
+[Terraform and runbook](infra/v2/) · [AWS diagram (SVG)](infra/v2/aws-v2.svg) · [Vietnamese walkthrough](https://lazy128.github.io/uav-cloud-notes/#aws-v2) · [GitHub Actions](https://github.com/lazy128/uav-cloud-monitoring/actions/workflows/checks.yml)
+
+![AWS v2 routing from CloudFront to S3 and ALB, private ECS and EMQX, isolated PostgreSQL and Redis, release and alert paths](infra/v2/aws-v2.png)
+
+I separated the personal v2 implementation from the team's [original Terraform](infra/terraform/). V2 adds a two-AZ VPC, scoped security groups, a CloudFront WAF in Count mode, ACM at the load balancer, runtime credentials from Secrets Manager and an operator token for write requests. Eight CloudWatch alarms feed SNS. The optional release workflow uses GitHub OIDC.
+
+**Verification scope.** The v2 checks cover application tests, a frontend build, Terraform validation and mocked plans. The Sydney measurements and console screenshots below belong to v1. They do not measure the new public path.
+
+## V1 · Infrastructure and VM logs
 
 [Docker VM and EC2 logs](experiments/evidence/) · [K3s scaling test](experiments/k3s_clean_check.py) · [AWS infrastructure changes](experiments/aws-lab/private-benchmark.patch) · [Terraform](infra/terraform/)
 

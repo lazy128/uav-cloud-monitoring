@@ -1,9 +1,23 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fetchFleet, sendSingleCommand, sendSwarmCommand } from "../api/client";
+import { setOperatorToken, fetchFleet, sendSingleCommand, sendSwarmCommand } from "../api/client";
 
 describe("API client", () => {
   afterEach(() => {
+    setOperatorToken("");
     vi.restoreAllMocks();
+  });
+
+  it("sends the operator token only on writes", async () => {
+    const mock = vi.fn().mockResolvedValue({ok: true, text: async () => "{}"});
+    vi.stubGlobal("fetch", mock);
+    setOperatorToken("demo");
+    await fetchFleet(true);
+    await sendSingleCommand("UAV-01", "RTH", "test");
+    setOperatorToken("");
+    await sendSingleCommand("UAV-01", "RTH", "test");
+    expect(mock.mock.calls[0][1].headers.Authorization).toBeUndefined();
+    expect(mock.mock.calls[1][1].headers.Authorization).toBe("Bearer demo");
+    expect(mock.mock.calls[2][1].headers.Authorization).toBeUndefined();
   });
 
   it("calls GET /api/uavs?include_paths=true", async () => {

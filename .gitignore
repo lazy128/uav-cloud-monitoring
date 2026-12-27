@@ -64,3 +64,10 @@ node_modules/
 !*.tfvars.example
 crash.log
 docs/
+# Local plans and backend selection may contain sensitive values
+*.tfplan
+*.tfplan.*
+infra/v2/backend.tf
+*.auto.tfvars.json
+*.tfvars.json
+*.tfbackend

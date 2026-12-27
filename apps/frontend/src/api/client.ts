@@ -9,6 +9,12 @@ import type {
   SwarmCommandResponse,
 } from "../types/uav";
 
+// Kept only for the lifetime of the current tab. Never persist a shared key.
+let operatorToken = "";
+export function setOperatorToken(value: string) {
+  operatorToken = value.trim();
+}
+
 const DEFAULT_TIMEOUT_MS = 6000;
 
 async function requestJson<T>(url: string, init?: RequestInit, timeoutMs = DEFAULT_TIMEOUT_MS): Promise<T> {
@@ -21,6 +27,7 @@ async function requestJson<T>(url: string, init?: RequestInit, timeoutMs = DEFAU
       signal: controller.signal,
       headers: {
         ...(init?.body ? { "Content-Type": "application/json" } : {}),
+        ...(operatorToken && init?.method === "POST" ? { Authorization: 'Bearer ' + operatorToken } : {}),
         ...(init?.headers ?? {}),
       },
     });

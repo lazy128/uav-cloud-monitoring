@@ -4,7 +4,8 @@ from __future__ import annotations
 from contextlib import asynccontextmanager
 import logging
 
-from fastapi import FastAPI
+from secrets import compare_digest
+from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from prometheus_fastapi_instrumentator import Instrumentator
 
@@ -27,7 +28,21 @@ async def lifespan(app: FastAPI):
     container.stop()
 
 
-app = FastAPI(title="UAV Monitoring Cloud Backend", version="2.0.0", lifespan=lifespan)
+async def require_operator(request: Request) -> None:
+    if request.method in {"GET", "HEAD", "OPTIONS"}:
+        return
+    token = settings.OPERATOR_TOKEN
+    if not token and not settings.REQUIRE_OPERATOR:
+        return
+    if not token or len(token.strip()) < 32:
+        raise HTTPException(status_code=503, detail="Operator credentials unavailable")
+    supplied = request.headers.get("authorization", "")
+    if not compare_digest(supplied.encode(), f"Bearer {token}".encode()):
+        raise HTTPException(status_code=401, detail="Operator token required",
+                            headers={"WWW-Authenticate": "Bearer"})
+
+
+app = FastAPI(dependencies=[Depends(require_operator)], title="UAV Monitoring Cloud Backend", version="2.0.0", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,

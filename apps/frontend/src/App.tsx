@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { setOperatorToken } from "./api/client";
 import { Header } from "./components/layout/Header";
 import { Sidebar } from "./components/layout/Sidebar";
 import { useFleetPolling } from "./hooks/useFleetPolling";
@@ -56,6 +57,23 @@ export default function App() {
         />
 
         <main className="flex-1 p-4 md:p-5">
+          <details className="mb-3 text-xs text-slate-300">
+            <summary className="cursor-pointer">Quyền điều khiển · AWS v2</summary>
+            <form className="mt-2 flex flex-wrap items-center gap-3" onSubmit={(event) => {
+              event.preventDefault();
+              const form = event.currentTarget;
+              setOperatorToken(String(new FormData(form).get("operator") ?? ""));
+              form.reset();
+              form.closest("details")?.removeAttribute("open");
+            }}>
+              <input type="password" name="operator" autoComplete="off" required minLength={32}
+                aria-label="Mã điều khiển" placeholder="Mã điều khiển"
+                className="rounded border border-slate-600 bg-slate-900 px-3 py-2" />
+              <button className="text-teal-300" type="submit">Dùng trong tab này</button>
+              <button type="reset" onClick={() => setOperatorToken("")}>Xóa mã</button>
+              <span>Chỉ cần mã khi gửi lệnh hoặc lưu nhật ký. Tải lại trang để xóa mã.</span>
+            </form>
+          </details>
           {error && (
             <div className="mb-4 rounded-xl border border-[#fa5364]/40 bg-[#fa5364]/15 px-4 py-2.5 text-xs text-[#fa5364]">
               Backend không khả dụng: {error}

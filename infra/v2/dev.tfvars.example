@@ -1,0 +1,9 @@
+project_name = "uav-v2-dev"
+aws_region = "ap-southeast-2"
+zone_id = "REPLACE_ME"
+image_tag = "REPLACE_WITH_PUBLISHED_TAG"
+ecs_min_capacity = 1
+ecs_max_capacity = 2
+waf_enforce = false
+# alarm_email = "ops@example.com"
+# monthly_budget_usd = 10

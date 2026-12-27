@@ -26,6 +26,10 @@ class Settings(BaseSettings):
     BACKEND_PORT: int = 8000
     CORS_ALLOW_ORIGINS: str = "*"
 
+    # v2 requires a separate operator credential. Local demos remain read/write.
+    REQUIRE_OPERATOR: bool = False
+    OPERATOR_TOKEN: str | None = None
+
     # MQTT
     MQTT_BROKER_HOST: str = "mqtt-broker"
     MQTT_BROKER_PORT: int = 1883

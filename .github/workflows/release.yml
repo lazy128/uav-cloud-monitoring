@@ -1,0 +1,37 @@
+name: Release v2
+on: workflow_dispatch
+permissions:
+  contents: read
+concurrency: release-v2
+jobs:
+  verify:
+    uses: ./.github/workflows/checks.yml
+  deploy:
+    needs: verify
+    if: github.ref == 'refs/heads/main' && vars.UAV_ROLE_ARN != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      PROJECT: ${{ vars.UAV_PROJECT }}
+      SITE_BUCKET: ${{ vars.UAV_SITE_BUCKET }}
+      DISTRIBUTION: ${{ vars.UAV_DISTRIBUTION }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: cd apps/frontend && npm ci && npm run build
+      - run: docker build -t uav-release apps/backend
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.UAV_ROLE_ARN }}
+          aws-region: ${{ vars.UAV_REGION }}
+          role-duration-seconds: 3600
+      - uses: aws-actions/amazon-ecr-login@v2
+        id: ecr
+      - run: bash infra/v2/release.sh
+        env:
+          REGISTRY: ${{ steps.ecr.outputs.registry }}
