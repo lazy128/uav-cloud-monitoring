@@ -12,8 +12,9 @@ RUN apk upgrade --no-cache && addgroup -g 10001 appgroup \
 COPY requirements.txt .
 RUN python -m pip install --no-cache-dir --upgrade pip \
     && python -m pip install --no-cache-dir -r requirements.txt \
-    && python -m pip uninstall -y setuptools wheel \
-    && python -m pip check
+    && python -m pip check \
+    && python -m pip uninstall -y pip setuptools wheel \
+    && python -c "import pathlib, shutil, sysconfig; shutil.rmtree(pathlib.Path(sysconfig.get_path('stdlib')) / 'ensurepip')"
 
 COPY app/ ./app/
 
