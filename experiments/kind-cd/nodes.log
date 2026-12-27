@@ -1,0 +1,7 @@
+node/uav-stage-control-plane condition met
+node/uav-stage-worker condition met
+node/uav-stage-worker2 condition met
+NAME                      STATUS   ROLES           AGE   VERSION
+uav-stage-control-plane   Ready    control-plane   23s   v1.34.0
+uav-stage-worker          Ready    <none>          14s   v1.34.0
+uav-stage-worker2         Ready    <none>          14s   v1.34.0

@@ -1,0 +1,19 @@
+Healthy backend revision 1. Testing a failing readiness probe.
+poddisruptionbudget.policy/backend configured
+deployment.apps/backend configured
+Waiting for deployment "backend" rollout to finish: 1 out of 2 new replicas have been updated...
+Promotion failed. Restoring previous revisions where available.
+deployment.apps/backend rolled back
+deployment "backend" successfully rolled out
+deployment.apps/frontend skipped rollback (current template already matches revision 1)
+deployment "frontend" successfully rolled out
+deployment "backend" successfully rolled out
+deployment "frontend" successfully rolled out
+Rollback verified: revision 1 restored as 3
+NAME           READY   UP-TO-DATE   AVAILABLE   AGE
+backend        2/2     2            2           51s
+dependencies   1/1     1            1           88s
+frontend       2/2     2            2           46s
+HTTP 200   MQTT -> Redis -> FastAPI -> Nginx   CD-18a1886373
+MinIO      flight log written and listed
+HTTP 401   command without operator token rejected

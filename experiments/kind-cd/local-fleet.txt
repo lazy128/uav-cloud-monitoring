@@ -1,0 +1,7 @@
+NAME                           READY            NODE                PHASE
+backend-7f78fc54dc-pvsh4       true             uav-stage-worker    Running
+backend-7f78fc54dc-rk7lm       true             uav-stage-worker2   Running
+dependencies-c66755499-vvvdh   true,true,true   uav-stage-worker2   Running
+fleet                          true             uav-stage-worker    Running
+frontend-7f87fc88c9-6sjls      true             uav-stage-worker    Running
+frontend-7f87fc88c9-sbbm5      true             uav-stage-worker2   Running

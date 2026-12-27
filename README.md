@@ -6,6 +6,16 @@ A team project for the Cloud Computing course at HCMUT. The system tracks simula
 
 ![Live operations map with 50 simulated UAVs](docs/Images/ui_operations_map.png)
 
+## V2 · Automated Kubernetes deployment
+
+[Deployment and reproduction guide](infra/kind/) · [Run 7 and raw logs](experiments/kind-cd/) · [Screenshots and pod placement](https://lazy128.github.io/uav-cloud-notes/#cd-k8s)
+
+I added a staging job to GitHub Actions. After CI passes on main, it builds SHA-tagged FastAPI and Nginx images, deploys four application pods across two workers and publishes a fresh MQTT sample. It checks the result through the frontend, verifies flight-log storage and tests the operator token requirement.
+
+[![Five checks followed by the Kubernetes deployment](experiments/kind-cd/workflow.png)](https://github.com/lazy128/uav-cloud-monitoring/actions/runs/52147970610)
+
+In this run all four pods became ready on worker2 after a planned drain. The workflow restored the two-worker layout, deliberately deployed a broken readiness probe and rolled the backend back to the working template. The three kind nodes shared one runner. The job removed the cluster after testing. The AWS release workflow below is separate and manual.
+
 ## V2 · Private workloads and HTTPS at the origin
 
 [Terraform and runbook](infra/v2/) · [AWS diagram (SVG)](infra/v2/aws-v2.svg) · [Vietnamese walkthrough](https://lazy128.github.io/uav-cloud-notes/#aws-v2) · [GitHub Actions](https://github.com/lazy128/uav-cloud-monitoring/actions/workflows/checks.yml)
@@ -24,9 +34,9 @@ The lab covered the static origin, network, WAF in Count mode, an ALB without a 
 
 The local IaaS lab ran one K3s node inside a Docker Desktop Linux VM. On AWS, EC2 hosted the broker and simulator while ECS Fargate ran the API and workers. We measured pod scaling and recovery separately from VM provisioning.
 
-## My contributions
+## My contributions to the original team project
 
-I helped run the IaaS lab and infrastructure experiments, including Kubernetes scaling checks and AWS provisioning and cleanup. I also worked on the FastAPI backend, Redis telemetry handling and flight log storage. I also wrote the [K3s collector](experiments/collect_k3s.py) and [AWS collector](experiments/collect_aws.py) and documented our load and recovery tests. The infrastructure, simulator, frontend and benchmark results reflect the work of the whole team.
+I helped run the IaaS lab and infrastructure experiments, including Kubernetes scaling checks and AWS provisioning and cleanup. I also worked on the FastAPI backend, Redis telemetry handling and flight log storage. I wrote the [K3s collector](experiments/collect_k3s.py) and [AWS collector](experiments/collect_aws.py) and documented our load and recovery tests. The infrastructure, simulator, frontend and benchmark results reflect the work of the whole team.
 
 ## Explore the code
 

@@ -1,0 +1,23 @@
+poddisruptionbudget.policy/backend created
+deployment.apps/backend created
+Waiting for deployment "backend" rollout to finish: 0 of 2 updated replicas are available...
+Waiting for deployment "backend" rollout to finish: 0 of 2 updated replicas are available...
+Waiting for deployment "backend" rollout to finish: 0 of 2 updated replicas are available...
+deployment "backend" successfully rolled out
+Deployed uav-backend:855c97b010050f393b368862ca761b10a01fd7a8
+poddisruptionbudget.policy/frontend created
+deployment.apps/frontend created
+Waiting for deployment "frontend" rollout to finish: 0 of 2 updated replicas are available...
+Waiting for deployment "frontend" rollout to finish: 0 of 2 updated replicas are available...
+Waiting for deployment "frontend" rollout to finish: 0 of 2 updated replicas are available...
+deployment "frontend" successfully rolled out
+Deployed uav-frontend:855c97b010050f393b368862ca761b10a01fd7a8
+NAME                           READY            NODE                PHASE
+backend-6dcc7f5d68-58zmc       true             uav-stage-worker    Running
+backend-6dcc7f5d68-8jgn9       true             uav-stage-worker2   Running
+dependencies-c66755499-bh87j   true,true,true   uav-stage-worker2   Running
+frontend-776b7ff64d-4b6gr      true             uav-stage-worker2   Running
+frontend-776b7ff64d-jqhg9      true             uav-stage-worker    Running
+HTTP 200   MQTT -> Redis -> FastAPI -> Nginx   CD-f0e1aad7da
+MinIO      flight log written and listed
+HTTP 401   command without operator token rejected

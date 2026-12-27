@@ -1,0 +1,42 @@
+Before maintenance
+backend     2/2 Ready    uav-stage-worker  uav-stage-worker2
+frontend    2/2 Ready    uav-stage-worker  uav-stage-worker2
+NAME       MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
+backend    1               N/A               1                     9s
+frontend   1               N/A               1                     4s
+node/uav-stage-worker cordoned
+evicting pod uav-stage/frontend-776b7ff64d-jqhg9
+evicting pod uav-stage/backend-6dcc7f5d68-58zmc
+pod/frontend-776b7ff64d-jqhg9 evicted
+pod/backend-6dcc7f5d68-58zmc evicted
+node/uav-stage-worker drained
+Waiting for deployment "backend" rollout to finish: 1 of 2 updated replicas are available...
+deployment "backend" successfully rolled out
+deployment "frontend" successfully rolled out
+After drain
+backend     2/2 Ready    uav-stage-worker2  uav-stage-worker2
+frontend    2/2 Ready    uav-stage-worker2  uav-stage-worker2
+NAME                           READY            NODE                PHASE
+backend-6dcc7f5d68-8jgn9       true             uav-stage-worker2   Running
+backend-6dcc7f5d68-d8g45       true             uav-stage-worker2   Running
+dependencies-c66755499-bh87j   true,true,true   uav-stage-worker2   Running
+frontend-776b7ff64d-4b6gr      true             uav-stage-worker2   Running
+frontend-776b7ff64d-7qddv      true             uav-stage-worker2   Running
+HTTP 200   MQTT -> Redis -> FastAPI -> Nginx   CD-28745d7232
+MinIO      flight log written and listed
+HTTP 401   command without operator token rejected
+node/uav-stage-worker uncordoned
+pod/backend-6dcc7f5d68-8jgn9 condition met
+Waiting for deployment "backend" rollout to finish: 1 of 2 updated replicas are available...
+Waiting for deployment "backend" rollout to finish: 1 of 2 updated replicas are available...
+deployment "backend" successfully rolled out
+pod/frontend-776b7ff64d-4b6gr condition met
+Waiting for deployment "frontend" rollout to finish: 1 of 2 updated replicas are available...
+Waiting for deployment "frontend" rollout to finish: 1 of 2 updated replicas are available...
+deployment "frontend" successfully rolled out
+After rebalancing
+backend     2/2 Ready    uav-stage-worker  uav-stage-worker2
+frontend    2/2 Ready    uav-stage-worker  uav-stage-worker2
+HTTP 200   MQTT -> Redis -> FastAPI -> Nginx   CD-b88a066df4
+MinIO      flight log written and listed
+HTTP 401   command without operator token rejected
