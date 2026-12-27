@@ -61,6 +61,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: docker build -t uav:${{ matrix.service }} apps/${{ matrix.service }}
+      - name: Check non-root runtime imports
+        run: |
+          docker run --rm --network none uav:${{ matrix.service }} python -c "import os; assert os.getuid() == 10001"
+          if [ "${{ matrix.service }}" = "backend" ]; then
+            docker run --rm --network none uav:backend python -c "import app.main, app.worker, psycopg"
+          else
+            docker run --rm --network none uav:simulator python -c "import main, agent"
+          fi
       - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           image-ref: uav:${{ matrix.service }}

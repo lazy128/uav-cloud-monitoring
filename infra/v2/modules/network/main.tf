@@ -76,10 +76,11 @@ data "aws_ec2_managed_prefix_list" "cdn" {
   name = "com.amazonaws.global.cloudfront.origin-facing"
 }
 resource "aws_security_group" "tier" {
-  for_each = toset(["alb", "api", "worker", "broker", "postgres", "redis"])
-  name     = "${var.name}-${each.key}"
-  vpc_id   = aws_vpc.main.id
-  tags     = { Name = "${var.name}-${each.key}" }
+  description = "UAV service boundary for ${each.key}"
+  for_each    = toset(["alb", "api", "worker", "broker", "postgres", "redis"])
+  name        = "${var.name}-${each.key}"
+  vpc_id      = aws_vpc.main.id
+  tags        = { Name = "${var.name}-${each.key}" }
 }
 resource "aws_vpc_security_group_ingress_rule" "cdn" {
   security_group_id = aws_security_group.tier["alb"].id

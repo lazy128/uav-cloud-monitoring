@@ -31,21 +31,24 @@ resource "aws_db_subnet_group" "default" {
 }
 
 resource "aws_db_instance" "postgres" {
-  identifier             = "${var.project_name}-pg"
-  engine                 = "postgres"
-  engine_version         = "16"
-  instance_class         = var.rds_instance_class
-  allocated_storage      = 20
-  storage_encrypted      = true
-  storage_type           = "gp3"
-  db_name                = "telemetry"
-  username               = "uav"
-  password               = random_password.rds_password.result
-  db_subnet_group_name   = aws_db_subnet_group.default.name
-  vpc_security_group_ids = [module.network.sg["postgres"]]
-  publicly_accessible    = false
-  skip_final_snapshot    = true
-  deletion_protection    = false
+  identifier                 = "${var.project_name}-pg"
+  engine                     = "postgres"
+  engine_version             = "16"
+  instance_class             = var.rds_instance_class
+  backup_retention_period    = 1
+  auto_minor_version_upgrade = true
+  copy_tags_to_snapshot      = true
+  allocated_storage          = 20
+  storage_encrypted          = true
+  storage_type               = "gp3"
+  db_name                    = "telemetry"
+  username                   = "uav"
+  password                   = random_password.rds_password.result
+  db_subnet_group_name       = aws_db_subnet_group.default.name
+  vpc_security_group_ids     = [module.network.sg["postgres"]]
+  publicly_accessible        = false
+  skip_final_snapshot        = true
+  deletion_protection        = false
 
   tags = {
     Name = "${var.project_name}-pg"

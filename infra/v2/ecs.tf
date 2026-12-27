@@ -120,10 +120,11 @@ resource "aws_ecs_task_definition" "api" {
 
   container_definitions = jsonencode([
     {
-      name      = "backend-api"
-      secrets   = concat(local.task_secrets, [{ name = "OPERATOR_TOKEN", valueFrom = aws_secretsmanager_secret_version.runtime["OPERATOR_TOKEN"].arn }])
-      image     = local.backend_image_uri
-      essential = true
+      name                   = "backend-api"
+      secrets                = concat(local.task_secrets, [{ name = "OPERATOR_TOKEN", valueFrom = aws_secretsmanager_secret_version.runtime["OPERATOR_TOKEN"].arn }])
+      image                  = local.backend_image_uri
+      readonlyRootFilesystem = true
+      essential              = true
       portMappings = [
         { containerPort = 8000, protocol = "tcp" }
       ]
@@ -162,11 +163,12 @@ resource "aws_ecs_task_definition" "worker" {
 
   container_definitions = jsonencode([
     {
-      name      = "backend-worker"
-      secrets   = local.task_secrets
-      image     = local.backend_image_uri
-      command   = ["python", "-m", "app.worker"]
-      essential = true
+      name                   = "backend-worker"
+      secrets                = local.task_secrets
+      image                  = local.backend_image_uri
+      command                = ["python", "-m", "app.worker"]
+      readonlyRootFilesystem = true
+      essential              = true
       portMappings = [
         { containerPort = 8000, protocol = "tcp" }
       ]

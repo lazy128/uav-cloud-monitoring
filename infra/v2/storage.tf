@@ -103,3 +103,20 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "flight_logs" {
     }
   }
 }
+
+resource "aws_s3_bucket_server_side_encryption_configuration" "frontend" {
+  bucket = aws_s3_bucket.frontend.id
+  rule {
+    apply_server_side_encryption_by_default {
+      sse_algorithm = "AES256"
+    }
+  }
+}
+
+resource "aws_s3_bucket_versioning" "versioned" {
+  for_each = { frontend = aws_s3_bucket.frontend.id, logs = aws_s3_bucket.flight_logs.id }
+  bucket   = each.value
+  versioning_configuration {
+    status = "Enabled"
+  }
+}
