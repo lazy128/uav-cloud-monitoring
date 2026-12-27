@@ -1,0 +1,77 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: backend
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels: {app: backend}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+spec:
+  replicas: 2
+  minReadySeconds: 3
+  revisionHistoryLimit: 3
+  strategy:
+    rollingUpdate: {maxUnavailable: 0, maxSurge: 1}
+  selector:
+    matchLabels: {app: backend}
+  template:
+    metadata:
+      labels: {app: backend, tier: application}
+    spec:
+      nodeSelector: {uav-role: app}
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: 10
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels: {app: backend}
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: backend
+          image: uav-backend:REVISION
+          imagePullPolicy: Never
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+          ports:
+            - {name: http, containerPort: 8000}
+          resources:
+            requests: {cpu: 100m, memory: 96Mi}
+            limits: {cpu: "1", memory: 512Mi}
+          readinessProbe:
+            httpGet: {path: /health/ready, port: http}
+            periodSeconds: 2
+            timeoutSeconds: 3
+          livenessProbe:
+            httpGet: {path: /health/live, port: http}
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            timeoutSeconds: 3
+          env:
+            - {name: BACKEND_MODE, value: all}
+            - {name: COORDINATOR_ENABLED, value: "false"}
+            - {name: REQUIRE_OPERATOR, value: "true"}
+            - name: OPERATOR_TOKEN
+              valueFrom:
+                secretKeyRef: {name: runtime, key: operator}
+            - {name: MQTT_BROKER_HOST, value: dependencies}
+            - {name: REDIS_HOST, value: dependencies}
+            - name: REDIS_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: runtime, key: redis}
+            - {name: S3_ENDPOINT_URL, value: "http://dependencies:9000"}
+            - {name: S3_ACCESS_KEY, value: stage-uav}
+            - name: S3_SECRET_KEY
+              valueFrom:
+                secretKeyRef: {name: runtime, key: storage}

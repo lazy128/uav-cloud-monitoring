@@ -1,0 +1,80 @@
+# Disposable dependencies share a pod on the worker that stays schedulable.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dependencies
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector:
+    matchLabels: {app: dependencies}
+  template:
+    metadata:
+      labels: {app: dependencies}
+    spec:
+      nodeSelector: {uav-data: "true"}
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 8
+      securityContext: {fsGroup: 2000}
+      volumes:
+        - name: objects
+          emptyDir: {}
+      containers:
+        - name: redis
+          image: redis:7-alpine
+          args: ["redis-server", "--requirepass", "$(PASSWORD)"]
+          env:
+            - name: PASSWORD
+              valueFrom:
+                secretKeyRef: {name: runtime, key: redis}
+          readinessProbe:
+            tcpSocket: {port: 6379}
+            periodSeconds: 2
+        - name: mqtt
+          image: eclipse-mosquitto:2.0
+          args: ["mosquitto", "-c", "/mosquitto-no-auth.conf"]
+          readinessProbe:
+            tcpSocket: {port: 1883}
+            periodSeconds: 2
+        - name: minio
+          image: alpine/minio:RELEASE.2025-10-15T17-29-55Z
+          args: ["server", "/data"]
+          volumeMounts:
+            - {name: objects, mountPath: /data}
+          env:
+            - {name: MINIO_ROOT_USER, value: stage-uav}
+            - name: MINIO_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: runtime, key: storage}
+          readinessProbe:
+            httpGet: {path: /minio/health/ready, port: 9000}
+            periodSeconds: 2
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: dependencies
+spec:
+  selector: {app: dependencies}
+  ports:
+    - {name: mqtt, port: 1883}
+    - {name: redis, port: 6379}
+    - {name: storage, port: 9000}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+spec:
+  selector: {app: backend}
+  ports:
+    - {port: 8000}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend
+spec:
+  selector: {app: frontend}
+  ports:
+    - {port: 8501}

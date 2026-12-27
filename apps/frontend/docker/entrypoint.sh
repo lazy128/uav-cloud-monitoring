@@ -2,6 +2,7 @@
 set -eu
 
 : "${BACKEND_API_URL:=http://backend:8000}"
+export BACKEND_API_URL
 : "${SAFETY_CENTER_LAT:=10.7725}"
 : "${SAFETY_CENTER_LON:=106.6578}"
 : "${SAFETY_RADIUS_KM:=1.2}"

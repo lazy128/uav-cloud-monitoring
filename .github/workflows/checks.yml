@@ -80,3 +80,61 @@ jobs:
           image-ref: uav:${{ matrix.service }}
           severity: HIGH,CRITICAL
           exit-code: '0'
+  stage:
+    name: Deploy UAV to Kubernetes
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [backend, frontend, terraform, images]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare isolated staging
+        run: |
+          bash infra/kind/kind.sh "$RUNNER_TEMP/bin"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+          echo "KUBECONFIG=$RUNNER_TEMP/stage.conf" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/proof"
+      - name: Create one control plane and two workers
+        shell: bash
+        run: |
+          bash infra/kind/create.sh | tee "$RUNNER_TEMP/proof/nodes.log"
+          bash infra/kind/bootstrap.sh
+      - name: Build and load the commit on both workers
+        run: |
+          for app in backend frontend; do
+            docker build --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+              -t "uav-$app:$GITHUB_SHA" "apps/$app"
+          done
+          kind load docker-image --name uav-stage --nodes uav-stage-worker,uav-stage-worker2 \
+            "uav-backend:$GITHUB_SHA" "uav-frontend:$GITHUB_SHA"
+      - name: Deploy and read back MQTT telemetry through Nginx
+        shell: bash
+        run: bash infra/kind/deploy.sh "$GITHUB_SHA" | tee "$RUNNER_TEMP/proof/deploy.log"
+      - name: Drain one worker and rebalance four pods
+        shell: bash
+        run: bash infra/kind/drain.sh | tee "$RUNNER_TEMP/proof/drain.log"
+      - name: Reject a bad readiness probe and verify rollback
+        shell: bash
+        run: bash infra/kind/rollback.sh "$GITHUB_SHA" | tee "$RUNNER_TEMP/proof/rollback.log"
+      - name: Publish deployment evidence
+        run: bash infra/kind/summary.sh "$RUNNER_TEMP/proof" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kind-evidence-${{ github.sha }}
+          path: ${{ runner.temp }}/proof/*.log
+          retention-days: 14
+      - name: Show pod state on failure
+        if: failure()
+        run: |
+          kubectl --context kind-uav-stage -n uav-stage get pods -o wide
+          kubectl --context kind-uav-stage -n uav-stage get events --sort-by=.lastTimestamp | tail -25
+      - name: Remove staging cluster
+        if: always()
+        run: |
+          if test -x "$RUNNER_TEMP/bin/kind"; then
+            "$RUNNER_TEMP/bin/kind" delete cluster --name uav-stage
+          fi
