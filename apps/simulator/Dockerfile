@@ -1,4 +1,4 @@
-FROM python:3.11-alpine
+FROM python:3.12-alpine
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
@@ -6,7 +6,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-RUN addgroup -g 10001 appgroup \
+RUN apk upgrade --no-cache && addgroup -g 10001 appgroup \
     && adduser -D -u 10001 -G appgroup -h /home/appuser -s /sbin/nologin appuser
 
 COPY requirements.txt ./
