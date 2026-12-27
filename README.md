@@ -1,6 +1,6 @@
 # UAV Cloud Monitoring
 
-[Read the illustrated project blog (Vietnamese)](https://lazy128.github.io/uav-cloud-notes/) · [AWS Console screenshots](https://lazy128.github.io/uav-cloud-notes/#aws-console) · [Benchmark results](experiments/results/README.md)
+[Read the illustrated project blog (Vietnamese)](https://lazy128.github.io/uav-cloud-notes/) · [V2 Console screenshots](https://lazy128.github.io/uav-cloud-notes/#lab-v2) · [V1 Console screenshots](https://lazy128.github.io/uav-cloud-notes/#aws-console) · [Benchmark results](experiments/results/README.md)
 
 A team project for the Cloud Computing course at HCMUT. The system tracks simulated UAVs on a live map, coordinates flight commands and replays recorded trajectories. We tested the same workload on single-node K3s and AWS ECS Fargate.
 
@@ -14,7 +14,9 @@ A team project for the Cloud Computing course at HCMUT. The system tracks simula
 
 I separated the personal v2 implementation from the team's [original Terraform](infra/terraform/). V2 adds a two-AZ VPC, scoped security groups, a CloudFront WAF in Count mode, ACM at the load balancer, runtime credentials from Secrets Manager and an operator token for write requests. Eight CloudWatch alarms feed SNS. The optional release workflow uses GitHub OIDC.
 
-**Verification scope.** The v2 checks cover application tests, a frontend build, Terraform validation and mocked plans. The Sydney measurements and console screenshots below belong to v1. They do not measure the new public path.
+**AWS lab · 27 Dec 2026.** I deployed a [subset of v2](experiments/aws-v2/) and captured [10 Console views](https://lazy128.github.io/uav-cloud-notes/#lab-v2). CloudFront returned the expected file twice (200, cache miss then hit). An unsigned request for the same object in S3 returned 403. Terraform created and removed 72 resources, including individual security group rules.
+
+The lab covered the static origin, network, WAF in Count mode, an ALB without a listener, secret metadata and monitoring configuration. The full CloudFront → ALB → ECS path still needs a live test. The Sydney workload measurements below are from v1.
 
 ## V1 · Infrastructure and VM logs
 

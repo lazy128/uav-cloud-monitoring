@@ -6,6 +6,8 @@
 
 V2 is a personal extension of the team lab. V1 measurements live in [experiments](../../experiments/results/). The diagrams use [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/). This directory is a separate Terraform root. Never point it at the v1 state.
 
+For a smaller, domain-free deployment, see the [isolated AWS lab](../../experiments/aws-v2/) and [Console screenshots](https://lazy128.github.io/uav-cloud-notes/#lab-v2). Its CloudFront distribution serves one private S3 object. The two-origin architecture above requires the full deployment.
+
 ## What can reach what?
 
 | Initiator | Destination | TCP | Purpose |

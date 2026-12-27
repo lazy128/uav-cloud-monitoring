@@ -1,0 +1,23 @@
+[
+  {
+    "Route": "CloudFront",
+    "Status": 200,
+    "ProbeMatches": true,
+    "Cache": "Miss from cloudfront",
+    "UTC": "2026-12-27T13:13:23"
+  },
+  {
+    "Route": "CloudFront",
+    "Status": 200,
+    "ProbeMatches": true,
+    "Cache": "Hit from cloudfront",
+    "UTC": "2026-12-27T13:13:24"
+  },
+  {
+    "Route": "S3 unsigned",
+    "Status": 403,
+    "ProbeMatches": false,
+    "Cache": "",
+    "UTC": "2026-12-27T13:13:24"
+  }
+]

@@ -47,6 +47,12 @@ jobs:
           terraform init -backend=false -lockfile=readonly
           terraform validate
           terraform test
+      - name: Validate the isolated AWS lab
+        working-directory: experiments/aws-v2
+        run: |
+          terraform fmt -check
+          terraform init -backend=false -lockfile=readonly
+          terraform validate
       - uses: bridgecrewio/checkov-action@v12
         with:
           directory: infra/v2
