@@ -8,7 +8,9 @@ A team project for the Cloud Computing course at HCMUT. The system tracks simula
 
 ## V2 · Automated Kubernetes deployment
 
-[Deployment and reproduction guide](infra/kind/) · [Run 7 and raw logs](experiments/kind-cd/) · [Screenshots and pod placement](https://lazy128.github.io/uav-cloud-notes/#cd-k8s)
+[Deployment and reproduction guide](infra/kind/) · [Kubernetes diagram (SVG)](infra/kind/kind-k8s.svg) · [Run 7 and raw logs](experiments/kind-cd/) · [Screenshots and pod placement](https://lazy128.github.io/uav-cloud-notes/#cd-k8s)
+
+![Kubernetes 3-node kind staging architecture with control-plane, two workers, cross-node frontend and backend deployments, pinned dependencies pod, PDB-protected drain and rollback paths](infra/kind/kind-k8s.png)
 
 I added a staging job to GitHub Actions. After CI passes on main, it builds SHA-tagged FastAPI and Nginx images, deploys four application pods across two workers and publishes a fresh MQTT sample. It checks the result through the frontend, verifies flight-log storage and tests the operator token requirement.
 

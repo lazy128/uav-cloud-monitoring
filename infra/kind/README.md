@@ -1,6 +1,8 @@
 # UAV staging on three Kubernetes nodes
 
-[Deployment job](../../.github/workflows/checks.yml) · [Runs](https://github.com/lazy128/uav-cloud-monitoring/actions/workflows/checks.yml) · [Illustrated notes](https://lazy128.github.io/uav-cloud-notes/#cd-k8s)
+[Full-size diagram](kind-k8s.svg) · [Deployment job](../../.github/workflows/checks.yml) · [Runs](https://github.com/lazy128/uav-cloud-monitoring/actions/workflows/checks.yml) · [Illustrated notes](https://lazy128.github.io/uav-cloud-notes/#cd-k8s)
+
+![Kubernetes 3-node kind cluster topology and pod placement](kind-k8s.png)
 
 On a push to main, the staging job waits for the backend, frontend, Terraform and both container jobs. It builds the checked commit, tags both application images with the Git SHA and loads them directly into the two kind workers. A pull request cannot trigger staging. No AWS role, persistent cluster or self-hosted runner is required.
 
