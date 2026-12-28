@@ -8,7 +8,7 @@ A team project for the Cloud Computing course at HCMUT. The system tracks simula
 
 ## V2 · Automated Kubernetes deployment
 
-[Deployment and reproduction guide](infra/kind/) · [Kubernetes diagram (SVG)](infra/kind/kind-k8s.svg) · [Run 7 and raw logs](experiments/kind-cd/) · [Screenshots and pod placement](https://lazy128.github.io/uav-cloud-notes/#cd-k8s)
+[Deployment and reproduction guide](infra/kind/) · [Kubernetes diagram (SVG)](infra/kind/kind-k8s.svg) · [Excalidraw source](infra/kind/kind-k8s.excalidraw) · [Run 7 and raw logs](experiments/kind-cd/) · [Screenshots and pod placement](https://lazy128.github.io/uav-cloud-notes/#cd-k8s)
 
 ![Kubernetes 3-node kind staging architecture with control-plane, two workers, cross-node frontend and backend deployments, pinned dependencies pod, PDB-protected drain and rollback paths](infra/kind/kind-k8s.png)
 

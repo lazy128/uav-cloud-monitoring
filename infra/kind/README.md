@@ -1,6 +1,6 @@
 # UAV staging on three Kubernetes nodes
 
-[Full-size diagram](kind-k8s.svg) · [Deployment job](../../.github/workflows/checks.yml) · [Runs](https://github.com/lazy128/uav-cloud-monitoring/actions/workflows/checks.yml) · [Illustrated notes](https://lazy128.github.io/uav-cloud-notes/#cd-k8s)
+[Full-size diagram](kind-k8s.svg) · [Excalidraw source](kind-k8s.excalidraw) · [Deployment job](../../.github/workflows/checks.yml) · [Runs](https://github.com/lazy128/uav-cloud-monitoring/actions/workflows/checks.yml) · [Illustrated notes](https://lazy128.github.io/uav-cloud-notes/#cd-k8s)
 
 ![Kubernetes 3-node kind cluster topology and pod placement](kind-k8s.png)
 
