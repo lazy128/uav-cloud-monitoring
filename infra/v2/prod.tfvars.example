@@ -5,5 +5,7 @@ image_tag = "REPLACE_WITH_PUBLISHED_TAG"
 ecs_min_capacity = 2
 ecs_max_capacity = 5
 waf_enforce = false
+database_ha = true
+backup_days = 14
 # alarm_email = "ops@example.com"
 # monthly_budget_usd = 10

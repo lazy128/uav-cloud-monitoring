@@ -121,7 +121,7 @@ resource "aws_ecs_task_definition" "api" {
   container_definitions = jsonencode([
     {
       name                   = "backend-api"
-      secrets                = concat(local.task_secrets, [{ name = "OPERATOR_TOKEN", valueFrom = aws_secretsmanager_secret_version.runtime["OPERATOR_TOKEN"].arn }])
+      secrets                = concat(local.task_secrets, [for k in ["OPERATOR_TOKEN", "PILOT_TOKEN", "ARCHIVIST_TOKEN"] : { name = k, valueFrom = aws_secretsmanager_secret_version.runtime[k].arn }])
       image                  = local.backend_image_uri
       readonlyRootFilesystem = true
       essential              = true

@@ -31,15 +31,29 @@ async def lifespan(app: FastAPI):
 async def require_operator(request: Request) -> None:
     if request.method in {"GET", "HEAD", "OPTIONS"}:
         return
-    token = settings.OPERATOR_TOKEN
-    if not token and not settings.REQUIRE_OPERATOR:
+    roles = {"operator": settings.OPERATOR_TOKEN, "pilot": settings.PILOT_TOKEN,
+             "archivist": settings.ARCHIVIST_TOKEN}
+    configured = {role: token for role, token in roles.items() if token}
+    if not configured and not settings.REQUIRE_OPERATOR:
         return
-    if not token or len(token.strip()) < 32:
+    if (not configured or len(set(configured.values())) != len(configured)
+            or any(len(t.strip()) < 32 or not t.isascii() or not t.isprintable() or " " in t for t in configured.values())):
         raise HTTPException(status_code=503, detail="Operator credentials unavailable")
-    supplied = request.headers.get("authorization", "")
-    if not compare_digest(supplied.encode(), f"Bearer {token}".encode()):
+    supplied = request.headers.get("authorization", "").encode()
+    matches = [role for role, token in configured.items()
+               if compare_digest(supplied, f"Bearer {token}".encode())]
+    if not matches:
         raise HTTPException(status_code=401, detail="Operator token required",
                             headers={"WWW-Authenticate": "Bearer"})
+    role = matches[0]
+    allowed = {
+        "pilot": {"/api/uavs/{uav_id}/command", "/api/swarm/commands"},
+        "archivist": {"/api/logs/archive/{uav_id}"},
+    }
+    route = request.scope["route"].path
+    if role != "operator" and route not in allowed[role]:
+        raise HTTPException(status_code=403, detail="Insufficient role")
+    logging.getLogger("uav.audit").info("write_authorized role=%s route=%s", role, route)
 
 
 app = FastAPI(dependencies=[Depends(require_operator)], title="UAV Monitoring Cloud Backend", version="2.0.0", lifespan=lifespan)

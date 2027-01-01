@@ -39,7 +39,7 @@ The tests mock AWS and random providers. The root test checks private workloads,
 ## Prepare an isolated deployment
 
 1. Use a dedicated AWS account or sandbox, an existing delegated public Route 53 zone and a private, encrypted, versioned state bucket. Use temporary credentials. The default workload region is Sydney. WAF for CloudFront runs in us-east-1.
-2. Copy `backend.tf.example` to `backend.tf`. Set the bucket and a unique key for each environment. S3 locking is enabled. Keep access restricted because Terraform state contains database credentials, tokens and the origin header. Use separate working directories for dev and prod. The prod file changes capacity only.
+2. Copy `backend.tf.example` to `backend.tf`. Set the bucket and a unique key for each environment. S3 locking is enabled. Keep access restricted because Terraform state contains database credentials, tokens and the origin header. Use separate working directories for dev and prod. The prod example enables Multi-AZ, deletion protection, a final snapshot and 14 days of automated backups.
 3. Copy `dev.tfvars.example` to `dev.tfvars`. Set a unique project name, zone ID and immutable image tag. The DNS name is `<project>-origin.<zone>`. Use a fresh prefix to avoid conflicting DNS records.
 4. Review regional pricing for NAT, public IPv4, ALB, Fargate, EC2, RDS, Redis, WAF, logs, secrets and data transfer. The optional budget uses the activated Project cost tag and an email recipient. It sends an alert at 80% and cannot stop charges. Keep both email and budget unset unless the recipient has agreed.
 
@@ -69,13 +69,15 @@ curl -fsS "$(terraform output -raw cloudfront_url)/health/ready"
 
 Open the CloudFront URL. For writes, obtain the project OPERATOR_TOKEN from Secrets Manager through an authorized session and enter it in the dashboard's operator control. Do not put it in browser storage, a URL, a screenshot or Git. Redeploy tasks after rotating a secret. Broker credentials also require refreshing the broker bootstrap files.
 
+See [operations and live gates](../../ops/README.md) for the preflight, application checks, Helm and recovery drills.
+
 ## Release and rollback
 
 The checks workflow runs Python tests, TypeScript checks, Vitest, Vite, Docker builds, Terraform tests and advisory Checkov and Trivy scans. The scans report findings without blocking deployment. Review their output before release.
 
 The optional IAM role requires an existing GitHub OIDC provider and trusts only the main branch of lazy128/uav-cloud-monitoring. Protect main before opting in. Set `github_provider_arn`, then configure repository variables UAV_ROLE_ARN (release_role), UAV_REGION, UAV_PROJECT, UAV_SITE_BUCKET (frontend_bucket_name) and UAV_DISTRIBUTION (cloudfront_distribution_id). Run Release v2 manually from main.
 
-The script publishes an immutable backend tag, updates worker then API, checks the active revision after service stabilization and uploads the frontend last. ECS rolls back failed deployments independently. If the second service fails, inspect both revisions and restore the preceding revision of the first service if required. Retain known-good images before the five-image lifecycle limit. Reconcile subsequent Terraform plans with the released task definitions before applying changes. Infrastructure and simulator upgrades are separate from application releases.
+The script publishes an immutable backend tag, updates worker then API, checks the active revision after service stabilization and uploads the frontend last. ECS rolls back failed deployments independently. If promotion fails, release.py attempts to restore both affected service revisions and the previous index, then runs smoke tests. Manual intervention is still required if compensation fails or a runner is terminated. Retain known-good images before the five-image lifecycle limit. Reconcile subsequent Terraform plans with the released task definitions before applying changes. Infrastructure and simulator upgrades are separate from application releases.
 
 ## Operations
 
@@ -92,4 +94,4 @@ The eight regional alarms use two of three one-minute periods. Missing samples a
 
 Capture the VPC resource map, security group rules, HTTPS listener, CloudFront origins, WAF mode, blanked secret metadata, ECS task networking, CloudWatch alarms and SNS topic. Omit credentials, account identifiers, distribution URLs, public addresses and personal data. Label the region and observed state. Keep v1 and v2 evidence separate.
 
-Export any required logs. Verify the AWS identity, state key, project prefix and the exact contents of both buckets and repositories before emptying dedicated lab data, including S3 object versions and delete markers. Nonempty buckets and repositories resist removal. Review `terraform plan -destroy -var-file=dev.tfvars` and run `terraform destroy -var-file=dev.tfvars` only for that disposable environment. Check Terraform state and AWS inventories for remaining NAT gateways, EIPs, load balancers, distributions, databases and log groups. Secrets have a seven-day recovery window. The database is configured to skip the final snapshot, so back up any data you need first.
+Export any required logs. Verify the AWS identity, state key, project prefix and the exact contents of both buckets and repositories before emptying dedicated lab data, including S3 object versions and delete markers. Nonempty buckets and repositories resist removal. Review `terraform plan -destroy -var-file=dev.tfvars` and run `terraform destroy -var-file=dev.tfvars` only for that disposable environment. Check Terraform state and AWS inventories for remaining NAT gateways, EIPs, load balancers, distributions, databases and log groups. Secrets have a seven-day recovery window. The disposable single-AZ profile skips the final snapshot. Keep independent backups. With database_ha enabled the database has deletion protection and requests a final snapshot.

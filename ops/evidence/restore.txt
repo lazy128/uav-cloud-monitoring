@@ -1,0 +1,5 @@
+CREATE EXTENSION
+t
+t
+27564|5|2027-01-01 16:11:44.58504+00
+Isolated restore verified

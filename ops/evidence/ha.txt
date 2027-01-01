@@ -1,0 +1,23 @@
+Container uav-disposable-primary-1 Stopping
+ Container uav-disposable-primary-1 Stopped
+42
+43
+PostgreSQL replication, fenced primary, standby promotion and write verified
+Cluster status: #{running_nodes => ['emqx@broker1.lab','emqx@broker2.lab'],
+                  stopped_nodes => []}
+MQTT QoS1 broker1 -> broker2 received
+MQTT QoS1 router -> broker2 received
+ Container uav-disposable-broker1-1 Stopping
+ Container uav-disposable-broker1-1 Stopped
+MQTT QoS1 router -> broker2 received
+MQTT service reachable through the same endpoint after stopping broker1
+ Container uav-disposable-router-1 Stopping
+ Container uav-disposable-primary-1 Stopping
+ Container uav-disposable-standby-1 Stopping
+ Container uav-disposable-primary-1 Stopped
+ Container uav-disposable-standby-1 Stopped
+ Container uav-disposable-router-1 Stopped
+ Container uav-disposable-broker1-1 Stopping
+ Container uav-disposable-broker2-1 Stopping
+ Container uav-disposable-broker1-1 Stopped
+ Container uav-disposable-broker2-1 Stopped

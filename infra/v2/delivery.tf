@@ -28,8 +28,8 @@ resource "aws_iam_role_policy" "release" {
     { Effect = "Allow", Action = ["ecs:DescribeServices", "ecs:UpdateService"], Resource = [aws_ecs_service.api.id, aws_ecs_service.worker.id] },
     { Effect = "Allow", Action = "iam:PassRole", Resource = [aws_iam_role.ecs_backend_task.arn, aws_iam_role.ecs_task_execution.arn], Condition = { StringEquals = { "iam:PassedToService" = "ecs-tasks.amazonaws.com" } } },
     { Effect = "Allow", Action = "s3:ListBucket", Resource = aws_s3_bucket.frontend.arn },
-    { Effect = "Allow", Action = "s3:PutObject", Resource = "${aws_s3_bucket.frontend.arn}/*" },
-    { Effect = "Allow", Action = "cloudfront:CreateInvalidation", Resource = aws_cloudfront_distribution.main.arn }
+    { Effect = "Allow", Action = ["s3:PutObject", "s3:GetObject"], Resource = "${aws_s3_bucket.frontend.arn}/*" },
+    { Effect = "Allow", Action = ["cloudfront:CreateInvalidation", "cloudfront:GetDistribution", "cloudfront:GetInvalidation"], Resource = aws_cloudfront_distribution.main.arn }
   ] })
 }
 output "release_role" { value = one(aws_iam_role.release[*].arn) }

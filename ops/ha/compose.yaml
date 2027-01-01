@@ -1,0 +1,48 @@
+x-broker: &broker
+  image: emqx/emqx:5.8.0
+  environment: &cluster
+    EMQX_NODE__COOKIE: ${LAB_SECRET:?}
+    EMQX_CLUSTER__DISCOVERY_STRATEGY: static
+    EMQX_CLUSTER__STATIC__SEEDS: "[emqx@broker1.lab,emqx@broker2.lab]"
+    ERL_FLAGS: "+S 2:2"
+services:
+  broker1:
+    <<: *broker
+    hostname: broker1.lab
+    networks:
+      default:
+        aliases: [broker1.lab]
+    environment:
+      <<: *cluster
+      EMQX_NODE__NAME: emqx@broker1.lab
+  broker2:
+    <<: *broker
+    hostname: broker2.lab
+    networks:
+      default:
+        aliases: [broker2.lab]
+    environment:
+      <<: *cluster
+      EMQX_NODE__NAME: emqx@broker2.lab
+  router:
+    image: haproxy:3.0-alpine
+    volumes: ["./haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro"]
+    depends_on: [broker1, broker2]
+  probe:
+    image: ${PROBE_IMAGE:-uav-cloud-monitoring-backend:latest}
+    volumes: ["./probe.py:/probe.py:ro"]
+    entrypoint: [python, /probe.py]
+    profiles: [test]
+  primary:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: ${LAB_SECRET:?}
+  standby:
+    image: postgres:16-alpine
+    user: postgres
+    environment:
+      PGPASSWORD: ${LAB_SECRET:?}
+    command: ["sh", "-ec", "chmod 700 /var/lib/postgresql/data && pg_basebackup -h primary -U replica -D /var/lib/postgresql/data -X stream -R && exec postgres"]
+networks:
+  default:
+    internal: true

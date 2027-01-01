@@ -1,0 +1,20 @@
+Single AZ / 730 h
+Fargate                 43.22
+EC2 t3.small            19.27
+RDS t4g.micro           18.25
+RDS gp3 20GB             2.76
+Redis t4g.micro         17.52
+ALB                     18.40
+NAT gateway             43.07
+3 public IPv4           10.95
+Partial estimate USD   173.43
+RDS Multi-AZ / 730 h
+Fargate                 43.22
+EC2 t3.small            19.27
+RDS t4g.micro           37.23
+RDS gp3 20GB             5.52
+Redis t4g.micro         17.52
+ALB                     18.40
+NAT gateway             43.07
+3 public IPv4           10.95
+Partial estimate USD   195.17

@@ -1,0 +1,5 @@
+apiVersion: v2
+name: uav
+version: 0.1.0
+description: UAV application tier with external MQTT, Redis and object storage
+type: application

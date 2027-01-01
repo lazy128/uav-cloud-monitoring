@@ -1,0 +1,108 @@
+{{- range $name, $port := dict "backend" 8000 "frontend" 8501 }}
+{{- $api := eq $name "backend" }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $name }}
+spec:
+  selector: {app: {{ $name }}, instance: {{ $.Release.Name }}}
+  ports:
+    - {name: http, port: {{ $port }}, targetPort: http}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ $name }}
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels: {app: {{ $name }}, instance: {{ $.Release.Name }}}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}
+spec:
+  {{- if not (and $api $.Values.hpa.enabled) }}
+  replicas: {{ $.Values.replicas }}
+  {{- end }}
+  revisionHistoryLimit: 3
+  strategy:
+    rollingUpdate: {maxUnavailable: 0, maxSurge: 1}
+  selector:
+    matchLabels: {app: {{ $name }}, instance: {{ $.Release.Name }}}
+  template:
+    metadata:
+      labels: {app: {{ $name }}, instance: {{ $.Release.Name }}}
+    spec:
+      enableServiceLinks: false
+      automountServiceAccountToken: false
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels: {app: {{ $name }}, instance: {{ $.Release.Name }}}
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: {{ ternary 10001 101 $api }}
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: {{ $name }}
+          image: {{ index $.Values.images $name | quote }}
+          imagePullPolicy: {{ $.Values.pullPolicy }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+          ports:
+            - {name: http, containerPort: {{ $port }}}
+          resources:
+            requests: {cpu: 100m, memory: 96Mi}
+            limits: {cpu: "1", memory: 512Mi}
+          readinessProbe:
+            httpGet: {path: {{ ternary "/health/ready" "/healthz" $api }}, port: http}
+            timeoutSeconds: 3
+            periodSeconds: 3
+          livenessProbe:
+            httpGet: {path: {{ ternary "/health/live" "/healthz" $api }}, port: http}
+            initialDelaySeconds: 20
+            timeoutSeconds: 3
+          env:
+            {{- if $api }}
+            - {name: BACKEND_MODE, value: all}
+            - {name: COORDINATOR_ENABLED, value: "false"}
+            - {name: REQUIRE_OPERATOR, value: "true"}
+            - {name: MQTT_BROKER_HOST, value: {{ $.Values.mqttHost | quote }}}
+            - {name: REDIS_HOST, value: {{ $.Values.redisHost | quote }}}
+            - {name: S3_ENDPOINT_URL, value: {{ $.Values.s3Endpoint | quote }}}
+            - {name: S3_ACCESS_KEY, value: {{ $.Values.s3AccessKey | quote }}}
+            - {name: TIMESCALEDB_ENABLED, value: {{ $.Values.database | quote }}}
+            {{- $keys := dict "REDIS_PASSWORD" "redis" "OPERATOR_TOKEN" "operator" "S3_SECRET_KEY" "storage" }}
+            {{- if $.Values.database }}{{ $_ := set $keys "DATABASE_URL" "database" }}{{ end }}
+            {{- if $.Values.scopedRoles }}{{ $_ := set $keys "PILOT_TOKEN" "pilot" }}{{ $_ := set $keys "ARCHIVIST_TOKEN" "archivist" }}{{ end }}
+            {{- range $key, $field := $keys }}
+            - name: {{ $key }}
+              valueFrom:
+                secretKeyRef: {name: {{ $.Values.runtimeSecret }}, key: {{ $field }}}
+            {{- end }}
+            {{- else }}
+            - {name: BACKEND_API_URL, value: "http://backend:8000"}
+            {{- end }}
+{{ end }}
+{{ if .Values.hpa.enabled }}
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: backend
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: backend}
+  minReplicas: {{ .Values.replicas }}
+  maxReplicas: {{ .Values.hpa.max }}
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: {type: Utilization, averageUtilization: {{ .Values.hpa.target }}}
+{{ end }}

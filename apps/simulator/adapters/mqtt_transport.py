@@ -50,7 +50,10 @@ class MQTTTransport:
 
         # 2. Cấu hình TLS (One-way SSL)
         if self.use_tls:
-            if self.insecure_tls:
+            ca_cert = os.getenv("MQTT_CA_CERT_PATH")
+            if ca_cert:
+                self.client.tls_set(ca_certs=ca_cert, cert_reqs=ssl.CERT_REQUIRED)
+            elif self.insecure_tls:
                 self.client.tls_set(cert_reqs=ssl.CERT_NONE)
                 self.client.tls_insecure_set(True)
             else:
@@ -136,4 +139,3 @@ class MQTTTransport:
 # ==============================================================================
 # 2. UAV AGENT (Điều phối: Ghép FlightModel + Transport)
 # ==============================================================================
-

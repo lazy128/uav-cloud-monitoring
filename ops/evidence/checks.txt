@@ -1,0 +1,30 @@
+30 passed, 1 warning in 3.46s
+uav-backend-worker new
+uav-backend-api new
+uav-backend-api api
+uav-backend-worker worker
+Prior revisions restored {'uav-backend-worker': 'worker', 'uav-backend-api': 'api'}
+.uav-backend-worker new
+uav-backend-api api
+uav-backend-worker worker
+Prior revisions restored {'uav-backend-worker': 'worker', 'uav-backend-api': 'api'}
+.uav-backend-worker new
+uav-backend-api new
+.
+----------------------------------------------------------------------
+Ran 3 tests in 0.014s
+
+OK
+
+Terraform mock providers
+tests\network.tftest.hcl... in progress
+  run "network"... pass
+tests\network.tftest.hcl... tearing down
+tests\network.tftest.hcl... pass
+tests\stack.tftest.hcl... in progress
+  run "production_db"... pass
+  run "stack"... pass
+tests\stack.tftest.hcl... tearing down
+tests\stack.tftest.hcl... pass
+
+Success! 3 passed, 0 failed.

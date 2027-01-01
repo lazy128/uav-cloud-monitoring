@@ -1,0 +1,12 @@
+groups:
+  - name: uav
+    rules:
+      - alert: UavUnavailable
+        expr: up{job=~"uav|probe"} == 0 or fleet_oldest_age < 0
+        for: 20s
+      - alert: UavStale
+        expr: fleet_oldest_age > 15 or sum(rate(uav_telemetry_messages_total[1m])) < 1 or absent(uav_telemetry_messages_total)
+        for: 30s
+      - alert: UavDeliveryDrill
+        expr: lab_drill == 1
+        for: 5s

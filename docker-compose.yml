@@ -2,7 +2,6 @@ services:
   # 1. Tiep nhan goi tin GPS thoi gian thuc (MQTT Broker)
   mqtt-broker:
     image: emqx/emqx:5.8.0
-    container_name: uav-mqtt-broker
     ports:
       # Bind vao 127.0.0.1 de dam bao an toan, khong mo cong ra ngoai mang cong cong
       - "127.0.0.1:1883:1883"     # MQTT protocol port
@@ -12,7 +11,6 @@ services:
   # 2. Hot Cache luu toa do tuc thoi (< 5ms)
   redis:
     image: redis:7-alpine
-    container_name: uav-redis
     command: ["redis-server", "--maxmemory", "200mb", "--maxmemory-policy", "volatile-lru", "--save", "", "--appendonly", "no"]
     ports:
       - "127.0.0.1:6379:6379"
@@ -26,7 +24,6 @@ services:
   # 3. Luu tru doi tuong S3 vinh vien tep nhat ky bay (.json/.csv)
   minio:
     image: alpine/minio:RELEASE.2025-10-15T17-29-55Z
-    container_name: uav-minio
     user: "0:0"
     command: server /data --console-address ":9001"
     environment:
@@ -42,13 +39,12 @@ services:
   # 3b. Warm Time-Series Storage (TimescaleDB / PostgreSQL)
   timescaledb:
     image: timescale/timescaledb:2.17.2-pg16
-    container_name: uav-timescaledb
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-uav}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-demo-postgres-password-change-me}
       POSTGRES_DB: ${POSTGRES_DB:-telemetry}
     ports:
-      - "127.0.0.1:5432:5432"
+      - "127.0.0.1:${TIMESCALEDB_HOST_PORT:-15432}:5432"
     volumes:
       - timescaledb_data:/var/lib/postgresql/data
       - ./infra/database/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
@@ -63,7 +59,6 @@ services:
   backend:
     build:
       context: ./apps/backend
-    container_name: uav-backend
     command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
     ports:
       - "127.0.0.1:8000:8000"
@@ -71,6 +66,10 @@ services:
       - ./apps/backend/app:/app/app
     environment:
       BACKEND_MODE: ${BACKEND_MODE:-all}
+      REQUIRE_OPERATOR: ${REQUIRE_OPERATOR:-false}
+      OPERATOR_TOKEN: ${OPERATOR_TOKEN:-}
+      PILOT_TOKEN: ${PILOT_TOKEN:-}
+      ARCHIVIST_TOKEN: ${ARCHIVIST_TOKEN:-}
       MQTT_BROKER_HOST: mqtt-broker
       MQTT_BROKER_PORT: 1883
       MQTT_USERNAME: ${MQTT_USERNAME:-uav-backend}
@@ -103,7 +102,6 @@ services:
   frontend:
     build:
       context: ./apps/frontend
-    container_name: uav-frontend
     ports:
       - "127.0.0.1:8501:8501"
     volumes:
@@ -127,7 +125,6 @@ services:
   simulator:
     build:
       context: ./apps/simulator
-    container_name: uav-simulator
     volumes:
       - ./apps/simulator/main.py:/app/main.py
       - ./apps/simulator/agent.py:/app/agent.py
@@ -145,7 +142,6 @@ services:
   # 7. Giam sat he thong: Thu thap Metrics
   prometheus:
     image: prom/prometheus:v2.52.0
-    container_name: uav-prometheus
     ports:
       - "127.0.0.1:9090:9090"
     volumes:
@@ -157,7 +153,6 @@ services:
   # 8. Giam sat he thong: Truc quan hoa Dashboards
   grafana:
     image: grafana/grafana:10.4.2
-    container_name: uav-grafana
     ports:
       - "127.0.0.1:3001:3000"     # Map ra port 3001 tranh xung dot port 3000 tren may host
     environment:
@@ -165,7 +160,8 @@ services:
       - GF_SECURITY_ADMIN_PASSWORD=${GF_SECURITY_ADMIN_PASSWORD:-demo-grafana-change-me}
       - GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH=/etc/grafana/dashboards/uav-cloud-overview.json
     volumes:
-      - ./infra/monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./infra/monitoring/grafana/provisioning/dashboards:/etc/grafana/provisioning/dashboards:ro
+      - ./infra/monitoring/grafana/provisioning/datasources:/etc/grafana/provisioning/datasources:ro
       - ./infra/monitoring/grafana/dashboards:/etc/grafana/dashboards:ro
       - grafana_data:/var/lib/grafana
     depends_on:

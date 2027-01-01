@@ -71,3 +71,6 @@ infra/v2/backend.tf
 *.auto.tfvars.json
 *.tfvars.json
 *.tfbackend
+*.dump
+*.dump.sha256
+ops/INTERVIEW.md

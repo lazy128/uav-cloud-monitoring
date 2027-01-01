@@ -29,6 +29,8 @@ class Settings(BaseSettings):
     # v2 requires a separate operator credential. Local demos remain read/write.
     REQUIRE_OPERATOR: bool = False
     OPERATOR_TOKEN: str | None = None
+    PILOT_TOKEN: str | None = None
+    ARCHIVIST_TOKEN: str | None = None
 
     # MQTT
     MQTT_BROKER_HOST: str = "mqtt-broker"

@@ -35,7 +35,8 @@ resource "aws_db_instance" "postgres" {
   engine                     = "postgres"
   engine_version             = "16"
   instance_class             = var.rds_instance_class
-  backup_retention_period    = 1
+  backup_retention_period    = var.backup_days
+  multi_az                   = var.database_ha
   auto_minor_version_upgrade = true
   copy_tags_to_snapshot      = true
   allocated_storage          = 20
@@ -47,8 +48,9 @@ resource "aws_db_instance" "postgres" {
   db_subnet_group_name       = aws_db_subnet_group.default.name
   vpc_security_group_ids     = [module.network.sg["postgres"]]
   publicly_accessible        = false
-  skip_final_snapshot        = true
-  deletion_protection        = false
+  skip_final_snapshot        = !var.database_ha
+  final_snapshot_identifier  = var.database_ha ? "${var.project_name}-final-${random_string.bucket_suffix.result}" : null
+  deletion_protection        = var.database_ha
 
   tags = {
     Name = "${var.project_name}-pg"

@@ -20,6 +20,7 @@ jobs:
           cache: pip
       - run: python -m pip install -r requirements.txt pytest httpx
       - run: python -m pytest -q
+      - run: python ../../ops/test_release.py
   frontend:
     runs-on: ubuntu-latest
     defaults:
@@ -138,3 +139,10 @@ jobs:
           if test -x "$RUNNER_TEMP/bin/kind"; then
             "$RUNNER_TEMP/bin/kind" delete cluster --name uav-stage
           fi
+  release:
+    needs: stage
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.UAV_AUTO_DEPLOY == 'true' && vars.UAV_ROLE_ARN != ''
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/deploy-ecs.yml

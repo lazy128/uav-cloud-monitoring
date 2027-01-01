@@ -1,5 +1,7 @@
 # UAV Cloud Monitoring
 
+[Operations lab, measurements, recovery drills and AWS deployment status](ops/README.md) · [Ảnh và ghi chú kiểm thử](https://lazy128.github.io/uav-cloud-notes/#ops-lab)
+
 [Read the illustrated project blog (Vietnamese)](https://lazy128.github.io/uav-cloud-notes/) · [V2 Console screenshots](https://lazy128.github.io/uav-cloud-notes/#lab-v2) · [V1 Console screenshots](https://lazy128.github.io/uav-cloud-notes/#aws-console) · [Benchmark results](experiments/results/README.md)
 
 A team project for the Cloud Computing course at HCMUT. The system tracks simulated UAVs on a live map, coordinates flight commands and replays recorded trajectories. We tested the same workload on single-node K3s and AWS ECS Fargate.

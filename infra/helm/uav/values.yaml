@@ -1,0 +1,17 @@
+# One application release per namespace. Use a pre-existing Secret.
+images:
+  backend: uav-helm-backend:check
+  frontend: uav-helm-frontend:check
+pullPolicy: IfNotPresent
+replicas: 2
+runtimeSecret: runtime
+mqttHost: dependencies
+redisHost: dependencies
+s3Endpoint: http://dependencies:9000
+s3AccessKey: stage-uav
+database: false
+scopedRoles: false
+hpa:
+  enabled: false
+  max: 5
+  target: 60

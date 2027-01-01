@@ -40,7 +40,7 @@ resource "aws_instance" "emqx" {
     openssl req -x509 -newkey rsa:2048 -nodes \
       -keyout /opt/emqx/certs/key.pem \
       -out /opt/emqx/certs/cert.pem \
-      -days 365 \
+      -days 365 -addext "subjectAltName=IP:127.0.0.1" \
       -subj "/CN=emqx-uav-broker"
 
     export AWS_DEFAULT_REGION=${var.aws_region}
@@ -118,11 +118,15 @@ resource "aws_instance" "emqx" {
 
     cat <<SIMENV > /opt/emqx/simulator.env
     AWS_REGION=${var.aws_region}
+    MQTT_BROKER_PORT=8883
+    MQTT_TLS_ENABLED=true
+    MQTT_CA_CERT_PATH=/run/uav-broker.pem
     SIM_IMAGE_URI=${aws_ecr_repository.simulator.repository_url}:${var.image_tag}
     MQTT_PASSWORD=$sim
     SIMENV
 
     chown 1000:1000 /opt/emqx/certs/*.pem /opt/emqx/*.csv /opt/emqx/*.conf
+    chmod 644 /opt/emqx/certs/cert.pem
     chmod 600 /opt/emqx/simulator.env
 
     docker rm -f uav-emqx || true
@@ -139,6 +143,7 @@ resource "aws_instance" "emqx" {
       emqx/emqx:5.8.0
     aws ecr get-login-password | docker login --username AWS --password-stdin ${split("/", aws_ecr_repository.simulator.repository_url)[0]}
     docker run -d --restart unless-stopped --name simulator --network host \
+      -v /opt/emqx/certs/cert.pem:/run/uav-broker.pem:ro \
       --env-file /opt/emqx/simulator.env -e MQTT_BROKER_HOST=127.0.0.1 \
       ${aws_ecr_repository.simulator.repository_url}:${var.image_tag}
     docker logout ${split("/", aws_ecr_repository.simulator.repository_url)[0]}
