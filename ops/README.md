@@ -4,7 +4,7 @@ This extends the original Cloud Computing assignment in the same repository. Run
 
 ## 1 · AWS v2
 
-The earlier ECS benchmark and the small CloudFront/S3 lab tested different paths. The full stack is pending live verification. Use an authorized sandbox only. See [Terraform setup](../infra/v2/README.md) for region, zone, ECR, budget and teardown requirements.
+The earlier ECS benchmark and the small CloudFront/S3 lab tested different paths. The [Sydney deployment](evidence/README.md#aws-live-lab) verified the private-origin path and a manual GitHub Actions release. Use an authorized sandbox only. See [Terraform setup](../infra/v2/README.md) for region, zone, ECR, budget and teardown requirements.
 
 Set EXPECTED_ACCOUNT, PROJECT, ZONE_ID, STATE_BUCKET and AWS_PROFILE in the current shell. Use a delegated Route 53 public zone or unset ZONE_ID and export PRIVATE_ORIGIN=true for an internal ALB via CloudFront VPC origins. Both modes use a private, encrypted, versioned S3 state bucket in Sydney. Keep temporary credentials out of the checkout. Use a unique project prefix. In DNS mode check public delegation with dig. The bootstrap script uses dev capacity and a dedicated state key. Review each plan and both prompts. No public DNS or cloud resources are needed for the local exercises.
 
@@ -24,7 +24,7 @@ Keep the working directory and exact inputs until cleanup. If a step fails after
 
 ## 2 · CD
 
-Create the account GitHub provider and opt in with TF_VAR_github_provider_arn. Protect main and configure the five repository variables shown by terraform output release_variables. Use the manual Release v2 workflow first. Set UAV_AUTO_DEPLOY=true only after the live check passes to allow push-to-main deployment after the existing kind stage. PRs cannot deploy. The runner needs a working previous deployment, including index.html.
+Create the account GitHub provider and opt in with TF_VAR_github_provider_arn. Protect main and configure the five repository variables shown by terraform output release_variables. Run Check v2 on main first. The manual Release v2 workflow verifies that the push run for the exact SHA and its kind staging job passed. Set UAV_AUTO_DEPLOY=true only after the live check passes to allow push-to-main deployment after the existing kind stage. PRs cannot deploy. The runner needs a working previous deployment, including index.html.
 
 The new workflow verifies the current main SHA, exchanges OIDC credentials, publishes the ECR tag, updates worker and API, checks the active task revisions and probes the site before and after uploading the UI. Failed promotion attempts to restore previous service revisions and the previous index. Keep old hashed assets. Non-versioned assets, database migrations and a terminated runner require separate recovery. The offline doubles cover success, a stable-but-wrong task revision and a failed post-publication check.
 

@@ -1,5 +1,11 @@
 # UAV Cloud Monitoring
 
+## AWS v2 · Live lab in Sydney, 2 January 2027
+
+[Dashboard and deployment evidence](https://lazy128.github.io/uav-cloud-notes/#aws-live) · [Raw observations](ops/evidence/README.md#aws-live-lab) · [Push checks](https://github.com/lazy128/uav-cloud-monitoring/actions/runs/53249239967) · [Manual release](https://github.com/lazy128/uav-cloud-monitoring/actions/runs/53249254147)
+
+Five simulated UAVs sent fresh data through EMQX to the Fargate worker. The API read Redis and PostgreSQL behind an internal ALB. CloudFront served the private S3 site and used a VPC origin for the API. The viewer connection used HTTPS. The private hop to the ALB used HTTP. The release used short-lived GitHub OIDC credentials. Both services moved from revision 1 to revision 2. The lab used one task per service and a single-AZ database with one day of backup retention.
+
 [Operations lab, measurements, recovery drills and AWS deployment status](ops/README.md) · [Ảnh và ghi chú kiểm thử](https://lazy128.github.io/uav-cloud-notes/#ops-lab)
 
 [Read the illustrated project blog (Vietnamese)](https://lazy128.github.io/uav-cloud-notes/) · [V2 Console screenshots](https://lazy128.github.io/uav-cloud-notes/#lab-v2) · [V1 Console screenshots](https://lazy128.github.io/uav-cloud-notes/#aws-console) · [Benchmark results](experiments/results/README.md)
@@ -30,7 +36,7 @@ I separated the personal v2 implementation from the team's [original Terraform](
 
 **AWS lab · 27 Dec 2026.** I deployed a [subset of v2](experiments/aws-v2/) and captured [10 Console views](https://lazy128.github.io/uav-cloud-notes/#lab-v2). CloudFront returned the expected file twice (200, cache miss then hit). An unsigned request for the same object in S3 returned 403. Terraform created and removed 72 resources, including individual security group rules.
 
-The lab covered the static origin, network, WAF in Count mode, an ALB without a listener, secret metadata and monitoring configuration. The full CloudFront → ALB → ECS path still needs a live test. The Sydney workload measurements below are from v1.
+The lab covered the static origin, network, WAF in Count mode, an ALB without a listener, secret metadata and monitoring configuration. The separate January deployment above tested the full path via an internal ALB. The Sydney workload measurements below are from v1.
 
 ## V1 · Infrastructure and VM logs
 

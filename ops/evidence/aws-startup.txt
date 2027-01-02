@@ -1,0 +1,10 @@
+2027-01-02T04:30:04Z
+GET /   HTTP 200
+GET /health/ready   HTTP 503
+{
+    "Services": 0,
+    "Tasks": 0
+}
+{
+    "RDS": "configuring-enhanced-monitoring"
+}

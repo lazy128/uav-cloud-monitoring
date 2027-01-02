@@ -1,0 +1,7 @@
+2027-01-02 04:37 UTC ap-southeast-2 uav2-lab
+uav-backend-api  FARGATE  1/1 running
+  Revision 1  COMPLETED  public IP=DISABLED
+  Image tag  b61e19cda76643eb109c9c0080be58fadec4dea2
+uav-backend-worker  FARGATE  1/1 running
+  Revision 1  COMPLETED  public IP=DISABLED
+  Image tag  b61e19cda76643eb109c9c0080be58fadec4dea2

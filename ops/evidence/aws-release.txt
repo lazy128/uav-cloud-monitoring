@@ -1,0 +1,5 @@
+frontend=200 ready=ok advancing=5 history=5 storage=ok invalid_write=401
+uav-backend-worker uav2-lab-backend-worker:2
+uav-backend-api uav2-lab-backend-api:2
+frontend=200 ready=ok advancing=5 history=5 storage=ok invalid_write=401
+frontend=200 ready=ok advancing=5 history=5 storage=ok invalid_write=401

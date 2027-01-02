@@ -1,0 +1,11 @@
+GitHub Actions   Release v2   attempt 2
+Commit           61aeacaac24aeabb726edf5df78057f0d79f9f89
+Result           completed success
+release / deploy   success
+  success  Run aws-actions/configure-aws-credentials@v4
+  success  Run aws-actions/amazon-ecr-login@v2
+  success  Run bash infra/v2/release.sh
+  success  Post Run aws-actions/amazon-ecr-login@v2
+  success  Post Run aws-actions/configure-aws-credentials@v4
+verify   success
+  success  Require the push checks and kind stage for this exact SHA

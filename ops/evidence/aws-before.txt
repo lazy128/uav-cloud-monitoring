@@ -1,0 +1,17 @@
+2027-01-02 04:35 UTC ap-southeast-2 uav2-lab
+CloudFront  Deployed  2 origins
+S3 OAC      True
+VPC origin  True
+WAF linked  True  count rules: 4
+ALB         internal  active  2 AZs
+Targets     /health/ready  healthy
+RDS         postgres 16.16  available  public=False
+Redis       available  TLS=True
+EC2 broker  running  t3.small  public IP=False
+CloudWatch  8 alarms
+uav-backend-api  FARGATE  1/1 running
+  Revision 1  COMPLETED  public IP=DISABLED
+  Image tag  b61e19cda76643eb109c9c0080be58fadec4dea2
+uav-backend-worker  FARGATE  1/1 running
+  Revision 1  IN_PROGRESS  public IP=DISABLED
+  Image tag  b61e19cda76643eb109c9c0080be58fadec4dea2

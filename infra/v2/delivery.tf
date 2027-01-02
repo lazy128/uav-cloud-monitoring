@@ -14,7 +14,7 @@ resource "aws_iam_role" "release" {
       Action    = "sts:AssumeRoleWithWebIdentity"
       Condition = { StringEquals = {
         "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
-        "token.actions.githubusercontent.com:sub" = "repo:lazy128/uav-cloud-monitoring:ref:refs/heads/main"
+        "token.actions.githubusercontent.com:sub" = "repo:lazy128@218380168/uav-cloud-monitoring@1509778203:ref:refs/heads/main"
       } }
     }]
   })
