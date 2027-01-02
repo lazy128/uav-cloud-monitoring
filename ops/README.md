@@ -6,7 +6,7 @@ This extends the original Cloud Computing assignment in the same repository. Run
 
 The earlier ECS benchmark and the small CloudFront/S3 lab tested different paths. The full stack is pending live verification. Use an authorized sandbox only. See [Terraform setup](../infra/v2/README.md) for region, zone, ECR, budget and teardown requirements.
 
-Set EXPECTED_ACCOUNT, PROJECT, ZONE_ID, STATE_BUCKET and AWS_PROFILE in the current shell. Use a delegated Route 53 public zone and a private, encrypted, versioned S3 state bucket in Sydney. Keep temporary credentials out of the checkout. Use a unique project prefix. Check public delegation with dig. The bootstrap script uses dev capacity and a dedicated state key. Review each plan and both prompts. No public DNS or cloud resources are needed for the local exercises.
+Set EXPECTED_ACCOUNT, PROJECT, ZONE_ID, STATE_BUCKET and AWS_PROFILE in the current shell. Use a delegated Route 53 public zone or unset ZONE_ID and export PRIVATE_ORIGIN=true for an internal ALB via CloudFront VPC origins. Both modes use a private, encrypted, versioned S3 state bucket in Sydney. Keep temporary credentials out of the checkout. Use a unique project prefix. In DNS mode check public delegation with dig. The bootstrap script uses dev capacity and a dedicated state key. Review each plan and both prompts. No public DNS or cloud resources are needed for the local exercises.
 
 ~~~bash
 bash ops/aws-preflight.sh
@@ -15,6 +15,7 @@ bash ops/aws-bootstrap.sh
 # For later checks, set BOOTSTRAP_DIR to the printed Terraform directory first
 export DISTRIBUTION=$(terraform -chdir="$BOOTSTRAP_DIR" output -raw cloudfront_distribution_id)
 bash ops/aws-verify.sh
+python3 ops/aws-observe.py
 ~~~
 
 For the last command, read DISTRIBUTION from the initialized **bootstrap working directory** printed by the script, or set it from the release_variables output. Do not use another environment's state. The verifier checks CDN deployment, unsigned S3 denial, healthy targets, stable services, web HTML, readiness, fresh fleet, history, storage and 401. It never sends a valid flight command. The simulator uses a pinned local broker certificate on port 8883. The private application-to-broker link still uses TCP 1883.

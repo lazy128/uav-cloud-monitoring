@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Initial deployment only, in a NEW isolated state. Terraform prompts at both applies.
 set -euo pipefail
-: "${PROJECT:?}" "${EXPECTED_ACCOUNT:?}" "${ZONE_ID:?}" "${STATE_BUCKET:?}"
+: "${PROJECT:?}" "${EXPECTED_ACCOUNT:?}" "${STATE_BUCKET:?}"
 [[ "$PROJECT" =~ ^[a-z][a-z0-9-]{1,18}[a-z0-9]$ ]]
 export AWS_REGION=ap-southeast-2 AWS_DEFAULT_REGION=ap-southeast-2
 test -t 0 || { echo 'Run interactively to review each Terraform plan'; exit 1; }
@@ -14,7 +14,13 @@ umask 077
 git archive "$tag" infra/v2 | tar -x -C "$dir"
 cd "$dir/infra/v2"
 unset TF_DATA_DIR TF_WORKSPACE TF_CLI_ARGS TF_CLI_ARGS_apply
-export TF_VAR_project_name="$PROJECT" TF_VAR_zone_id="$ZONE_ID" TF_VAR_image_tag="$tag"
+export TF_VAR_project_name="$PROJECT" TF_VAR_image_tag="$tag"
+if [[ "${PRIVATE_ORIGIN:-false}" == true ]]; then
+  unset TF_VAR_zone_id
+  printf 'zone_id = null\n' > origin.auto.tfvars
+else
+  export TF_VAR_zone_id="${ZONE_ID:?}"
+fi
 cat > backend.tf <<'HCL'
 terraform {
   backend "s3" {

@@ -34,7 +34,7 @@ resource "aws_cloudfront_distribution" "main" {
 
   # Origin 2: Backend API ALB (protected by X-Origin-Verify secret header)
   origin {
-    domain_name = aws_route53_record.origin.fqdn
+    domain_name = local.private_origin ? aws_lb.api.dns_name : aws_route53_record.origin[0].fqdn
     origin_id   = "alb-backend-api"
 
     custom_header {
@@ -42,11 +42,20 @@ resource "aws_cloudfront_distribution" "main" {
       value = random_password.origin_verify.result
     }
 
-    custom_origin_config {
-      http_port              = 80
-      https_port             = 443
-      origin_protocol_policy = "https-only"
-      origin_ssl_protocols   = ["TLSv1.2"]
+    dynamic "vpc_origin_config" {
+      for_each = aws_cloudfront_vpc_origin.api
+      content {
+        vpc_origin_id = vpc_origin_config.value.id
+      }
+    }
+    dynamic "custom_origin_config" {
+      for_each = local.private_origin ? [] : [1]
+      content {
+        http_port              = 80
+        https_port             = 443
+        origin_protocol_policy = "https-only"
+        origin_ssl_protocols   = ["TLSv1.2"]
+      }
     }
   }
 

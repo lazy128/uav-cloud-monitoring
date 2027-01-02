@@ -24,7 +24,7 @@ resource "aws_iam_role_policy" "release" {
   role  = aws_iam_role.release[0].id
   policy = jsonencode({ Version = "2012-10-17", Statement = [
     { Effect = "Allow", Action = ["ecr:GetAuthorizationToken", "ecs:DescribeTaskDefinition", "ecs:RegisterTaskDefinition"], Resource = "*" },
-    { Effect = "Allow", Action = ["ecr:BatchCheckLayerAvailability", "ecr:CompleteLayerUpload", "ecr:InitiateLayerUpload", "ecr:UploadLayerPart", "ecr:PutImage", "ecr:DescribeImages"], Resource = aws_ecr_repository.backend.arn },
+    { Effect = "Allow", Action = ["ecr:BatchCheckLayerAvailability", "ecr:CompleteLayerUpload", "ecr:InitiateLayerUpload", "ecr:UploadLayerPart", "ecr:PutImage", "ecr:DescribeImages", "ecr:BatchGetImage"], Resource = aws_ecr_repository.backend.arn },
     { Effect = "Allow", Action = ["ecs:DescribeServices", "ecs:UpdateService"], Resource = [aws_ecs_service.api.id, aws_ecs_service.worker.id] },
     { Effect = "Allow", Action = "iam:PassRole", Resource = [aws_iam_role.ecs_backend_task.arn, aws_iam_role.ecs_task_execution.arn], Condition = { StringEquals = { "iam:PassedToService" = "ecs-tasks.amazonaws.com" } } },
     { Effect = "Allow", Action = "s3:ListBucket", Resource = aws_s3_bucket.frontend.arn },

@@ -82,13 +82,17 @@ resource "aws_security_group" "tier" {
   vpc_id      = aws_vpc.main.id
   tags        = { Name = "${var.name}-${each.key}" }
 }
+variable "private_origin" {
+  type    = bool
+  default = false
+}
 resource "aws_vpc_security_group_ingress_rule" "cdn" {
   security_group_id = aws_security_group.tier["alb"].id
   prefix_list_id    = data.aws_ec2_managed_prefix_list.cdn.id
   ip_protocol       = "tcp"
-  from_port         = 443
-  to_port           = 443
-  description       = "CloudFront origin HTTPS"
+  from_port         = var.private_origin ? 80 : 443
+  to_port           = var.private_origin ? 80 : 443
+  description       = "CloudFront origin only"
 }
 locals {
   # Each declared connection produces a matching rule at both ends.

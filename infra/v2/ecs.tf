@@ -28,10 +28,10 @@ locals {
 resource "aws_lb" "api" {
   name                       = "${var.project_name}-alb"
   drop_invalid_header_fields = true
-  internal                   = false
+  internal                   = local.private_origin
   load_balancer_type         = "application"
   security_groups            = [module.network.sg["alb"]]
-  subnets                    = module.network.public
+  subnets                    = local.private_origin ? module.network.app : module.network.public
 
   tags = {
     Name = "${var.project_name}-api-alb"
@@ -39,11 +39,12 @@ resource "aws_lb" "api" {
 }
 
 resource "aws_lb_target_group" "api" {
-  name        = "${var.project_name}-tg"
-  port        = 8000
-  protocol    = "HTTP"
-  vpc_id      = module.network.id
-  target_type = "ip"
+  name                 = "${var.project_name}-tg"
+  port                 = 8000
+  protocol             = "HTTP"
+  vpc_id               = module.network.id
+  target_type          = "ip"
+  deregistration_delay = local.private_origin ? 30 : 300
 
   health_check {
     path                = "/health/ready"
@@ -57,10 +58,10 @@ resource "aws_lb_target_group" "api" {
 
 resource "aws_lb_listener" "https" {
   load_balancer_arn = aws_lb.api.arn
-  port              = 443
-  protocol          = "HTTPS"
-  ssl_policy        = "ELBSecurityPolicy-TLS13-1-2-2021-06"
-  certificate_arn   = aws_acm_certificate_validation.origin.certificate_arn
+  port              = local.private_origin ? 80 : 443
+  protocol          = local.private_origin ? "HTTP" : "HTTPS"
+  ssl_policy        = local.private_origin ? null : "ELBSecurityPolicy-TLS13-1-2-2021-06"
+  certificate_arn   = local.private_origin ? null : aws_acm_certificate_validation.origin[0].certificate_arn
 
   # Reject any direct request not carrying CloudFront X-Origin-Verify secret header
   default_action {

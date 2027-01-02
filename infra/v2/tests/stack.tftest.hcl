@@ -10,6 +10,17 @@ mock_provider "aws" {
 }
 mock_provider "aws" { alias = "global" }
 mock_provider "random" {}
+run "private_origin" {
+  command = plan
+  variables {
+    zone_id   = null
+    image_tag = "test"
+  }
+  assert {
+    condition     = aws_lb.api.internal && aws_lb_listener.https.port == 80 && length(aws_route53_record.origin) == 0 && length(aws_acm_certificate.origin) == 0 && length(aws_cloudfront_vpc_origin.api) == 1 && aws_lb_listener.https.default_action[0].fixed_response[0].status_code == "403"
+    error_message = "The domain-free mode must use an internal, guarded ALB without DNS records."
+  }
+}
 run "production_db" {
   command = plan
   variables {

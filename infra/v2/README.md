@@ -6,7 +6,11 @@
 
 V2 is a personal extension of the team lab. V1 measurements live in [experiments](../../experiments/results/). The diagrams use [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/). This directory is a separate Terraform root. Never point it at the v1 state.
 
-For a smaller, domain-free deployment, see the [isolated AWS lab](../../experiments/aws-v2/) and [Console screenshots](https://lazy128.github.io/uav-cloud-notes/#lab-v2). Its CloudFront distribution serves one private S3 object. The two-origin architecture above requires the full deployment.
+For a smaller, domain-free deployment, see the [isolated AWS lab](../../experiments/aws-v2/) and [Console screenshots](https://lazy128.github.io/uav-cloud-notes/#lab-v2). Its CloudFront distribution serves one private S3 object. The two-origin stack supports a public HTTPS origin with Route 53 and ACM as drawn, or a private origin without a registered domain.
+
+### Private lab origin
+
+For a fresh lab set `zone_id = null` in the tfvars file. When using the operations scripts set `PRIVATE_ORIGIN=true` and leave ZONE_ID unset. The viewer still uses HTTPS on the default CloudFront domain. CloudFront uses a [VPC origin](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-vpc-origins.html) to reach an **internal** ALB in the application subnets on HTTP port 80. This private hop has no TLS. Keep the CloudFront prefix-list restriction and origin header check in place. The listener denies requests by default. No public DNS record or ACM certificate is created. Use this option only for synthetic data. For a disposable lab with Free Tier limits set `backup_days = 1` in the lab tfvars. Use a longer retention period for production and check plan eligibility first. Changing modes can replace the load balancer. Use separate state for separate deployments.
 
 ## What can reach what?
 
@@ -38,9 +42,9 @@ The tests mock AWS and random providers. The root test checks private workloads,
 
 ## Prepare an isolated deployment
 
-1. Use a dedicated AWS account or sandbox, an existing delegated public Route 53 zone and a private, encrypted, versioned state bucket. Use temporary credentials. The default workload region is Sydney. WAF for CloudFront runs in us-east-1.
+1. Use a dedicated AWS account or sandbox, a delegated public zone or the private lab mode and a private, encrypted, versioned state bucket. Use temporary credentials. The default workload region is Sydney. WAF for CloudFront runs in us-east-1.
 2. Copy `backend.tf.example` to `backend.tf`. Set the bucket and a unique key for each environment. S3 locking is enabled. Keep access restricted because Terraform state contains database credentials, tokens and the origin header. Use separate working directories for dev and prod. The prod example enables Multi-AZ, deletion protection, a final snapshot and 14 days of automated backups.
-3. Copy `dev.tfvars.example` to `dev.tfvars`. Set a unique project name, zone ID and immutable image tag. The DNS name is `<project>-origin.<zone>`. Use a fresh prefix to avoid conflicting DNS records.
+3. Copy `dev.tfvars.example` to `dev.tfvars`. Set a unique project name, zone ID (null for the private lab) and immutable image tag. The DNS name is `<project>-origin.<zone>`. Use a fresh prefix to avoid conflicting DNS records.
 4. Review regional pricing for NAT, public IPv4, ALB, Fargate, EC2, RDS, Redis, WAF, logs, secrets and data transfer. The optional budget uses the activated Project cost tag and an email recipient. It sends an alert at 80% and cannot stop charges. Keep both email and budget unset unless the recipient has agreed.
 
 ### First deployment

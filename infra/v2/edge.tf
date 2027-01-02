@@ -15,27 +15,35 @@ variable "waf_enforce" {
 }
 variable "zone_id" {
   type        = string
-  description = "Existing public Route 53 zone owned by the operator"
+  description = "Public Route 53 zone ID, or explicit null for a private CloudFront VPC origin"
 }
-data "aws_route53_zone" "origin" { zone_id = var.zone_id }
-locals { origin = "${var.project_name}-origin.${trimsuffix(data.aws_route53_zone.origin.name, ".")}" }
+locals { private_origin = var.zone_id == null }
+data "aws_route53_zone" "origin" {
+  count   = local.private_origin ? 0 : 1
+  zone_id = var.zone_id
+}
+locals { origin = local.private_origin ? null : "${var.project_name}-origin.${trimsuffix(data.aws_route53_zone.origin[0].name, ".")}" }
 resource "aws_acm_certificate" "origin" {
+  count             = local.private_origin ? 0 : 1
   domain_name       = local.origin
   validation_method = "DNS"
   lifecycle { create_before_destroy = true }
 }
 resource "aws_route53_record" "validation" {
+  count   = local.private_origin ? 0 : 1
   zone_id = var.zone_id
-  name    = one(aws_acm_certificate.origin.domain_validation_options).resource_record_name
-  type    = one(aws_acm_certificate.origin.domain_validation_options).resource_record_type
-  records = [one(aws_acm_certificate.origin.domain_validation_options).resource_record_value]
+  name    = one(aws_acm_certificate.origin[0].domain_validation_options).resource_record_name
+  type    = one(aws_acm_certificate.origin[0].domain_validation_options).resource_record_type
+  records = [one(aws_acm_certificate.origin[0].domain_validation_options).resource_record_value]
   ttl     = 60
 }
 resource "aws_acm_certificate_validation" "origin" {
-  certificate_arn         = aws_acm_certificate.origin.arn
-  validation_record_fqdns = [aws_route53_record.validation.fqdn]
+  count                   = local.private_origin ? 0 : 1
+  certificate_arn         = aws_acm_certificate.origin[0].arn
+  validation_record_fqdns = [aws_route53_record.validation[0].fqdn]
 }
 resource "aws_route53_record" "origin" {
+  count   = local.private_origin ? 0 : 1
   zone_id = var.zone_id
   name    = local.origin
   type    = "A"

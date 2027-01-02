@@ -46,7 +46,7 @@ def promote():
         run("aws", "ecs", "wait", "services-stable", "--cluster", cluster, "--services", service)
         if current(service) != arn:
             raise RuntimeError("Stable on a different revision: " + service)
-        print(service, arn, flush=True)
+        print(service, arn.split("/")[-1], flush=True)
 
     def invalidate():
         item = aws("cloudfront", "create-invalidation", "--distribution-id", distribution,
