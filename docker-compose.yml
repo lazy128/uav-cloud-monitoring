@@ -11,7 +11,9 @@ services:
   # 2. Hot Cache luu toa do tuc thoi (< 5ms)
   redis:
     image: redis:7-alpine
-    command: ["redis-server", "--maxmemory", "200mb", "--maxmemory-policy", "volatile-lru", "--save", "", "--appendonly", "no"]
+    command: ["redis-server", "--maxmemory", "200mb", "--maxmemory-policy", "volatile-lru", "--save", "", "--appendonly", "yes", "--appendfsync", "everysec"]
+    volumes:
+      - redis_data:/data
     ports:
       - "127.0.0.1:6379:6379"
     healthcheck:
@@ -89,6 +91,7 @@ services:
       S3_BUCKET: ${S3_BUCKET:-uav-flight-logs}
       S3_REGION: ${S3_REGION:-us-east-1}
       S3_AUTO_CREATE_BUCKET: ${S3_AUTO_CREATE_BUCKET:-true}
+      TIMESCALE_QUEUE_MAXSIZE: ${TIMESCALE_QUEUE_MAXSIZE:-10000}
       TIMESCALEDB_ENABLED: ${TIMESCALEDB_ENABLED:-true}
       DATABASE_URL: ${DATABASE_URL:-postgresql://uav:demo-postgres-password-change-me@timescaledb:5432/telemetry}
     depends_on:
@@ -169,6 +172,7 @@ services:
     restart: unless-stopped
 
 volumes:
+  redis_data:
   minio_data:
   timescaledb_data:
   grafana_data:

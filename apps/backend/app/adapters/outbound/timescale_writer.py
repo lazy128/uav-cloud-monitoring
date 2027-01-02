@@ -109,16 +109,20 @@ class TimescaleBatchWriter:
                 or (batch and (now - last_flush >= self._flush_interval or self._stop_event.is_set()))
             )
             if should_flush:
-                self._flush_batch(batch)
+                delay = 0.25
+                while not self._flush_batch(batch):
+                    if self._stop_event.wait(delay):
+                        return
+                    delay = min(8, delay * 2)
                 batch = []
                 last_flush = time.monotonic()
 
         if batch:
             self._flush_batch(batch)
 
-    def _flush_batch(self, batch: list[tuple[Any, ...]]) -> None:
+    def _flush_batch(self, batch: list[tuple[Any, ...]]) -> bool:
         if not batch:
-            return
+            return True
         started = time.perf_counter()
         try:
             with self._repo.get_pool().connection() as conn:
@@ -130,6 +134,8 @@ class TimescaleBatchWriter:
             self.written_count += len(batch)
             self._metrics.observe_batch_write(time.perf_counter() - started, len(batch))
             self._metrics.set_queue_size(self._queue.qsize())
+            return True
         except Exception as exc:
             self._metrics.inc_batch_flush_error()
             logger.error("Failed to flush %d telemetry rows to TimescaleDB: %s", len(batch), exc)
+            return False

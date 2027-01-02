@@ -11,6 +11,7 @@ from .adapters.outbound.redis_store import RedisStateStore
 from .adapters.outbound.s3_storage import S3Storage
 from .adapters.outbound.timescale_repo import TimescaleRepository
 from .adapters.outbound.timescale_writer import TimescaleBatchWriter
+from .adapters.outbound.stream_writer import StreamWriter
 from .application.archive_service import ArchiveService
 from .application.collision_guard import CollisionGuardService
 from .application.fleet_service import FleetService
@@ -58,6 +59,15 @@ class ApiContainer:
         self.state_store.close()
 
 
+def _writer(repo, metrics, store, cfg):
+    return StreamWriter(
+        repo, metrics, client=store.client,
+        max_queue_size=cfg.TIMESCALE_QUEUE_MAXSIZE,
+        batch_size=cfg.TIMESCALE_BATCH_SIZE,
+        flush_interval=cfg.TIMESCALE_FLUSH_INTERVAL_SEC,
+    )
+
+
 def build_api_container(cfg: Settings = settings) -> ApiContainer:
     state_store = RedisStateStore(cfg.effective_redis_url)
     storage = S3Storage()
@@ -76,7 +86,7 @@ def build_api_container(cfg: Settings = settings) -> ApiContainer:
 
     if cfg.BACKEND_MODE == "all":
         if ts_repo is not None:
-            ts_writer = TimescaleBatchWriter(ts_repo, metrics)
+            ts_writer = _writer(ts_repo, metrics, state_store, cfg)
         telemetry_service = TelemetryService(
             state_store=state_store,
             metrics=metrics,
@@ -168,7 +178,7 @@ def build_worker_container(cfg: Settings = settings) -> WorkerContainer:
             ts_repo.ensure_schema()
         except Exception:
             logger.warning("Failed to auto-initialize TimescaleDB/PostgreSQL schema during Worker boot.", exc_info=True)
-    ts_writer = TimescaleBatchWriter(ts_repo, metrics) if ts_repo is not None else None
+    ts_writer = _writer(ts_repo, metrics, state_store, cfg) if ts_repo is not None else None
 
     telemetry_service = TelemetryService(
         state_store=state_store,

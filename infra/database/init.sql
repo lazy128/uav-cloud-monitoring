@@ -28,5 +28,9 @@ EXCEPTION
 END
 $$;
 
+ALTER TABLE uav_telemetry ADD COLUMN IF NOT EXISTS event_key TEXT;
+CREATE UNIQUE INDEX IF NOT EXISTS uav_event_key_time
+    ON uav_telemetry (event_key, time);
+
 CREATE INDEX IF NOT EXISTS idx_uav_telemetry_uav_time
     ON uav_telemetry (uav_id, time DESC);

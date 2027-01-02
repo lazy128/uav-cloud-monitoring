@@ -1,5 +1,16 @@
 # UAV Cloud Monitoring
 
+### Khôi phục telemetry khi PostgreSQL gián đoạn
+
+[Log kiểm thử](ops/evidence/replay.txt) · [Mã bài thực hành](ops/replay_test.py) · [Ảnh và phân tích](https://lazy128.github.io/uav-cloud-notes/#replay)
+
+Chạy `python3 ops/replay_test.py` tại thư mục gốc trên Docker Compose local, dùng cổng trống và biến mặc định. Script dùng project ngẫu nhiên, dừng DB, gửi 600 mẫu, buộc backend dừng và tạo lại Redis với volume cũ. Sau phục hồi, script gửi lại cùng dữ liệu, kiểm tra ID thiếu và trùng rồi dọn cả volume riêng. Các số benchmark tháng 12 được đo với writer cũ.
+
+- Cần Redis 6.2+ có Streams, XAUTOCLAIM, Lua và giao dịch. API all-in-one và worker phải cùng trỏ tới Redis dành riêng cho một môi trường. Compose bật AOF everysec. Kiểm tra chính sách eviction, lưu bền và dung lượng trước khi triển khai nơi khác. Không dùng FLUSHDB hoặc xóa volume nếu còn backlog.
+- Với DB hiện hữu, sao lưu và dành cửa sổ bảo trì cho ALTER TABLE và CREATE UNIQUE INDEX ở cuối [init.sql](infra/database/init.sql). Áp dụng trước khi đổi worker nếu tắt auto-init. Cần quyền tạo bảng tạm. Dữ liệu lịch sử giữ event_key NULL. Chống trùng chỉ áp dụng cho bản tin mới có cùng nội dung chuẩn hóa và thời gian.
+- Theo dõi `XLEN uav:telemetry:outbox:v1` và `XPENDING uav:telemetry:outbox:v1 postgres`. Mặc định 10.000 bản tin chung cho mọi worker. Khi đạt ngưỡng, lô chờ được giữ và mẫu mới bị từ chối. Đặt TIMESCALE_QUEUE_MAXSIZE đồng nhất và điều chỉnh ngưỡng trong [rules.yml](ops/rules.yml). Kiểm tra log, quyền Redis và schema DB nếu hàng đợi không giảm. Lỗi ghi kéo dài cần xử lý nguyên nhân. Chưa có cơ chế cách ly bản tin lỗi vĩnh viễn.
+
+
 ## AWS v2 · Live lab in Sydney, 2 January 2027
 
 [Dashboard and deployment evidence](https://lazy128.github.io/uav-cloud-notes/#aws-live) · [Raw observations](ops/evidence/README.md#aws-live-lab) · [Push checks](https://github.com/lazy128/uav-cloud-monitoring/actions/runs/53249239967) · [Manual release](https://github.com/lazy128/uav-cloud-monitoring/actions/runs/53249254147)

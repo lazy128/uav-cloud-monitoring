@@ -261,9 +261,11 @@ def test_timescale_repo_ensure_schema_idempotent():
     repo.ensure_schema()
 
     assert conn.commits == 1
-    assert len(conn.executed) == 4
+    assert len(conn.executed) == 6
     joined_sql = "\n".join(sql for sql, _ in conn.executed)
     assert "CREATE EXTENSION IF NOT EXISTS timescaledb" in joined_sql
     assert "CREATE TABLE IF NOT EXISTS uav_telemetry" in joined_sql
     assert "create_hypertable" in joined_sql
+    assert "ADD COLUMN IF NOT EXISTS event_key" in joined_sql
+    assert "CREATE UNIQUE INDEX IF NOT EXISTS uav_event_key_time" in joined_sql
     assert "CREATE INDEX IF NOT EXISTS idx_uav_telemetry_uav_time" in joined_sql

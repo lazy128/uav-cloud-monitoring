@@ -7,6 +7,15 @@ groups:
       - alert: UavStale
         expr: fleet_oldest_age > 15 or sum(rate(uav_telemetry_messages_total[1m])) < 1 or absent(uav_telemetry_messages_total)
         for: 30s
+      - alert: UavWriterRetry
+        expr: increase(uav_telemetry_flush_errors_total{job="uav"}[2m]) > 0
+        annotations:
+          summary: "Check PostgreSQL and Redis before restarting workers"
+      - alert: UavOutboxBacklog
+        expr: max(timescaledb_queue_size{job="uav"}) >= 5000
+        for: 10s
+      - alert: UavAdmissionFailed
+        expr: increase(uav_telemetry_dropped_total{job="uav",reason="queue_full"}[2m]) > 0
       - alert: UavDeliveryDrill
         expr: lab_drill == 1
         for: 5s
