@@ -4,7 +4,33 @@ permissions:
   contents: read
 jobs:
   verify:
-    uses: ./.github/workflows/checks.yml
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - name: Require the push checks and kind stage for this exact SHA
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for attempt in {1..70}; do
+            run=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/checks.yml/runs" \
+              -f event=push -f branch=main -f head_sha="$GITHUB_SHA" -f per_page=1 \
+              --jq '.workflow_runs[0] | [.id,.status,.conclusion] | @tsv')
+            read -r id state result <<< "$run"
+            echo "Check v2 run $id for $GITHUB_SHA is $state $result"
+            if [[ "$state" == completed ]]; then
+              [[ "$result" == success ]] || exit 1
+              gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/jobs" \
+                --jq '.jobs[] | select(.name == "Deploy UAV to Kubernetes") | .conclusion' | grep -qx success
+              exit 0
+            fi
+            sleep 15
+          done
+          exit 1
   release:
     needs: verify
     if: github.ref == 'refs/heads/main' && vars.UAV_ROLE_ARN != ''
